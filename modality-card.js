@@ -2,6 +2,7 @@
    Kept apart from the mandala so other mandalas can load the same card:
 
      <script src="https://erinsarita.github.io/healing-mandala/modalities.js"></script>
+     <script src="https://erinsarita.github.io/healing-mandala/references.js"></script>   (optional: full citations)
      <script src="https://erinsarita.github.io/healing-mandala/modality-card.js"></script>
      ...
      el.innerHTML = ModalityCard.render(MODALITIES.modalities[0], MODALITIES);
@@ -16,14 +17,14 @@
   const typeKey = t => String(t).toLowerCase().replace(/[^a-z]+/g, "");
 
   // Words in the sheet that say a link has not been checked yet; they are shown as a small label.
-  const FLAG = /\((?:[^()]*?(?:not verified|from module notes)[^()]*)\)|\bNot verified\b\.?/gi;
+  const FLAG = /\((?:[^()]*?(?:not verified|from (?:module|course) notes)[^()]*)\)|\bNot verified\b\.?/gi;
   // Web addresses written without https://, such as "iahp.com" or "emdria.org/find-an-emdr-therapist".
   const URL = /\b((?:https?:\/\/)?(?:[a-z0-9-]+\.)+(?:com|org|net|info|edu|de|uk|co\.uk)(?:\/[\w\-./%#?=&]*[\w/])?)/gi;
   // Names in the sheet that stand for a directory named in the brief.
   const NAMED = {"APPPAH Practitioner Directory": "https://birthpsychology.com/"};
 
   function flagged(text){
-    // escape, then mark the "not verified" and "from module notes" notes
+    // escape, then mark the "not verified" and "from course notes" notes
     let out = "", last = 0;
     text.replace(FLAG, (m, i) => { out += esc(text.slice(last, i)) + `<span class="mc-flag">${esc(m.replace(/^\(|\)$/g, "").replace(/\.$/, ""))}</span>`; last = i + m.length; return m; });
     return out + esc(text.slice(last));
@@ -71,6 +72,20 @@
   const para = t => t ? `<p>${esc(t)}</p>` : "";
   const placeholder = what => `<p class="mc-todo"><span class="mc-flag">Placeholder</span> ${what}</p>`;
 
+  // The full citations for a modality's "Source", from references.js when the page loads it.
+  function refsFor(m){
+    return ((typeof window !== "undefined" && window.REFERENCES) || []).filter(r => m.source && r.from.includes(m.source));
+  }
+  function citation(r){
+    return r.cite
+      + (r.url ? ` <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url)}</a>` : "")
+      + (r.check ? ` <span class="mc-flag">${esc(r.check)}</span>` : "");
+  }
+  function sources(m){
+    const rs = refsFor(m);
+    return rs.length ? `<ul class="mc-refs">${rs.map(r => `<li>${citation(r)}</li>`).join("")}</ul>` : para(m.source);
+  }
+
   // The one general line that closes every "Reach out if" section (and the host page may show it elsewhere).
   const CRISIS = "Thoughts of self-harm, severe depression, or a medical emergency: call or text 988, or call 911.";
   function crisisLine(){
@@ -116,7 +131,7 @@
   <div class="mc-roots">
     ${section("Founder or key figures", para(m.founder))}
     ${section("Origin", para(m.origin))}
-    ${section("Module 12 source", para(m.source))}
+    ${section(refsFor(m).length > 1 ? "Sources" : "Source", sources(m))}
   </div>
 </article>`;
   }
@@ -172,6 +187,8 @@
 .mc-todo .mc-flag{margin:0 4px 0 0}
 .mc-roots{display:grid;gap:12px;border-top:1px solid var(--mc-line);padding-top:14px;font-size:14.5px}
 .mc-roots p{color:var(--mc-ink)}
+.mc-refs{margin:0;padding-left:18px;display:grid;gap:6px;color:var(--mc-ink)}
+.mc-refs a{overflow-wrap:anywhere}
 `;
   function injectCSS(){
     if (document.getElementById("mc-style")) return;
@@ -180,5 +197,5 @@
   }
   if (typeof document !== "undefined") injectCSS();
 
-  window.ModalityCard = {render, evidenceBadge, typeKey, esc, linked, crisisLine, CRISIS, CARE_ICON};
+  window.ModalityCard = {render, evidenceBadge, typeKey, esc, linked, crisisLine, CRISIS, CARE_ICON, refsFor, citation};
 })();

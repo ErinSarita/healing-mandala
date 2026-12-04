@@ -1,6 +1,6 @@
 # The Healing Modalities Mandala
 
-A teaching map of the healing modalities from Module 12, Resolving and Healing: what each one is, who it serves, when in life it fits, what a person can explore on their own, and when to refer to a trained practitioner.
+A teaching map of twenty healing modalities from prenatal and perinatal psychology: what each one is, who it serves, when in life it fits, what a person can explore on their own, and when to refer to a trained practitioner.
 
 Created by Erin Singleton, a student in APPPAH's Prenatal & Perinatal Educator certification. An educational map, not medical advice.
 
@@ -32,10 +32,13 @@ The build checks that every type and evidence level is one it knows and reports 
 
 **Reach out if.** Each card's third step shows the sheet's "Reach out if" text, followed by one general line that also appears in the About section: "Thoughts of self-harm, severe depression, or a medical emergency: call or text 988, or call 911." That line is set as `CRISIS` in `modality-card.js`.
 
+**References.** The sheet's "Source" column names where each modality comes from. The full APA citations live in `references.js`, each with the "Source" text it stands for. The cards and the References list in About both use them. A source with no entry there is shown as the sheet wrote it. Since the page is public, `build.py` shows two course-only phrases in general terms: "from module notes" becomes "from course notes", and "(module presenters)" becomes "(course presenters)" (see `PUBLIC`).
+
 ## Files
 
 - `index.html`: the page and the wheel.
 - `modality-card.js`: the card for one modality, with its own styles. It is kept apart so other mandalas can load it with `modalities.js` and show the same cards.
+- `references.js`: the full citations.
 - `build.py`: spreadsheet to data. Uses only the Python standard library.
 - `favicon.svg`
 

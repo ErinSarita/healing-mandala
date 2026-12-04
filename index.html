@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Healing Modalities Mandala</title>
-<meta name="description" content="A teaching map of the healing modalities in Module 12, Resolving and Healing: what each one is, who it serves, when in life it fits, what a person can explore on their own, and when to refer to a trained practitioner.">
+<meta name="description" content="A teaching map of twenty healing modalities from prenatal and perinatal psychology: what each one is, who it serves, when in life it fits, what a person can explore on their own, and when to refer to a trained practitioner.">
 <link rel="icon" href="favicon.svg?v=1" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -180,7 +180,12 @@ section.about h3{font-family:var(--display);font-weight:400;font-size:21px;margi
 section.about p{margin:0;max-width:68ch}
 section.about a{color:var(--ink)}
 .dirs{margin:0;padding-left:20px;display:grid;gap:6px}
-.refs{margin:0;padding-left:20px;display:grid;gap:8px;font-size:14.5px}
+.refs{margin:0 0 6px;padding:0;list-style:none;display:grid;gap:10px;font-size:14.5px}
+.refs li{padding-left:1.6em;text-indent:-1.6em}
+.refs li>*{text-indent:0}
+.refs a{overflow-wrap:anywhere}
+#refs h4{margin:14px 0 8px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+#refs .refs-note{margin:0 0 8px;font-size:14px;color:var(--muted)}
 .refs .cited{display:block;font-size:13px;color:var(--muted)}
 .refs .cited button{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .foot{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:10px}
@@ -200,7 +205,7 @@ try{ var t=localStorage.getItem("hm-theme"); if(t==="light"||t==="dark") documen
     </button>
     <div class="eyebrow">Prenatal &amp; Perinatal Healing</div>
     <h1>The Healing Modalities Mandala</h1>
-    <p class="lede">A teaching map of the healing modalities in Module 12, Resolving and Healing. Each petal is one modality, colored by its type. The thin rings around the petals show when in life it fits, from preconception to adulthood. Tap a petal to read what it is, who it serves, what a family can explore on their own, and when to refer to a trained practitioner.</p>
+    <p class="lede">A teaching map of twenty healing modalities from prenatal and perinatal psychology. Each petal is one modality, colored by its type. The thin rings around the petals show when in life it fits, from preconception to adulthood. Tap a petal to read what it is, who it serves, what a family can explore on their own, and when to refer to a trained practitioner.</p>
   </header>
 
   <div class="main">
@@ -225,7 +230,7 @@ try{ var t=localStorage.getItem("hm-theme"); if(t==="light"||t==="dark") documen
 
   <section class="about" id="about">
     <h2>About this mandala</h2>
-    <p>This mandala is a learning tool for prenatal and perinatal educators. It gathers the healing modalities from Module 12 of APPPAH's Prenatal and Perinatal Educator program, Resolving and Healing, and shows what each one is, who it serves, when in life it fits, what a person can explore on their own, and when to refer to a trained practitioner.</p>
+    <p>This mandala is a learning tool for prenatal and perinatal educators. It gathers twenty healing modalities taught in APPPAH's Prenatal and Perinatal Educator program and shows what each one is, who it serves, when in life it fits, what a person can explore on their own, and when to refer to a trained practitioner.</p>
     <h3>The educator's part</h3>
     <p>An educator describes and refers. This mandala does not teach anyone to practice these modalities. Each one requires its own training outside this program, and some also require a license. Each card names who can practice it.</p>
     <h3>Finding a practitioner</h3>
@@ -235,16 +240,17 @@ try{ var t=localStorage.getItem("hm-theme"); if(t==="light"||t==="dark") documen
       <li><a href="https://postpartum.net/get-help/provider-directory/" target="_blank" rel="noopener">Postpartum Support International provider directory</a> (postpartum.net)</li>
     </ul>
     <div class="care-note" id="care-note"></div>
-    <p>Links marked <span class="mc-flag" style="margin:0">not verified</span> or <span class="mc-flag" style="margin:0">from module notes</span> come from the course materials and have not yet been checked.</p>
+    <p>Links marked <span class="mc-flag" style="margin:0">not verified</span> or <span class="mc-flag" style="margin:0">from course notes</span> come from the course materials and have not yet been checked.</p>
     <h3>How it was made</h3>
-    <p>Every card comes from one reference spreadsheet, built from the Module 12 readings and videos. The evidence levels are kept as they appear there: research-based, some research, case reports, and practice-based.</p>
-    <h3>Module 12 sources</h3>
-    <ol class="refs" id="refs"></ol>
+    <p>Every card comes from one reference spreadsheet, built from the readings and presentations listed below. The evidence levels are kept as they appear there: research-based, some research, case reports, and practice-based.</p>
+    <h3>References</h3>
+    <div id="refs"></div>
     <p class="foot">Created by Erin Singleton, a student in APPPAH's Prenatal &amp; Perinatal Educator certification. An educational map, not medical advice.</p>
   </section>
 </div>
 
 <script src="modalities.js"></script>
+<script src="references.js"></script>
 <script src="modality-card.js"></script>
 <script>
 (function(){
@@ -477,7 +483,7 @@ function showIntro(user){
     <p>Read it from the center out.</p>
     <ul class="legend">
       <li>${sw("var(--center)")}<div><b>The Seed of Life</b><p>The person or family seeking support.</p></div></li>
-      <li>${sw("var(--p-somatic)")}<div><b>The petals</b><p>The twenty healing modalities from Module 12, one to a petal, colored by type. Tap a petal to open its card.</p></div></li>
+      <li>${sw("var(--p-somatic)")}<div><b>The petals</b><p>The twenty healing modalities, one to a petal, colored by type. Tap a petal to open its card.</p></div></li>
       <li>${sw(`linear-gradient(135deg,${DATA.stages.map((s,j)=>`var(--when-${j})`).join(",")})`)}<div><b>When it fits</b><p>Six thin rings around the petals, one for each stage of life, from the inside out: ${DATA.stages.map(s=>s.toLowerCase()).join(", ").replace(/, ([^,]*)$/,", and $1")}. Each stage has its own shade, in a soft rainbow, from rose at preconception to lavender at adulthood. A filled mark means the modality fits that stage. Hover over a mark to read how.</p></div></li>
       <li>${sw("var(--p-energetic)")}<div><b>Type</b><p>The outer band names the seven types. Tap one to see only its modalities.</p>
         <ul class="typelist" style="margin-top:6px">${DATA.types.map(t=>`<li>${sw(`var(--t-${typeKey(t)})`)}${esc(t)}${(DATA.typeInfo||{})[t]?`<span class="tdesc">: ${esc(DATA.typeInfo[t])}</span>`:""}</li>`).join("")}</ul></div></li>
@@ -528,13 +534,21 @@ function select(id,user,focus){
   reveal(user);
 }
 
-/* ---------- References: the Module 12 sources, each with the cards that use it ---------- */
+/* ---------- References: full citations from references.js, each with the cards that use it ---------- */
 (function(){
-  const bySrc=new Map();
-  MODS.forEach(m=>{ if(!m.source) return; if(!bySrc.has(m.source)) bySrc.set(m.source,[]); bySrc.get(m.source).push(m); });
-  const refs=[...bySrc.entries()].sort((a,b)=>a[0].localeCompare(b[0]));
-  document.getElementById("refs").innerHTML=refs.map(([s,ms])=>`<li>${esc(s)}<span class="cited">Cited in: ${ms.map(m=>`<button type="button" data-id="${m.id}">${esc(m.name)}</button>`).join(", ")}</span></li>`).join("");
-  document.getElementById("refs").addEventListener("click",e=>{ const b=e.target.closest("button[data-id]"); if(!b) return;
+  const box=document.getElementById("refs");
+  const all=(window.REFERENCES||[]).map(r=>({cite:ModalityCard.citation(r),kind:r.kind,mods:MODS.filter(m=>m.source&&r.from.includes(m.source))}));
+  // any "Source" in the sheet that has no citation yet is listed as the sheet wrote it
+  const covered=new Set((window.REFERENCES||[]).flatMap(r=>r.from));
+  const loose=new Map();
+  MODS.forEach(m=>{ if(m.source&&!covered.has(m.source)){ if(!loose.has(m.source)) loose.set(m.source,[]); loose.get(m.source).push(m); } });
+  loose.forEach((mods,s)=>all.push({cite:esc(s),kind:"other",mods}));
+  const plain=h=>h.replace(/<[^>]+>/g,"");
+  const item=r=>`<li>${r.cite}<span class="cited">Cited in: ${r.mods.map(m=>`<button type="button" data-id="${m.id}">${esc(m.name)}</button>`).join(", ")}</span></li>`;
+  const group=(kind,title,note)=>{ const rs=all.filter(r=>r.kind===kind).sort((a,b)=>plain(a.cite).localeCompare(plain(b.cite)));
+    return rs.length?`<h4>${title}</h4>${note?`<p class="refs-note">${note}</p>`:""}<ul class="refs">${rs.map(item).join("")}</ul>`:""; };
+  box.innerHTML=group("reading","Readings")+group("presentation","Presentations","Course videos and slides from APPPAH. They are not available online, so they have no link.")+group("other","Other sources");
+  box.addEventListener("click",e=>{ const b=e.target.closest("button[data-id]"); if(!b) return;
     select(b.dataset.id,false,true); document.querySelector(".main").scrollIntoView({behavior:"smooth"}); });
 })();
 

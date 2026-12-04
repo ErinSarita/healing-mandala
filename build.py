@@ -9,8 +9,10 @@ It writes two files with the same content:
     modalities.json  the data, for any page or tool that wants it
     modalities.js    the same data as a script, so the mandala also opens straight from a folder
 
-The spreadsheet is the source of truth. Nothing here rewrites its text. The only things added are
-an id for each modality and the "who it is for" groups the filter uses (see WHO below).
+The spreadsheet is the source of truth. Nothing here rewrites its text, apart from the small
+wording changes in PUBLIC below, which keep course-only words off the public page. The only things
+added are an id for each modality and the "who it is for" groups the filter uses (see WHO below).
+The full citations for the "Source" column live in references.js.
 Uses only the Python standard library.
 """
 import csv, json, re, sys, zipfile, xml.etree.ElementTree as ET
@@ -57,8 +59,16 @@ FIELDS = {   # spreadsheet column -> key in the data
     "Evidence level": "evidence",
     "Founder or key figures": "founder",
     "Origin": "origin",
-    "Module 12 source": "source",
+    "Source": "source",
 }
+# Other names a column may carry in the spreadsheet.
+ALIASES = {"Source": ["Module 12 source"]}
+
+# The mandala is public, so a few course-only words in the sheet are shown in general terms.
+PUBLIC = [
+    (r"\bfrom module notes\b", "from course notes"),
+    (r"\(module presenters\)", "(course presenters)"),
+]
 REQUIRED = [c for c in FIELDS if c not in ("Reach out if", "My referrals")] + [f"When it fits: {s}" for s in STAGES]
 
 
@@ -133,6 +143,8 @@ def main():
     src = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT
     rows = read_xlsx(src) if src.suffix.lower() == ".xlsx" else read_csv(src)
     head = [h.strip() for h in rows[0]]
+    for name, others in ALIASES.items():
+        head = [name if h in others else h for h in head]
     missing = [c for c in REQUIRED if c not in head]
     if missing:
         sys.exit(f"Missing columns in {src.name}: {', '.join(missing)}")
@@ -145,7 +157,10 @@ def main():
             continue
         m = {"id": slug(rec["Modality"])}
         for column, key in FIELDS.items():
-            m[key] = rec.get(column, "")
+            text = rec.get(column, "")
+            for pat, plain in PUBLIC:
+                text = re.sub(pat, plain, text, flags=re.I)
+            m[key] = text
         m["stages"] = [{"stage": s, "text": rec[f"When it fits: {s}"]} for s in STAGES if rec[f"When it fits: {s}"]]
         m["whoGroups"] = [k for k, _, pats in WHO if any(re.search(p, m["who"], re.I) for p in pats)]
         if m["type"] not in TYPES:
