@@ -2,7 +2,6 @@
    Kept apart from the mandala so other mandalas can load the same card:
 
      <script src="https://erinsarita.github.io/healing-mandala/modalities.js"></script>
-     <script src="https://erinsarita.github.io/healing-mandala/references.js"></script>   (optional: full citations)
      <script src="https://erinsarita.github.io/healing-mandala/modality-card.js"></script>
      ...
      el.innerHTML = ModalityCard.render(MODALITIES.modalities[0], MODALITIES);
@@ -59,34 +58,13 @@
     return `<dl class="mc-qa">${pairs.map(p => (p.q ? `<dt>${esc(p.q)}</dt>` : "") + (p.a ? `<dd>${esc(p.a)}</dd>` : "")).join("")}</dl>`;
   }
 
-  function evidenceBadge(level, data, small){
-    const levels = (data && data.evidence) || ["Research-based", "Some research", "Case reports", "Practice-based"];
-    const n = levels.length - levels.indexOf(level);
-    const pips = levels.map((_, i) => `<i class="${i < n ? "on" : ""}"></i>`).join("");
-    return `<span class="mc-ev${small ? " sm" : ""}" title="Evidence level: ${esc(level)}" aria-label="Evidence level: ${esc(level)}"><span class="mc-pips" aria-hidden="true">${pips}</span><span class="mc-evt">${esc(level)}</span></span>`;
-  }
-
   function section(title, body, cls){
     return body ? `<section class="mc-sec${cls ? " " + cls : ""}"><h3>${title}</h3>${body}</section>` : "";
   }
   const para = t => t ? `<p>${esc(t)}</p>` : "";
   const placeholder = what => `<p class="mc-todo"><span class="mc-flag">Placeholder</span> ${what}</p>`;
 
-  // The full citations for a modality's "Source", from references.js when the page loads it.
-  function refsFor(m){
-    return ((typeof window !== "undefined" && window.REFERENCES) || []).filter(r => m.source && r.from.includes(m.source));
-  }
-  function citation(r){
-    return r.cite
-      + (r.url ? ` <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url)}</a>` : "")
-      + (r.check ? ` <span class="mc-flag">${esc(r.check)}</span>` : "");
-  }
-  function sources(m){
-    const rs = refsFor(m);
-    return rs.length ? `<ul class="mc-refs">${rs.map(r => `<li>${citation(r)}</li>`).join("")}</ul>` : para(m.source);
-  }
-
-  // The one general line that closes every "Reach out if" section (and the host page may show it elsewhere).
+  // One general line the host page can show, for example in its About section.
   const CRISIS = "Thoughts of self-harm, severe depression, or a medical emergency: call or text 988, or call 911.";
   function crisisLine(){
     const html = esc(CRISIS).replace("text 988", `text <a href="tel:988">988</a>`).replace("call 911", `call <a href="tel:911">911</a>`);
@@ -106,7 +84,7 @@
 
     return `<article class="mc" style="--mc-c:var(--t-${k}, #6E8B57);--mc-tint:var(--t-${k}-tint, #CFDDBE)">
   <header class="mc-head">
-    <div class="mc-tags"><span class="mc-type">${esc(m.type)}</span>${evidenceBadge(m.evidence, data)}</div>
+    <div class="mc-tags"><span class="mc-type">${esc(m.type)}</span></div>
     <h2 tabindex="-1">${esc(m.name)}</h2>
     <p class="mc-def">${esc(m.definition)}</p>
   </header>
@@ -126,19 +104,18 @@
       ${m.practitioner ? `<h4>Who can practice it</h4>${para(m.practitioner)}` : ""}
       ${find ? `<h4>Find a practitioner</h4>${find}` : ""}
     </section>
-    <section class="mc-step mc-reach"><h3><span class="mc-n">3</span>Reach out if${CARE_ICON}</h3>${m.reachOut ? para(m.reachOut) : placeholder("“Reach out if” is not filled in for this modality yet.")}${crisisLine()}</section>
+    <section class="mc-step mc-reach"><h3><span class="mc-n">3</span>Reach out if${CARE_ICON}</h3>${m.reachOut ? para(m.reachOut) : placeholder("“Reach out if” is not filled in for this modality yet.")}</section>
   </div>
   <div class="mc-roots">
     ${section("Founder or key figures", para(m.founder))}
     ${section("Origin", para(m.origin))}
-    ${section(refsFor(m).length > 1 ? "Sources" : "Source", sources(m))}
   </div>
 </article>`;
   }
 
   const CSS = `
 .mc{display:grid;gap:16px}
-.mc,.mc-ev{--mc-surface:var(--surface,#fff);--mc-ink:var(--ink,#2E3A2B);--mc-muted:var(--muted,#5C6655);--mc-line:var(--line,#DEDACB);--mc-bg:var(--bg,#F5F3EC)}
+.mc{--mc-surface:var(--surface,#fff);--mc-ink:var(--ink,#2E3A2B);--mc-muted:var(--muted,#5C6655);--mc-line:var(--line,#DEDACB);--mc-bg:var(--bg,#F5F3EC)}
 .mc h2{font-family:var(--display,Georgia,serif);font-weight:400;font-size:32px;line-height:1.12;margin:0;text-wrap:balance}
 .mc h2:focus{outline:none}
 .mc h3{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mc-muted);font-weight:700}
@@ -149,12 +126,6 @@
 .mc-tags{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .mc-type{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mc-ink);background:var(--mc-tint);border-radius:999px;padding:3px 11px 3px 8px}
 .mc-type::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--mc-c)}
-.mc-ev{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--mc-ink);border:1px solid var(--mc-line);border-radius:999px;padding:2px 10px 2px 8px;background:var(--mc-surface);white-space:nowrap}
-.mc-ev.sm{font-size:11.5px;padding:1px 8px 1px 6px;gap:5px}
-.mc-pips{display:inline-flex;gap:2px}
-.mc-pips i{width:5px;height:12px;border-radius:2px;background:var(--mc-line)}
-.mc-pips i.on{background:var(--mc-ink)}
-.mc-ev.sm .mc-pips i{width:4px;height:10px}
 .mc-sec{display:grid;gap:6px;align-content:start}
 .mc-plain{background:color-mix(in srgb, var(--mc-tint) 55%, var(--mc-surface));border-radius:12px;padding:12px 14px}
 .mc-plain p{font-size:16.5px}
@@ -187,8 +158,6 @@
 .mc-todo .mc-flag{margin:0 4px 0 0}
 .mc-roots{display:grid;gap:12px;border-top:1px solid var(--mc-line);padding-top:14px;font-size:14.5px}
 .mc-roots p{color:var(--mc-ink)}
-.mc-refs{margin:0;padding-left:18px;display:grid;gap:6px;color:var(--mc-ink)}
-.mc-refs a{overflow-wrap:anywhere}
 `;
   function injectCSS(){
     if (document.getElementById("mc-style")) return;
@@ -197,5 +166,5 @@
   }
   if (typeof document !== "undefined") injectCSS();
 
-  window.ModalityCard = {render, evidenceBadge, typeKey, esc, linked, crisisLine, CRISIS, CARE_ICON, refsFor, citation};
+  window.ModalityCard = {render, typeKey, esc, linked, crisisLine, CRISIS, CARE_ICON};
 })();

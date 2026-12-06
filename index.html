@@ -130,7 +130,6 @@ svg.filtering .wedge.off{opacity:.2}
 .chip:hover{border-color:var(--muted)}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip .sw{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:0 0 0 1px color-mix(in srgb, var(--ink) 22%, transparent)}
-.chip .mc-ev{border:0;padding:0;background:transparent;color:inherit}
 .chip[aria-pressed="true"] .mc-pips i{background:color-mix(in srgb, var(--bg) 35%, transparent)}
 .chip[aria-pressed="true"] .mc-pips i.on{background:var(--bg)}
 .fstatus{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:8px;font-size:14px;color:var(--muted)}
@@ -146,21 +145,14 @@ svg.filtering .wedge.off{opacity:.2}
 .intro{display:grid;gap:14px}
 .intro h2{font-family:var(--display);font-weight:400;font-size:30px;margin:0;line-height:1.15}
 .intro p{margin:0;max-width:62ch}
-.legend{display:grid;gap:12px;margin:0;padding:0;list-style:none}
-.legend li{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start}
-.legend .sw{margin-top:4px;width:22px;height:22px;border-radius:50%}
-.legend b{font-family:var(--display);font-weight:400;font-size:19px;display:block}
-.legend p{color:var(--muted);font-size:15px}
-.typelist{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0;padding:0;list-style:none;font-size:14px}
-.typelist li{display:inline-flex;align-items:center;gap:6px}
-.typelist .sw{width:12px;height:12px;border-radius:50%}
-.typelist .tdesc{color:var(--muted)}
+.howto{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.howto li{border-left:3px solid var(--line);padding-left:12px}
+.howto b{font-family:var(--display);font-weight:400;font-size:19px;display:block}
+.howto p{color:var(--muted);font-size:15px}
+@media (max-width:900px) and (min-width:600px){.howto{grid-template-columns:repeat(3,1fr);gap:18px}.intro p{max-width:none}}
 .care-note{display:flex;gap:10px;align-items:center;margin:4px 0 8px}
 .care-note .mc-crisis{border:0;padding:0;margin:0;font-size:15px}
 .care-note .mc-reach-ic{margin:0}
-.typelist:has(.tdesc){flex-direction:column;gap:6px}
-.typelist:has(.tdesc) li{display:block}
-.typelist:has(.tdesc) .sw{display:inline-block;margin-right:6px;vertical-align:-1px}
 .group{display:grid;gap:8px}
 .group h3{font-family:var(--display);font-weight:400;font-size:22px;margin:8px 0 0;display:flex;align-items:center;gap:10px}
 .group h3 .sw{width:14px;height:14px;border-radius:50%}
@@ -180,14 +172,6 @@ section.about h3{font-family:var(--display);font-weight:400;font-size:21px;margi
 section.about p{margin:0;max-width:68ch}
 section.about a{color:var(--ink)}
 .dirs{margin:0;padding-left:20px;display:grid;gap:6px}
-.refs{margin:0 0 6px;padding:0;list-style:none;display:grid;gap:10px;font-size:14.5px}
-.refs li{padding-left:1.6em;text-indent:-1.6em}
-.refs li>*{text-indent:0}
-.refs a{overflow-wrap:anywhere}
-#refs h4{margin:14px 0 8px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-#refs .refs-note{margin:0 0 8px;font-size:14px;color:var(--muted)}
-.refs .cited{display:block;font-size:13px;color:var(--muted)}
-.refs .cited button{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .foot{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:10px}
 .loaderr{background:var(--surface);border:1px dashed var(--muted);border-radius:12px;padding:14px}
 @media (prefers-reduced-motion: reduce){.wedge,.petal,.tip,.coretip{transition:none}}
@@ -242,15 +226,12 @@ try{ var t=localStorage.getItem("hm-theme"); if(t==="light"||t==="dark") documen
     <div class="care-note" id="care-note"></div>
     <p>Links marked <span class="mc-flag" style="margin:0">not verified</span> or <span class="mc-flag" style="margin:0">from course notes</span> come from the course materials and have not yet been checked.</p>
     <h3>How it was made</h3>
-    <p>Every card comes from one reference spreadsheet, built from the readings and presentations listed below. The evidence levels are kept as they appear there: research-based, some research, case reports, and practice-based.</p>
-    <h3>References</h3>
-    <div id="refs"></div>
+    <p>Every card comes from one reference spreadsheet, built from the readings and teachers of APPPAH's Prenatal and Perinatal Educator program. It describes each modality as its founders and teachers present it.</p>
     <p class="foot">Created by Erin Singleton, a student in APPPAH's Prenatal &amp; Perinatal Educator certification. An educational map, not medical advice.</p>
   </section>
 </div>
 
 <script src="modalities.js"></script>
-<script src="references.js"></script>
 <script src="modality-card.js"></script>
 <script>
 (function(){
@@ -260,7 +241,7 @@ if(!window.MODALITIES || !window.ModalityCard){
   panel.innerHTML=`<p class="loaderr">The modality data did not load. Run <code>python3 build.py</code> in this folder to make <code>modalities.js</code>.</p>`;
   return;
 }
-const DATA=window.MODALITIES, {render, evidenceBadge, typeKey, esc}=window.ModalityCard;
+const DATA=window.MODALITIES, {render, typeKey, esc}=window.ModalityCard;
 // the petals, grouped by type in the order of DATA.types; within a type, the spreadsheet's order
 const MODS=DATA.types.flatMap(t=>DATA.modalities.filter(m=>m.type===t));
 const N=MODS.length;
@@ -341,14 +322,13 @@ const FILTERS=[
   {id:"who",   label:"Who it is for", options:DATA.who.map(w=>({v:w.id,label:w.label})), test:(m,v)=>m.whoGroups.includes(v)},
   {id:"type",  label:"Type",          options:DATA.types.map(t=>({v:t,label:t,sw:`var(--t-${typeKey(t)})`})), test:(m,v)=>m.type===v},
   {id:"stage", label:"When it fits",  options:DATA.stages.map((s,j)=>({v:s,label:s,sw:`var(--when-${j})`})), test:(m,v)=>m.stages.some(s=>s.stage===v)},
-  {id:"ev",    label:"Evidence",      options:DATA.evidence.map(e=>({v:e,label:e,ev:true})), test:(m,v)=>m.evidence===v},
 ];
-const on={who:new Set(),type:new Set(),stage:new Set(),ev:new Set()};
+const on={who:new Set(),type:new Set(),stage:new Set()};
 const matches=m=>FILTERS.every(F=>!on[F.id].size || [...on[F.id]].some(v=>F.test(m,v)));
 const filtering=()=>FILTERS.some(F=>on[F.id].size);
 const fbox=document.getElementById("filters");
 fbox.innerHTML=FILTERS.map(F=>`<fieldset class="fgroup"><legend>${F.label}</legend><div class="chips">${F.options.map(o=>
-  `<button type="button" class="chip" aria-pressed="false" data-f="${F.id}" data-v="${esc(o.v)}">${o.sw?`<span class="sw" style="background:${o.sw}"></span>`:""}${o.ev?evidenceBadge(o.v,DATA,true):esc(o.label)}</button>`).join("")}</div></fieldset>`).join("")
+  `<button type="button" class="chip" aria-pressed="false" data-f="${F.id}" data-v="${esc(o.v)}">${o.sw?`<span class="sw" style="background:${o.sw}"></span>`:""}${esc(o.label)}</button>`).join("")}</div></fieldset>`).join("")
   +`<div class="fstatus"><span id="fcount"></span><button type="button" class="btn" id="fclear" hidden>Clear filters</button></div>`;
 fbox.addEventListener("click",e=>{ const b=e.target.closest(".chip"); if(!b) return;
   const s=on[b.dataset.f], v=b.dataset.v; s.has(v)?s.delete(v):s.add(v); applyFilters(); });
@@ -394,7 +374,7 @@ function draw(){
     const [a0,a1]=wA(i), k=typeKey(m.type), mid=(a0+a1)/2;
     const g=el("g",{class:"wedge",tabindex:"0",role:"button","data-id":m.id,
       style:`--wc:var(--t-${k});--wt:var(--p-${k})`,
-      "aria-label":`${m.name}. ${m.type}. Evidence: ${m.evidence}. Fits: ${m.stages.map(s=>s.stage).join(", ")}. Open its card`});
+      "aria-label":`${m.name}. ${m.type}. Fits: ${m.stages.map(s=>s.stage).join(", ")}. Open its card`});
     el("path",{d:sector(R.petal[0],R.petal[1],a0+0.8,a1-0.8,BULGE),class:"petal",fill:`var(--p-${k})`},g);
     DATA.stages.forEach((s,j)=>{
       const st=m.stages.find(x=>x.stage===s);
@@ -405,7 +385,7 @@ function draw(){
       }
     });
     radialText(m.name,mid,g);
-    const petalTip=()=>{ const [x,y]=P(R.petal[0]+60,mid); showTip(x,y,`<em>${esc(m.type)}</em><b>${esc(m.name)}</b>${esc(m.definition)}<span>${esc(m.evidence)} · Tap to open its card.</span>`,`var(--t-${k})`); };
+    const petalTip=()=>{ const [x,y]=P(R.petal[0]+60,mid); showTip(x,y,`<em>${esc(m.type)}</em><b>${esc(m.name)}</b>${esc(m.definition)}<span>Tap to open its card.</span>`,`var(--t-${k})`); };
     g.addEventListener("mouseenter",petalTip);
     g.addEventListener("mouseleave",()=>showTip(null));
     g.addEventListener("focus",()=>{ if(g.matches(":focus-visible")) petalTip(); });
@@ -480,17 +460,13 @@ function showIntro(user){
   panel.innerHTML=`<div class="intro">
     <div class="eyebrow">Begin here</div>
     <h2>How to read this mandala</h2>
-    <p>Read it from the center out.</p>
-    <ul class="legend">
-      <li>${sw("var(--center)")}<div><b>The Seed of Life</b><p>The person or family seeking support.</p></div></li>
-      <li>${sw("var(--p-somatic)")}<div><b>The petals</b><p>The twenty healing modalities, one to a petal, colored by type. Tap a petal to open its card.</p></div></li>
-      <li>${sw(`linear-gradient(135deg,${DATA.stages.map((s,j)=>`var(--when-${j})`).join(",")})`)}<div><b>When it fits</b><p>Six thin rings around the petals, one for each stage of life, from the inside out: ${DATA.stages.map(s=>s.toLowerCase()).join(", ").replace(/, ([^,]*)$/,", and $1")}. Each stage has its own shade, in a soft rainbow, from rose at preconception to lavender at adulthood. A filled mark means the modality fits that stage. Hover over a mark to read how.</p></div></li>
-      <li>${sw("var(--p-energetic)")}<div><b>Type</b><p>The outer band names the seven types. Tap one to see only its modalities.</p>
-        <ul class="typelist" style="margin-top:6px">${DATA.types.map(t=>`<li>${sw(`var(--t-${typeKey(t)})`)}${esc(t)}${(DATA.typeInfo||{})[t]?`<span class="tdesc">: ${esc(DATA.typeInfo[t])}</span>`:""}</li>`).join("")}</ul></div></li>
-      ${SHOW_BRAID?`<li>${sw("var(--s-edu)")}<div><b>The braid</b><p>Three strands: the self, the educator, and the practitioner.</p></div></li>`:""}
+    <ul class="howto">
+      <li><b>Petals</b><p>Tap a petal to open its card.</p></li>
+      <li><b>Rings</b><p>A filled mark means the modality fits that stage of life. Hover over it to read how.</p></li>
+      <li><b>Outer band</b><p>Tap a type to see only its modalities. Hover over it to read what the type means.</p></li>
     </ul>
     <p>Each card follows the path an educator walks with a family: what the modality is, how to speak about it, what a family can explore on their own, when to go deeper with a practitioner, and when to reach out.</p>
-    <p>The filters under the mandala find modalities by who they are for, their type, when they fit, and their evidence level. Every card shows its evidence level, so the strength of the evidence stays in view.</p>
+    <p>The filters under the mandala find modalities by who they are for, their type, and when they fit.</p>
   </div>`;
   reveal(user);
 }
@@ -515,7 +491,7 @@ function showAll(user){
     ${any?`<p class="hint">${MODS.filter(matches).length} of ${N} match the filters. The others are faded.</p>`:""}
     ${DATA.types.map(t=>{ const list=MODS.filter(m=>m.type===t); if(!list.length) return "";
       return `<div class="group"><h3>${sw(`var(--t-${typeKey(t)})`)}${esc(t)}</h3><ul class="mlist">${list.map(m=>
-        `<li class="${any&&!matches(m)?"off":""}"><button type="button" data-id="${m.id}" style="--wc:var(--t-${typeKey(t)})"><span class="nm">${esc(m.name)}</span>${evidenceBadge(m.evidence,DATA,true)}</button></li>`).join("")}</ul></div>`; }).join("")}
+        `<li class="${any&&!matches(m)?"off":""}"><button type="button" data-id="${m.id}" style="--wc:var(--t-${typeKey(t)})"><span class="nm">${esc(m.name)}</span></button></li>`).join("")}</ul></div>`; }).join("")}
   </div>`;
   panel.querySelectorAll(".mlist button").forEach(b=>b.addEventListener("click",()=>select(b.dataset.id,true,true)));
   reveal(user);
@@ -534,23 +510,6 @@ function select(id,user,focus){
   reveal(user);
 }
 
-/* ---------- References: full citations from references.js, each with the cards that use it ---------- */
-(function(){
-  const box=document.getElementById("refs");
-  const all=(window.REFERENCES||[]).map(r=>({cite:ModalityCard.citation(r),kind:r.kind,mods:MODS.filter(m=>m.source&&r.from.includes(m.source))}));
-  // any "Source" in the sheet that has no citation yet is listed as the sheet wrote it
-  const covered=new Set((window.REFERENCES||[]).flatMap(r=>r.from));
-  const loose=new Map();
-  MODS.forEach(m=>{ if(m.source&&!covered.has(m.source)){ if(!loose.has(m.source)) loose.set(m.source,[]); loose.get(m.source).push(m); } });
-  loose.forEach((mods,s)=>all.push({cite:esc(s),kind:"other",mods}));
-  const plain=h=>h.replace(/<[^>]+>/g,"");
-  const item=r=>`<li>${r.cite}<span class="cited">Cited in: ${r.mods.map(m=>`<button type="button" data-id="${m.id}">${esc(m.name)}</button>`).join(", ")}</span></li>`;
-  const group=(kind,title,note)=>{ const rs=all.filter(r=>r.kind===kind).sort((a,b)=>plain(a.cite).localeCompare(plain(b.cite)));
-    return rs.length?`<h4>${title}</h4>${note?`<p class="refs-note">${note}</p>`:""}<ul class="refs">${rs.map(item).join("")}</ul>`:""; };
-  box.innerHTML=group("reading","Readings")+group("presentation","Presentations","Course videos and slides from APPPAH. They are not available online, so they have no link.")+group("other","Other sources");
-  box.addEventListener("click",e=>{ const b=e.target.closest("button[data-id]"); if(!b) return;
-    select(b.dataset.id,false,true); document.querySelector(".main").scrollIntoView({behavior:"smooth"}); });
-})();
 
 /* ---------- Light and dark ---------- */
 const root=document.documentElement, tbtn=document.getElementById("themebtn"), sysDark=window.matchMedia("(prefers-color-scheme: dark)");

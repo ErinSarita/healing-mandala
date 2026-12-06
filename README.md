@@ -14,7 +14,7 @@ Created by Erin Singleton, a student in APPPAH's Prenatal & Perinatal Educator c
 
 Each card follows the path an educator walks with a family, ending in three steps: explore it yourself, go deeper with a practitioner, and reach out if.
 
-Filters under the wheel find modalities by who they are for, type, when they fit, and evidence level.
+Filters under the wheel find modalities by who they are for, type, and when they fit.
 
 ## The data
 
@@ -24,21 +24,20 @@ The spreadsheet is the source of truth. Its text is never retyped in the code.
 2. Run `python3 build.py`, or `python3 build.py "data/your file.csv"` for another file name.
 3. That writes `modalities.json` and `modalities.js`. The page loads `modalities.js`.
 
-The build checks that every type and evidence level is one it knows and reports anything it could not place.
+The build checks that every type is one it knows and reports anything it could not place.
 
 **Who it is for.** The card always shows the spreadsheet's own words. The filter sorts them into eight groups (prenate, newborn, baby, child, mother, partner, family, adult) by the words listed in `WHO` near the top of `build.py`.
 
 **Type descriptions.** Hovering over a type on the outer band shows what that type means. The descriptions live in `data/types.csv` (columns "Type" and "Description"). A tab named "Types" with the same columns in the spreadsheet takes their place if you add one. Rebuild after editing either.
 
-**Reach out if.** Each card's third step shows the sheet's "Reach out if" text, followed by one general line that also appears in the About section: "Thoughts of self-harm, severe depression, or a medical emergency: call or text 988, or call 911." That line is set as `CRISIS` in `modality-card.js`.
+**Reach out if.** Each card's third step shows the sheet's "Reach out if" text. One general line appears once, in the About section: "Thoughts of self-harm, severe depression, or a medical emergency: call or text 988, or call 911." That line is set as `CRISIS` in `modality-card.js`.
 
-**References.** The sheet's "Source" column names where each modality comes from. The full APA citations live in `references.js`, each with the "Source" text it stands for. The cards and the References list in About both use them. A source with no entry there is shown as the sheet wrote it. Since the page is public, `build.py` shows two course-only phrases in general terms: "from module notes" becomes "from course notes", and "(module presenters)" becomes "(course presenters)" (see `PUBLIC`).
+**Course wording.** The page is public, so `build.py` shows two course-only phrases in general terms: "from module notes" becomes "from course notes", and "(module presenters)" becomes "(course presenters)" (see `PUBLIC`). The sheet's source column is not used; the mandala does not list references.
 
 ## Files
 
 - `index.html`: the page and the wheel.
 - `modality-card.js`: the card for one modality, with its own styles. It is kept apart so other mandalas can load it with `modalities.js` and show the same cards.
-- `references.js`: the full citations.
 - `build.py`: spreadsheet to data. Uses only the Python standard library.
 - `favicon.svg`
 

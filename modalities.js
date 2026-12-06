@@ -18,12 +18,6 @@ window.MODALITIES = {
   "Hypnotic",
   "Cognitive"
  ],
- "evidence": [
-  "Research-based",
-  "Some research",
-  "Case reports",
-  "Practice-based"
- ],
  "who": [
   {
    "id": "prenate",
@@ -86,10 +80,8 @@ window.MODALITIES = {
    "offer": "Some families find gentle body work helpful after birth. Would you like information about craniosacral therapy?",
    "careful": "Do not promise outcomes. It does not replace medical care, a feeding assessment, or a tongue-tie evaluation.",
    "reachOut": "A baby who stays tense, hard to settle, or struggles to feed after a hard birth, once the pediatrician has ruled out medical causes: a CST practitioner trained with infants.",
-   "evidence": "Practice-based",
    "founder": "John E. Upledger (Upledger CST); Carol McLellan (CST for conception, pregnancy, and birth)",
    "origin": "Developed by osteopathic physician John Upledger, building on Sutherland's cranial work. Upledger Institute founded 1985.",
-   "source": "Video: CranioSacral Therapy for Birth Healing and Resolution (Carol McLellan)",
    "stages": [
     {
      "stage": "Pregnancy",
@@ -136,10 +128,8 @@ window.MODALITIES = {
    "offer": "Babies often tell their birth story through their bodies. Some practitioners specialize in helping families listen.",
    "careful": "Castellino's statements, such as how widespread birth trauma is and his catecholamine hypothesis, are his clinical views.",
    "reachOut": "A baby who startles often, cries without settling, or struggles to attach at the breast, or parents who feel the birth is still with them: a practitioner trained in Castellino's prenatal and birth therapy.",
-   "evidence": "Case reports",
    "founder": "Ray Castellino",
    "origin": "Introduced Somatotropic Therapy in 1996, within prenatal and perinatal psychology",
-   "source": "Article: Being with Newborns: An Introduction to Somatotropic Therapy (Castellino)",
    "stages": [
     {
      "stage": "Birth",
@@ -181,10 +171,8 @@ window.MODALITIES = {
    "offer": "Some families find it helpful to work with a hard birth early, with a specialist who includes the parents.",
    "careful": "Based mostly on Emerson's own case studies. Reading crying as memory is his interpretation.",
    "reachOut": "After a cesarean or difficult birth, a baby or child who seems stuck, distressed, or hard to comfort: a therapist trained in Emerson's methods.",
-   "evidence": "Case reports",
    "founder": "William R. Emerson, PhD",
    "origin": "First in the field to develop treatment for infants with prenatal and perinatal trauma. Published in JOPPPAH, 2001.",
-   "source": "Article: Treating Cesarean Birth Trauma During Infancy and Childhood (Emerson)",
    "stages": [
     {
      "stage": "Birth",
@@ -226,10 +214,8 @@ window.MODALITIES = {
    "offer": "Would you like some gentle movement ideas for you and your baby, and a practitioner who teaches them?",
    "careful": "Developmental concerns go to the pediatrician first.",
    "reachOut": "A baby who arches, favors one side, or seems uncomfortable moving: the pediatrician first, then a trained baby therapist.",
-   "evidence": "Practice-based",
    "founder": "Ellynne Skove (GoGo Babies); Matthew Appleton (integrative baby therapy)",
    "origin": "Skove: creative arts and somatic PPN therapy. Appleton: body psychotherapy and craniosacral therapy.",
-   "source": "Videos: Healing and Resolving: Babies Repatterning their Birth Imprints (Skove); Recognising Birth Trauma Behaviours (Appleton)",
    "stages": [
     {
      "stage": "Fourth trimester",
@@ -262,10 +248,8 @@ window.MODALITIES = {
    "offer": "Skin to skin helps babies settle. Would you like to plan for it?",
    "careful": "Medically fragile babies need NICU guidance. Teach safe positioning and staying awake while holding.",
    "reachOut": "Any concern about a baby's breathing, color, or temperature during skin to skin, or a preterm or medically fragile baby: the NICU or care team right away.",
-   "evidence": "Research-based",
    "founder": "Nils Bergman",
    "origin": "Developed for preterm infants. The Canadian Paediatric Society recommends it for all nurseries caring for preterm infants.",
-   "source": "Articles: Kangaroo care for the preterm infant and family; Stanford Medicine skin-to-skin study",
    "stages": [
     {
      "stage": "Pregnancy",
@@ -303,10 +287,8 @@ window.MODALITIES = {
    "offer": "If a fear feels older than this pregnancy, some therapists help people look for where it began.",
    "careful": "Ingram also works with past lives. Present that as her framework. Very early memories in hypnosis can be distorted.",
    "reachOut": "A fear of birth or lifelong anxiety that feels older than this pregnancy and does not ease with self-care: a licensed therapist or certified hypnotherapist with regression training.",
-   "evidence": "Case reports",
    "founder": "Julia Ingram, MA",
    "origin": "Psychotherapist and hypnotherapist with over 35 years of practice. Author of Born Scared.",
-   "source": "Article: Hypnotherapy in the Treatment of Children and Adults Who Suffer Anxiety Due to Prenatal and Birth Trauma (Ingram)",
    "stages": [
     {
      "stage": "Pregnancy",
@@ -339,10 +321,8 @@ window.MODALITIES = {
    "offer": "Some therapists help people work through grief or guilt around a pregnancy decision. Would you like a referral?",
    "careful": "1986 case reports. The article does not address healing after an abortion has already happened. Leave out its miscarriage anecdotes.",
    "reachOut": "Guilt or grief around a pregnancy decision or loss, or a lifelong sense of not being wanted: a licensed therapist trained in ego-state therapy or clinical hypnosis.",
-   "evidence": "Case reports",
    "founder": "Helen H. Watkins and John G. Watkins",
    "origin": "Co-creators of Ego State Therapy, University of Montana",
-   "source": "Article: Treating the Trauma of Abortion (Watkins, 1986)",
    "stages": [
     {
      "stage": "Pregnancy",
@@ -375,10 +355,8 @@ window.MODALITIES = {
    "offer": "Some people find it healing to revisit their earliest experiences with a trained guide.",
    "careful": "The quiz describes three kinds of memory (historical, emotional, decision). Not verified against the source.",
    "reachOut": "Early memories or old wounds that keep shaping daily life and relationships: a trained hypnotherapist, or a licensed therapist if distress is strong.",
-   "evidence": "Practice-based",
    "founder": "Francois Gerland; Kelduyn Garland",
    "origin": "Co-founder of Birth the Change and Birthing the New Humanity; hypnotherapy trainer",
-   "source": "Video: How to Access Early Memories and Change Your Life (Gerland)",
    "stages": [
     {
      "stage": "Adulthood",
@@ -406,10 +384,8 @@ window.MODALITIES = {
    "offer": "There is a well-established therapy for traumatic memories, including a hard birth. Would you like a referral?",
    "careful": "Prenatal and transpersonal use in MacLean's article is case-based. EMDR for trauma in general has a broad research base.",
    "reachOut": "Flashbacks, nightmares, panic, or avoidance after a traumatic birth or early trauma: a licensed therapist trained in EMDR.",
-   "evidence": "Research-based",
    "founder": "Francine Shapiro; Catherine Anne MacLean (article)",
    "origin": "Shapiro describes it as integrating psychodynamic, experiential, behavioral, cognitive, body-based, and systems therapies.",
-   "source": "Article: Transpersonal Dimensions in Healing Pre/Perinatal Trauma with EMDR (MacLean)",
    "stages": [
     {
      "stage": "Birth",
@@ -446,10 +422,8 @@ window.MODALITIES = {
    "offer": "Here is a simple calming touch you can try, and there are practitioners if you want to go deeper.",
    "careful": "Deeper trauma needs a certified practitioner, since strong emotions can surface.",
    "reachOut": "Self-havening does not settle the feeling, or strong emotions surface during practice: a certified Havening practitioner.",
-   "evidence": "Practice-based",
    "founder": "Ronald Ruden, MD (founder); Alison Shaloe and Ellynne Skove (course presenters)",
    "origin": "Developed by Ronald Ruden. Havening Techniques is a registered trademark.",
-   "source": "Video: An Introduction to Havening (Shaloe and Skove)",
    "stages": [
     {
      "stage": "Pregnancy",
@@ -487,10 +461,8 @@ window.MODALITIES = {
    "offer": "Here is a simple tapping practice for stress. A practitioner can help with bigger things.",
    "careful": "Strong trauma needs a trained practitioner.",
    "reachOut": "Tapping brings up strong distress, or the issue is a significant trauma: a trained EFT practitioner or licensed therapist.",
-   "evidence": "Some research",
    "founder": "Gary Craig",
    "origin": "Created by Gary Craig. The basis for Matrix Reimprinting.",
-   "source": "Required reading: King, Heal Your Birth Heal Your Life",
    "stages": [
     {
      "stage": "Pregnancy",
@@ -528,10 +500,8 @@ window.MODALITIES = {
    "offer": "Some mothers find it healing to revisit their birth with support and give it a new ending.",
    "careful": "King cautions that significant trauma needs a practitioner. Based on a theory of a connecting energy field.",
    "reachOut": "A birth experience that still feels heavy or traumatic: a trained Matrix Birth ReImprinting practitioner, as King advises for significant trauma.",
-   "evidence": "Practice-based",
    "founder": "Sharon King; Karl Dawson (Matrix Reimprinting)",
    "origin": "Built on Karl Dawson's Matrix Reimprinting and Gary Craig's EFT. Now called Heal Your Birth.",
-   "source": "Required reading: King, Heal Your Birth Heal Your Life",
    "stages": [
     {
      "stage": "Pregnancy",
@@ -570,10 +540,8 @@ window.MODALITIES = {
    "offer": "Here is a short tapping practice some families use for calm.",
    "careful": "Consciousness-based, with little scientific research. Present it as complementary.",
    "reachOut": "Stress or imbalance that continues after simple tapping practices: a certified BodyTalk practitioner, alongside medical care for any health concern.",
-   "evidence": "Practice-based",
    "founder": "John Veltheim; Phyllis Klaus and Joann Fisher (course presenters)",
    "origin": "Developed in the 1990s by John Veltheim, an Australian chiropractor and acupuncturist. International BodyTalk Association founded 2000.",
-   "source": "Video: How Prenatal and Perinatal Experiences Reverberate Throughout a Person's Life (Klaus and Fisher)",
    "stages": [
     {
      "stage": "Pregnancy",
@@ -608,10 +576,8 @@ window.MODALITIES = {
    "offer": "Some parents enjoy a guided practice for connecting with their baby before birth.",
    "careful": "Outcome figures come from a retrospective study by practitioners who also teach the method.",
    "reachOut": "A mother who struggles to feel connected to her baby, or a pregnancy after loss: a certified Prenatal Bonding (BA) facilitator. Persistent low mood or anxiety: a perinatal mental health provider.",
-   "evidence": "Some research",
    "founder": "Jeno Raffai and Gyorgy Hidas; Gerhard Schroth and Anne Goertz-Schroth",
    "origin": "Developed in Hungary in the early 1990s (Bindungsanalyse)",
-   "source": "Video: Prenatal Bonding (BA): What, When, How, and Why (Barbara Decker)",
    "stages": [
     {
      "stage": "Pregnancy",
@@ -649,10 +615,8 @@ window.MODALITIES = {
    "offer": "Here is a meditation some mothers use to feel close to their womb and baby.",
    "careful": "Spiritual framework. Offer it as a contemplative practice.",
    "reachOut": "Old grief, a previous loss, or heaviness that meditation stirs up: a Heartfulness trainer for guidance, or a licensed therapist for grief or trauma.",
-   "evidence": "Practice-based",
    "founder": "Heartfulness Institute",
    "origin": "Heartfulness, a heart-centered meditation tradition",
-   "source": "Womb Cleaning slides and video (Heartfulness)",
    "stages": [
     {
      "stage": "Preconception",
@@ -685,10 +649,8 @@ window.MODALITIES = {
    "offer": "Your voice is familiar to your baby. Singing or talking can be calming for you both.",
    "careful": "Claims about voice tones and health are practice-based.",
    "reachOut": "A baby in the NICU: ask the care team about a board-certified music therapist.",
-   "evidence": "Some research",
    "founder": "Fred J. Schwartz, MD; Ani Williams",
    "origin": "Schwartz: anesthesiologist and music therapist. Williams: harpist, singer, and sound healer.",
-   "source": "Articles: Music for Babies (Schwartz); Music for Infants and Children; Sound Healing (Williams)",
    "stages": [
     {
      "stage": "Pregnancy",
@@ -731,10 +693,8 @@ window.MODALITIES = {
    "offer": "If a separation early on still feels unresolved, there is therapy that focuses on repairing that bond.",
    "careful": "The asthma link is Madrid's research. It does not replace asthma care.",
    "reachOut": "A separation at birth or NICU stay that still feels unresolved, or a child with asthma or bonding difficulty (alongside medical care): a therapist trained in Bonding Repair Therapy or clinical hypnosis.",
-   "evidence": "Some research",
    "founder": "Antonio (Tony) Madrid, PhD",
    "origin": "Clinical hypnosis, EMDR, and maternal-infant bonding work",
-   "source": "Video and article: Bonding Repair Therapy and Asthma (Madrid)",
    "stages": [
     {
      "stage": "Birth",
@@ -771,10 +731,8 @@ window.MODALITIES = {
    "offer": "Some people heal birth experiences through gentle body-based work.",
    "careful": "Present as complementary to medical and mental health care.",
    "reachOut": "Birth experiences that seem held in the body and do not ease with gentle self-care: a somatic psychotherapist.",
-   "evidence": "Practice-based",
    "founder": "Annie Brook, PhD",
    "origin": "Founder of the Brook Institute, with a background in Body-Mind Centering",
-   "source": "Video: Helping Parents, Children, and Adults Heal from Birth Trauma (Brook)",
    "stages": [
     {
      "stage": "Early childhood",
@@ -808,10 +766,8 @@ window.MODALITIES = {
    "offer": "Many parents find it healing to tell their child the real story of their beginning, gently.",
    "careful": "Grounded in a view of babies as conscious beings. Much of it rests on clinical experience.",
    "reachOut": "Families who want help telling a hard birth story or including their baby in healing: a practitioner trained in prenatal and perinatal psychology.",
-   "evidence": "Practice-based",
    "founder": "Wendy Anne McCarty, PhD, RN",
    "origin": "Nurse and psychologist; founding chair and core faculty at Santa Barbara Graduate Institute; author of Welcoming Consciousness",
-   "source": "Interview with Dr. Wendy Anne McCarty (Kate White)",
    "stages": [
     {
      "stage": "Preconception",
@@ -856,10 +812,8 @@ window.MODALITIES = {
    "offer": "Some families enjoy practices that honor the womb as the baby's first home.",
    "careful": "The claim that these practices are over 7,000 years old is the presenter's. Offer as contemplative and spiritual practice.",
    "reachOut": "Past trauma that surfaces through womb or family practices: a practitioner trained in somatic and prenatal psychology, or a licensed therapist.",
-   "evidence": "Practice-based",
    "founder": "Nina Ketscher, MA",
    "origin": "Clinical psychology with a somatic specialty; PPNE graduate and mentor; studied at Sri Kaleshwar's Soul University in India",
-   "source": "Video: The Mother's Womb: Wisdom for Prenatal Bonding (Ketscher)",
    "stages": [
     {
      "stage": "Preconception",

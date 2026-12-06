@@ -12,7 +12,7 @@ It writes two files with the same content:
 The spreadsheet is the source of truth. Nothing here rewrites its text, apart from the small
 wording changes in PUBLIC below, which keep course-only words off the public page. The only things
 added are an id for each modality and the "who it is for" groups the filter uses (see WHO below).
-The full citations for the "Source" column live in references.js.
+The sheet's source column is not used: the mandala does not list references.
 Uses only the Python standard library.
 """
 import csv, json, re, sys, zipfile, xml.etree.ElementTree as ET
@@ -24,7 +24,6 @@ TYPES_CSV = HERE / "data" / "types.csv"
 
 STAGES = ["Preconception", "Pregnancy", "Birth", "Fourth trimester", "Early childhood", "Adulthood"]
 TYPES = ["Somatic", "Relational", "Sound", "Contemplative", "Energetic", "Hypnotic", "Cognitive"]   # order around the wheel
-EVIDENCE = ["Research-based", "Some research", "Case reports", "Practice-based"]                    # strongest first
 
 # The "who it is for" filter. The card always shows the spreadsheet's own words; these groups only
 # decide which filter buttons a modality answers to. A modality can belong to several.
@@ -56,13 +55,11 @@ FIELDS = {   # spreadsheet column -> key in the data
     "How to offer it": "offer",
     "Be careful about": "careful",
     "Reach out if": "reachOut",
-    "Evidence level": "evidence",
     "Founder or key figures": "founder",
     "Origin": "origin",
-    "Source": "source",
 }
 # Other names a column may carry in the spreadsheet.
-ALIASES = {"Source": ["Module 12 source"]}
+ALIASES = {}
 
 # The mandala is public, so a few course-only words in the sheet are shown in general terms.
 PUBLIC = [
@@ -165,8 +162,6 @@ def main():
         m["whoGroups"] = [k for k, _, pats in WHO if any(re.search(p, m["who"], re.I) for p in pats)]
         if m["type"] not in TYPES:
             problems.append(f'{m["name"]}: type "{m["type"]}" is not one of {", ".join(TYPES)}')
-        if m["evidence"] not in EVIDENCE:
-            problems.append(f'{m["name"]}: evidence level "{m["evidence"]}" is not one of {", ".join(EVIDENCE)}')
         if not m["stages"]:
             problems.append(f'{m["name"]}: no "When it fits" column is filled in')
         if not m["whoGroups"]:
@@ -177,7 +172,6 @@ def main():
         "source": src.name,
         "stages": STAGES,
         "types": TYPES,
-        "evidence": EVIDENCE,
         "who": [{"id": k, "label": label} for k, label, _ in WHO],
         "typeInfo": type_info(src),
         "hasReachOut": "Reach out if" in head,
@@ -192,7 +186,7 @@ def main():
     print(f"Read {len(out)} modalities from {src.name}.")
     for m in out:
         groups = ", ".join(label for k, label, _ in WHO if k in m["whoGroups"])
-        print(f'  {m["name"]}  [{m["type"]}, {m["evidence"]}]  who: {groups}')
+        print(f'  {m["name"]}  [{m["type"]}]  who: {groups}')
     if not data["typeInfo"]:
         print('Note: no type descriptions found (a "Types" tab or data/types.csv).')
     if not data["hasReachOut"]:
