@@ -121,7 +121,7 @@ svg.filtering .wedge.off{opacity:.2}
 .core:focus-visible circle.disc{stroke:var(--ink);stroke-width:3}
 
 /* filters */
-.filters{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:10px;max-width:680px;margin:0 auto;width:100%}
+.filters{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:10px;width:100%;box-sizing:border-box}
 .fgroup{display:grid;grid-template-columns:118px 1fr;gap:8px;align-items:start;border:0;margin:0;padding:0;min-width:0}
 .fgroup legend{float:left;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:5px}
 @media (max-width:520px){.fgroup{grid-template-columns:1fr;gap:4px}}
@@ -166,13 +166,16 @@ svg.filtering .wedge.off{opacity:.2}
 .center-msg h2{font-family:var(--display);font-weight:400;font-size:30px;margin:0;line-height:1.15}
 .center-msg p{margin:0;max-width:62ch}
 
-section.about{margin-top:56px;display:grid;gap:18px;max-width:880px}
+section.about{margin-top:56px;display:grid;gap:18px}
+.about-cols{display:grid;gap:18px 56px;align-items:start}
+.about-col{display:grid;gap:18px;align-content:start}
+@media (min-width:901px){.about-cols{grid-template-columns:1fr 1fr}.about-col>h3:first-child{margin-top:0}}
 section.about h2{font-family:var(--display);font-weight:400;font-size:30px;margin:0}
 section.about h3{font-family:var(--display);font-weight:400;font-size:21px;margin:8px 0 0}
 section.about p{margin:0;max-width:68ch}
 section.about a{color:var(--ink)}
 .dirs{margin:0;padding-left:20px;display:grid;gap:6px}
-.foot{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:10px}
+.foot{max-width:none!important;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:10px}
 .loaderr{background:var(--surface);border:1px dashed var(--muted);border-radius:12px;padding:14px}
 @media (prefers-reduced-motion: reduce){.wedge,.petal,.tip,.coretip{transition:none}}
 </style>
@@ -200,10 +203,10 @@ try{ var t=localStorage.getItem("hm-theme"); if(t==="light"||t==="dark") documen
         <svg id="m" viewBox="-630 -630 1260 1260" role="group" aria-label="The Healing Modalities Mandala: twenty healing modalities as petals around the Seed of Life, colored by type, ringed by six life stages from preconception to adulthood.">
         </svg>
       </div>
-      <div class="filters" id="filters" role="region" aria-label="Filters"></div>
     </div>
 
     <div class="panel">
+      <div class="filters" id="filters" role="region" aria-label="Filters"></div>
       <div class="tabs" id="tabs" role="tablist" aria-label="Reading panel">
         <button class="tab" type="button" role="tab" id="tab-read" aria-selected="true" aria-controls="panel">How to read</button>
         <button class="tab" type="button" role="tab" id="tab-all" aria-selected="false" aria-controls="panel">All twenty</button>
@@ -214,9 +217,15 @@ try{ var t=localStorage.getItem("hm-theme"); if(t==="light"||t==="dark") documen
 
   <section class="about" id="about">
     <h2>About this mandala</h2>
+    <div class="about-cols">
+    <div class="about-col">
     <p>This mandala is a learning tool for prenatal and perinatal educators. It gathers twenty healing modalities taught in APPPAH's Prenatal and Perinatal Educator program and shows what each one is, who it serves, when in life it fits, what a person can explore on their own, and when to refer to a trained practitioner.</p>
     <h3>The educator's part</h3>
     <p>An educator describes and refers. This mandala does not teach anyone to practice these modalities. Each one requires its own training outside this program, and some also require a license. Each card names who can practice it.</p>
+    <h3>How it was made</h3>
+    <p>Every card comes from one reference spreadsheet, built from the readings and teachers of APPPAH's Prenatal and Perinatal Educator program. It describes each modality as its founders and teachers present it.</p>
+    </div>
+    <div class="about-col">
     <h3>Finding a practitioner</h3>
     <p>Each card lists where to look for that modality. Two general directories can help with any of them:</p>
     <ul class="dirs">
@@ -225,8 +234,8 @@ try{ var t=localStorage.getItem("hm-theme"); if(t==="light"||t==="dark") documen
     </ul>
     <div class="care-note" id="care-note"></div>
     <p>Links marked <span class="mc-flag" style="margin:0">not verified</span> or <span class="mc-flag" style="margin:0">from course notes</span> come from the course materials and have not yet been checked.</p>
-    <h3>How it was made</h3>
-    <p>Every card comes from one reference spreadsheet, built from the readings and teachers of APPPAH's Prenatal and Perinatal Educator program. It describes each modality as its founders and teachers present it.</p>
+    </div>
+    </div>
     <p class="foot">Created by Erin Singleton, a student in APPPAH's Prenatal &amp; Perinatal Educator certification. An educational map, not medical advice.</p>
   </section>
 </div>
@@ -466,7 +475,7 @@ function showIntro(user){
       <li><b>Outer band</b><p>Tap a type to see only its modalities. Hover over it to read what the type means.</p></li>
     </ul>
     <p>Each card follows the path an educator walks with a family: what the modality is, how to speak about it, what a family can explore on their own, when to go deeper with a practitioner, and when to reach out.</p>
-    <p>The filters under the mandala find modalities by who they are for, their type, and when they fit.</p>
+    <p>The filters find modalities by who they are for, their type, and when they fit.</p>
   </div>`;
   reveal(user);
 }
