@@ -32,7 +32,7 @@ The build checks that every type is one it knows and reports anything it could n
 
 **Reach out if.** Each card's third step shows the sheet's "Reach out if" text. One general line appears once, in the About section: "Thoughts of self-harm, severe depression, or a medical emergency: call or text 988, or call 911." That line is set as `CRISIS` in `modality-card.js`.
 
-**Course wording.** The page is public, so `build.py` shows two course-only phrases in general terms: "from module notes" becomes "from course notes", and "(module presenters)" becomes "(course presenters)" (see `PUBLIC`). The sheet's source column is not used; the mandala does not list references.
+**Course wording.** The page is public, so `build.py` shows "(module presenters)" as "(course presenters)" and leaves out the sheet's link notes, such as "(from module notes)" and "Not verified" (see `PUBLIC`). The sheet's source column is not used; the mandala does not list references.
 
 ## Files
 

@@ -15,35 +15,27 @@
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const typeKey = t => String(t).toLowerCase().replace(/[^a-z]+/g, "");
 
-  // Words in the sheet that say a link has not been checked yet; they are shown as a small label.
-  const FLAG = /\((?:[^()]*?(?:not verified|from (?:module|course) notes)[^()]*)\)|\bNot verified\b\.?/gi;
   // Web addresses written without https://, such as "iahp.com" or "emdria.org/find-an-emdr-therapist".
   const URL = /\b((?:https?:\/\/)?(?:[a-z0-9-]+\.)+(?:com|org|net|info|edu|de|uk|co\.uk)(?:\/[\w\-./%#?=&]*[\w/])?)/gi;
   // Names in the sheet that stand for a directory named in the brief.
   const NAMED = {"APPPAH Practitioner Directory": "https://birthpsychology.com/directory-map/"};
 
-  function flagged(text){
-    // escape, then mark the "not verified" and "from course notes" notes
-    let out = "", last = 0;
-    text.replace(FLAG, (m, i) => { out += esc(text.slice(last, i)) + `<span class="mc-flag">${esc(m.replace(/^\(|\)$/g, "").replace(/\.$/, ""))}</span>`; last = i + m.length; return m; });
-    return out + esc(text.slice(last));
-  }
   function linked(text){
     let html = "", last = 0;
     for (const [name, href] of Object.entries(NAMED)) {
       const i = text.indexOf(name);
       if (i >= 0 && !URL.test(text)) {
         URL.lastIndex = 0;
-        return flagged(text.slice(0, i)) + `<a href="${href}" target="_blank" rel="noopener">${esc(name)}</a>` + flagged(text.slice(i + name.length));
+        return esc(text.slice(0, i)) + `<a href="${href}" target="_blank" rel="noopener">${esc(name)}</a>` + esc(text.slice(i + name.length));
       }
       URL.lastIndex = 0;
     }
     text.replace(URL, (m, _u, i) => {
       const href = /^https?:/i.test(m) ? m : "https://" + m;
-      html += flagged(text.slice(last, i)) + `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(m)}</a>`;
+      html += esc(text.slice(last, i)) + `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(m)}</a>`;
       last = i + m.length; return m;
     });
-    return html + flagged(text.slice(last));
+    return html + esc(text.slice(last));
   }
 
   // "Does it hurt? No, the touch is very light. Is it safe? ..." -> question and answer pairs, words unchanged
@@ -79,7 +71,7 @@
     const strip = `<ol class="mc-strip" aria-label="When it fits">${stages.map(s =>
       `<li class="${fits.has(s) ? "on" : ""}"><span>${esc(s)}</span>${fits.has(s) ? "" : `<span class="mc-sr"> (not listed)</span>`}</li>`).join("")}</ol>`;
     const when = strip + `<ul class="mc-when">${m.stages.map(s => `<li><b>${esc(s.stage)}</b> ${esc(s.text)}</li>`).join("")}</ul>`;
-    const find = m.find ? `<ul class="mc-find">${m.find.split(/\s*\|\s*/).map(x => `<li>${linked(x)}</li>`).join("")}</ul>` : "";
+    const find = m.find ? `<ul class="mc-find">${m.find.split(/\s*\|\s*/).filter(Boolean).map(x => `<li>${linked(x)}</li>`).join("")}</ul>` : "";
 
     return `<article class="mc" style="--mc-c:var(--t-${k}, #6E8B57);--mc-tint:var(--t-${k}-tint, #CFDDBE)">
   <header class="mc-head">

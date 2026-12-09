@@ -10,7 +10,7 @@ It writes two files with the same content:
     modalities.js    the same data as a script, so the mandala also opens straight from a folder
 
 The spreadsheet is the source of truth. Nothing here rewrites its text, apart from the small
-wording changes in PUBLIC below, which keep course-only words off the public page. The only things
+wording changes in PUBLIC below, which keep course-only words and link notes off the public page. The only things
 added are an id for each modality and the "who it is for" groups the filter uses (see WHO below).
 The sheet's source column is not used: the mandala does not list references.
 Uses only the Python standard library.
@@ -61,10 +61,14 @@ FIELDS = {   # spreadsheet column -> key in the data
 # Other names a column may carry in the spreadsheet.
 ALIASES = {}
 
-# The mandala is public, so a few course-only words in the sheet are shown in general terms.
+# The mandala is public, so a few course-only words in the sheet are shown in general terms,
+# and the sheet's notes about where a link came from or whether it was checked are left out.
 PUBLIC = [
-    (r"\bfrom module notes\b", "from course notes"),
     (r"\(module presenters\)", "(course presenters)"),
+    (r"\s*\(from (?:module|course) notes[^()]*\)", ""),
+    (r"\s*\(not verified\)", ""),
+    (r"\s*Not verified against the source\.?", ""),
+    (r"\bNot verified\.?\s*", ""),
 ]
 REQUIRED = [c for c in FIELDS if c not in ("Reach out if", "My referrals")] + [f"When it fits: {s}" for s in STAGES]
 
@@ -157,7 +161,7 @@ def main():
             text = rec.get(column, "")
             for pat, plain in PUBLIC:
                 text = re.sub(pat, plain, text, flags=re.I)
-            m[key] = text
+            m[key] = text.strip()
         m["stages"] = [{"stage": s, "text": rec[f"When it fits: {s}"]} for s in STAGES if rec[f"When it fits: {s}"]]
         m["whoGroups"] = [k for k, _, pats in WHO if any(re.search(p, m["who"], re.I) for p in pats)]
         if m["type"] not in TYPES:
