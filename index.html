@@ -122,8 +122,8 @@ svg.filtering .wedge.off{opacity:.2}
 
 /* filters */
 .filters{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:10px;width:100%;box-sizing:border-box}
-.fgroup{display:grid;grid-template-columns:118px 1fr;gap:8px;align-items:start;border:0;margin:0;padding:0;min-width:0}
-.fgroup legend{float:left;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:5px}
+.fgroup{display:grid;grid-template-columns:118px minmax(0,1fr);gap:8px;align-items:start;min-width:0}
+.fgroup .flabel{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:5px}
 @media (max-width:520px){.fgroup{grid-template-columns:1fr;gap:4px}}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{font:inherit;font-size:13.5px;font-weight:600;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
@@ -203,10 +203,10 @@ try{ var t=localStorage.getItem("hm-theme"); if(t==="light"||t==="dark") documen
         <svg id="m" viewBox="-630 -630 1260 1260" role="group" aria-label="The Healing Modalities Mandala: twenty healing modalities as petals around the Seed of Life, colored by type, ringed by six life stages from preconception to adulthood.">
         </svg>
       </div>
+      <div class="filters" id="filters" role="region" aria-label="Filters"></div>
     </div>
 
     <div class="panel">
-      <div class="filters" id="filters" role="region" aria-label="Filters"></div>
       <div class="tabs" id="tabs" role="tablist" aria-label="Reading panel">
         <button class="tab" type="button" role="tab" id="tab-read" aria-selected="true" aria-controls="panel">How to read</button>
         <button class="tab" type="button" role="tab" id="tab-all" aria-selected="false" aria-controls="panel">All twenty</button>
@@ -336,8 +336,8 @@ const on={who:new Set(),type:new Set(),stage:new Set()};
 const matches=m=>FILTERS.every(F=>!on[F.id].size || [...on[F.id]].some(v=>F.test(m,v)));
 const filtering=()=>FILTERS.some(F=>on[F.id].size);
 const fbox=document.getElementById("filters");
-fbox.innerHTML=FILTERS.map(F=>`<fieldset class="fgroup"><legend>${F.label}</legend><div class="chips">${F.options.map(o=>
-  `<button type="button" class="chip" aria-pressed="false" data-f="${F.id}" data-v="${esc(o.v)}">${o.sw?`<span class="sw" style="background:${o.sw}"></span>`:""}${esc(o.label)}</button>`).join("")}</div></fieldset>`).join("")
+fbox.innerHTML=FILTERS.map(F=>`<div class="fgroup" role="group" aria-labelledby="fl-${F.id}"><span class="flabel" id="fl-${F.id}">${F.label}</span><div class="chips">${F.options.map(o=>
+  `<button type="button" class="chip" aria-pressed="false" data-f="${F.id}" data-v="${esc(o.v)}">${o.sw?`<span class="sw" style="background:${o.sw}"></span>`:""}${esc(o.label)}</button>`).join("")}</div></div>`).join("")
   +`<div class="fstatus"><span id="fcount"></span><button type="button" class="btn" id="fclear" hidden>Clear filters</button></div>`;
 fbox.addEventListener("click",e=>{ const b=e.target.closest(".chip"); if(!b) return;
   const s=on[b.dataset.f], v=b.dataset.v; s.has(v)?s.delete(v):s.add(v); applyFilters(); });

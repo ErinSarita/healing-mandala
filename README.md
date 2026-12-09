@@ -14,7 +14,7 @@ Created by Erin Singleton, a student in APPPAH's Prenatal & Perinatal Educator c
 
 Each card follows the path an educator walks with a family, ending in three steps: explore it yourself, go deeper with a practitioner, and reach out if.
 
-Filters beside the wheel (below it on narrow screens) find modalities by who they are for, type, and when they fit.
+Filters under the wheel find modalities by who they are for, type, and when they fit.
 
 ## The data
 
