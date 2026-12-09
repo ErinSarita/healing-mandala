@@ -20,7 +20,7 @@
   // Web addresses written without https://, such as "iahp.com" or "emdria.org/find-an-emdr-therapist".
   const URL = /\b((?:https?:\/\/)?(?:[a-z0-9-]+\.)+(?:com|org|net|info|edu|de|uk|co\.uk)(?:\/[\w\-./%#?=&]*[\w/])?)/gi;
   // Names in the sheet that stand for a directory named in the brief.
-  const NAMED = {"APPPAH Practitioner Directory": "https://birthpsychology.com/"};
+  const NAMED = {"APPPAH Practitioner Directory": "https://birthpsychology.com/directory-map/"};
 
   function flagged(text){
     // escape, then mark the "not verified" and "from course notes" notes
@@ -67,8 +67,7 @@
   // One general line the host page can show, for example in its About section.
   const CRISIS = "Thoughts of self-harm, severe depression, or a medical emergency: call or text 988, or call 911.";
   function crisisLine(){
-    const html = esc(CRISIS).replace("text 988", `text <a href="tel:988">988</a>`).replace("call 911", `call <a href="tel:911">911</a>`);
-    return `<p class="mc-crisis">${html}</p>`;
+    return `<p class="mc-crisis">${esc(CRISIS)}</p>`;
   }
   // a heart held in an open hand
   const CARE_ICON = `<svg class="mc-reach-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11C9.5 9.2 8 7.9 8 6.3 8 5.1 8.9 4.2 10 4.2c.9 0 1.6.5 2 1.2.4-.7 1.1-1.2 2-1.2 1.1 0 2 .9 2 2.1 0 1.6-1.5 2.9-4 4.7z" fill="currentColor" fill-opacity=".22"/><path d="M3 14h3l3 1h3.2a1.5 1.5 0 0 1 0 3H9"/><path d="M12.2 18l4.6-1.8 2.7-1.4a1.4 1.4 0 0 1 1.5 2.3l-5.6 3.3a3 3 0 0 1-2.3.4L6 19.5H3"/></svg>`;
