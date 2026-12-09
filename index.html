@@ -193,7 +193,7 @@ try{ var t=localStorage.getItem("hm-theme"); if(t==="light"||t==="dark") documen
     </button>
     <div class="eyebrow">Prenatal &amp; Perinatal Healing</div>
     <h1>The Healing Modalities Mandala</h1>
-    <p class="lede">A teaching map of twenty healing modalities from prenatal and perinatal psychology. Each petal is one modality, colored by its type. The thin rings around the petals show when in life it fits, from preconception to adulthood. Tap a petal to read what it is, who it serves, what a family can explore on their own, and when to refer to a trained practitioner.</p>
+    <p class="lede">A reference map of twenty healing modalities from prenatal and perinatal psychology, for anyone who wants to understand their options for healing the earliest parts of life. Each petal is one modality, colored by its type. The thin rings around the petals show when in life it fits, from preconception to adulthood. Tap a petal to read what it is, who it serves, what a person can explore on their own, and when to look for a trained practitioner.</p>
   </header>
 
   <div class="main">
@@ -204,7 +204,6 @@ try{ var t=localStorage.getItem("hm-theme"); if(t==="light"||t==="dark") documen
         <svg id="m" viewBox="-630 -630 1260 1260" role="group" aria-label="The Healing Modalities Mandala: twenty healing modalities as petals around the Seed of Life, colored by type, ringed by six life stages from preconception to adulthood.">
         </svg>
       </div>
-      <div class="filters" id="filters" role="region" aria-label="Filters"></div>
     </div>
 
     <div class="panel">
@@ -220,13 +219,16 @@ try{ var t=localStorage.getItem("hm-theme"); if(t==="light"||t==="dark") documen
     <h2>About this mandala</h2>
     <div class="about-cols">
     <div class="about-col">
-    <p>This mandala is a learning tool for prenatal and perinatal educators. It gathers twenty healing modalities taught in APPPAH's Prenatal and Perinatal Educator program and shows what each one is, who it serves, when in life it fits, what a person can explore on their own, and when to refer to a trained practitioner.</p>
+    <p>This mandala is a reference and a place to begin. It gathers twenty healing modalities taught in APPPAH's Prenatal and Perinatal Educator program and gives a basic understanding of each one: what it is, who it serves, when in life it fits, what a person can explore on their own, and when to look for a trained practitioner.</p>
+    <h3>Who it serves</h3>
+    <p>It is made to be used in layers. Educators can use it to explore ways to go deeper into this work themselves, and as a reference when guiding others toward this kind of healing. Parents can use it to learn their options. It is also for anyone who wants to heal something that began early in their life.</p>
+    <p>The modalities reach across a whole life, from the prenate and newborn to the baby, the child, and the adult. An adult does not need to be a parent to find something here. Many come to this work to heal a part of themselves that began in the womb, at birth, or in childhood.</p>
     <h3>The educator's part</h3>
     <p>An educator describes and refers. This mandala does not teach anyone to practice these modalities. Each one requires its own training outside this program, and some also require a license. Each card names who can practice it.</p>
-    <h3>How it was made</h3>
-    <p>Every card comes from one reference spreadsheet, built from the readings and teachers of APPPAH's Prenatal and Perinatal Educator program. It describes each modality as its founders and teachers present it.</p>
     </div>
     <div class="about-col">
+    <h3>How it was made</h3>
+    <p>Every card comes from one reference spreadsheet, built from the readings and teachers of APPPAH's Prenatal and Perinatal Educator program. It describes each modality as its founders and teachers present it.</p>
     <h3>Finding a practitioner</h3>
     <p>Each card lists where to look for that modality. Two general directories can help with any of them:</p>
     <ul class="dirs">
@@ -335,21 +337,21 @@ const FILTERS=[
 const on={who:new Set(),type:new Set(),stage:new Set()};
 const matches=m=>FILTERS.every(F=>!on[F.id].size || [...on[F.id]].some(v=>F.test(m,v)));
 const filtering=()=>FILTERS.some(F=>on[F.id].size);
-const fbox=document.getElementById("filters");
+const fbox=document.createElement("div"); fbox.className="filters"; fbox.id="filters"; fbox.setAttribute("role","region"); fbox.setAttribute("aria-label","Filters");
 fbox.innerHTML=FILTERS.map(F=>`<div class="fgroup" role="group" aria-labelledby="fl-${F.id}"><span class="flabel" id="fl-${F.id}">${F.label}</span><div class="chips">${F.options.map(o=>
   `<button type="button" class="chip" aria-pressed="false" data-f="${F.id}" data-v="${esc(o.v)}">${o.sw?`<span class="sw" style="background:${o.sw}"></span>`:""}${esc(o.label)}</button>`).join("")}</div></div>`).join("")
   +`<div class="fstatus"><span id="fcount"></span><button type="button" class="btn" id="fclear" hidden>Clear filters</button></div>`;
 fbox.addEventListener("click",e=>{ const b=e.target.closest(".chip"); if(!b) return;
   const s=on[b.dataset.f], v=b.dataset.v; s.has(v)?s.delete(v):s.add(v); applyFilters(); });
-document.getElementById("fclear").addEventListener("click",()=>{ Object.values(on).forEach(s=>s.clear()); applyFilters(); });
+fbox.querySelector("#fclear").addEventListener("click",()=>{ Object.values(on).forEach(s=>s.clear()); applyFilters(); });
 function setFilter(id,v){ Object.values(on).forEach(s=>s.clear()); on[id].add(v); applyFilters(); }
 function applyFilters(){
   fbox.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",on[b.dataset.f].has(b.dataset.v)));
   const n=MODS.filter(matches).length, any=filtering();
   svg.classList.toggle("filtering",any);
   wedges.forEach((g,i)=>g.classList.toggle("off",any&&!matches(MODS[i])));
-  document.getElementById("fcount").innerHTML= any ? `<b>${n}</b> of ${N} modalities match` : `Showing all ${N} modalities. Choose any filters to narrow them.`;
-  document.getElementById("fclear").hidden=!any;
+  fbox.querySelector("#fcount").innerHTML= any ? `<b>${n}</b> of ${N} modalities match` : `Showing all ${N} modalities. Choose any filters to narrow them.`;
+  fbox.querySelector("#fclear").hidden=!any;
   if(view==="all") showAll();
 }
 
@@ -461,7 +463,7 @@ function setTab(which){ Object.entries(tabs).forEach(([k,b])=>b.setAttribute("ar
 tabs.read.addEventListener("click",()=>showIntro(true));
 tabs.all.addEventListener("click",()=>showAll(true));
 const sw=c=>`<span class="sw" style="background:${c}"></span>`;
-// The wheel and filters scroll with the page, then stay in view once the bottom of the filters is on screen.
+// The wheel scrolls with the page, then stays in view once all of it is on screen.
 const stageEl=document.querySelector(".stage");
 function fitStage(){ stageEl.style.setProperty("--stage-top", Math.min(12, innerHeight - stageEl.offsetHeight - 12) + "px"); }
 addEventListener("resize", fitStage);
@@ -480,9 +482,10 @@ function showIntro(user){
       <li><b>Rings</b><p>A filled mark means the modality fits that stage of life. Hover over it to read how.</p></li>
       <li><b>Outer band</b><p>Tap a type to see only its modalities. Hover over it to read what the type means.</p></li>
     </ul>
-    <p>Each card follows the path an educator walks with a family: what the modality is, how to speak about it, what a family can explore on their own, when to go deeper with a practitioner, and when to reach out.</p>
+    <p>Each card follows a path: what the modality is, what it means in plain words, what a person can explore on their own, when to go deeper with a practitioner, and when to reach out.</p>
     <p>The filters find modalities by who they are for, their type, and when they fit.</p>
   </div>`;
+  panel.querySelector(".intro").appendChild(fbox);
   reveal(user);
 }
 function showCenter(user){
