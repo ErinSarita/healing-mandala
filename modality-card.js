@@ -86,7 +86,8 @@
   </div>
   ${section("When it fits", when)}
   ${section("What a session looks like", para(m.session))}
-  ${section("Questions a family might ask", m.questions ? qa(m.questions) : "")}
+  ${/* Hidden for now while Erin decides whether to keep it. To show it again, replace this whole line with:
+     ${section("Questions a family might ask", m.questions ? qa(m.questions) : "")}  */ ""}
   ${section("How to offer it", m.offer ? `<blockquote>${esc(m.offer)}</blockquote>` : "")}
   ${section("Be careful about", para(m.careful), "mc-care")}
   <div class="mc-path">
