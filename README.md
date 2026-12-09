@@ -32,6 +32,8 @@ The build checks that every type is one it knows and reports anything it could n
 
 **Reach out if.** Each card's third step shows the sheet's "Reach out if" text. One general line appears once, in the About section: "Thoughts of self-harm, severe depression, or a medical emergency: call or text 988, or call 911." That line is set as `CRISIS` in `modality-card.js`.
 
+**Session text.** `data/sessions.csv` holds longer "What a session looks like" text for ten modalities, drawn from the Module 12 readings named in its "Drawn from" column. Claude drafted it for Erin's review. A row there replaces the spreadsheet's text for that modality; delete a row to go back to the sheet, and rebuild.
+
 **Course wording.** The page is public, so `build.py` shows "(module presenters)" as "(course presenters)" and leaves out the sheet's link notes, such as "(from module notes)" and "Not verified" (see `PUBLIC`). The sheet's source column is not used; the mandala does not list references.
 
 ## Files

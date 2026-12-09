@@ -79,8 +79,8 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,5vw,54px);lin
 
 .main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:start}
 @media (max-width:900px){.main{grid-template-columns:1fr}}
-.stage{position:sticky;top:12px;display:grid;gap:14px;max-height:calc(100vh - 24px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:4px 6px 12px 2px}
-@media (max-width:900px){.stage{position:static;max-height:none;overflow:visible;padding:0}}
+.stage{position:sticky;top:var(--stage-top,12px);display:grid;gap:14px;padding:4px 6px 12px 2px}
+@media (max-width:900px){.stage{position:static;padding:0}}
 .svgbox{width:100%;max-width:760px;margin:0 auto;aspect-ratio:1/1;position:relative}
 svg#m{width:100%;height:100%;display:block;overflow:visible}
 
@@ -240,8 +240,8 @@ try{ var t=localStorage.getItem("hm-theme"); if(t==="light"||t==="dark") documen
   </section>
 </div>
 
-<script src="modalities.js?v=3"></script>
-<script src="modality-card.js?v=5"></script>
+<script src="modalities.js?v=4"></script>
+<script src="modality-card.js?v=6"></script>
 <script>
 (function(){
 "use strict";
@@ -461,6 +461,12 @@ function setTab(which){ Object.entries(tabs).forEach(([k,b])=>b.setAttribute("ar
 tabs.read.addEventListener("click",()=>showIntro(true));
 tabs.all.addEventListener("click",()=>showAll(true));
 const sw=c=>`<span class="sw" style="background:${c}"></span>`;
+// The wheel and filters scroll with the page, then stay in view once the bottom of the filters is on screen.
+const stageEl=document.querySelector(".stage");
+function fitStage(){ stageEl.style.setProperty("--stage-top", Math.min(12, innerHeight - stageEl.offsetHeight - 12) + "px"); }
+addEventListener("resize", fitStage);
+if (window.ResizeObserver) new ResizeObserver(fitStage).observe(stageEl);
+fitStage();
 function reveal(user){ if(user && window.matchMedia("(max-width:900px)").matches) panel.scrollIntoView({behavior:"smooth",block:"start"}); }
 function markSel(){ wedges.forEach(g=>g.classList.toggle("sel",g.dataset.id===selId)); }
 

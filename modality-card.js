@@ -88,7 +88,6 @@
   ${section("What a session looks like", para(m.session))}
   ${/* Hidden for now while Erin decides whether to keep it. To show it again, replace this whole line with:
      ${section("Questions a family might ask", m.questions ? qa(m.questions) : "")}  */ ""}
-  ${section("How to offer it", m.offer ? `<blockquote>${esc(m.offer)}</blockquote>` : "")}
   ${section("Be careful about", para(m.careful), "mc-care")}
   <div class="mc-path">
     <section class="mc-step"><h3><span class="mc-n">1</span>Explore it yourself</h3>${m.selfHelp ? para(m.selfHelp) : placeholder("Self-help elements are not filled in for this modality yet.")}</section>
@@ -133,7 +132,6 @@
 .mc-qa{margin:0;display:grid;gap:4px}
 .mc-qa dt{font-family:var(--display,Georgia,serif);font-size:17px;margin-top:4px}
 .mc-qa dd{margin:0 0 4px;color:var(--mc-ink)}
-.mc blockquote{margin:0;padding:8px 14px;border-left:3px solid var(--mc-c);font-family:var(--display,Georgia,serif);font-size:17.5px;line-height:1.4}
 .mc-care{border:1px solid var(--mc-line);border-radius:12px;padding:12px 14px}
 .mc-path{display:grid;gap:10px;margin-top:4px}
 .mc-step{display:grid;gap:6px;background:var(--mc-surface);border:1px solid var(--mc-line);border-radius:14px;padding:14px 16px}
