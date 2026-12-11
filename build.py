@@ -26,6 +26,8 @@ TYPES_CSV = HERE / "data" / "types.csv"
 SESSIONS_CSV = HERE / "data" / "sessions.csv"
 # Fuller "Explore it yourself" text drawn from the Module 12 readings, drafted for review. Works the same way.
 SELFHELP_CSV = HERE / "data" / "selfhelp.csv"
+# Words a reader can tap for a short definition, drafted for review. Each card underlines the first use of each word.
+GLOSSARY_CSV = HERE / "data" / "glossary.csv"
 
 STAGES = ["Preconception", "Pregnancy", "Birth", "Fourth trimester", "Early childhood", "Adulthood"]
 TYPES = ["Somatic", "Relational", "Sound", "Contemplative", "Energetic", "Hypnotic", "Cognitive"]   # order around the wheel
@@ -162,6 +164,16 @@ def main():
                 if len(sr) > 1 and sr[0].strip() and sr[1].strip():
                     found[sr[0].strip()] = sr[1].strip()
         return found
+    def glossary():
+        if not GLOSSARY_CSV.exists():
+            return []
+        found = []
+        for g in read_csv(GLOSSARY_CSV)[1:]:
+            g = [x.strip() for x in g] + ["", "", ""]
+            if g[0] and g[2]:
+                forms = [g[0]] + [f.strip() for f in g[1].split("|") if f.strip()]
+                found.append({"term": g[0], "forms": forms, "def": g[2]})
+        return found
     sessions = overlay(SESSIONS_CSV)
     selfhelp = overlay(SELFHELP_CSV)
 
@@ -198,6 +210,7 @@ def main():
         "who": [{"id": k, "label": label} for k, label, _ in WHO],
         "typeInfo": type_info(src),
         "hasReachOut": "Reach out if" in head,
+        "glossary": glossary(),
         "modalities": out,
     }
     text = json.dumps(data, ensure_ascii=False, indent=1)

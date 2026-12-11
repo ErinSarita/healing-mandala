@@ -61,6 +61,136 @@
   "Cognitive": "Healing through the way the mind stores memory. A structured process helps disturbing memories, including birth experiences, lose their charge."
  },
  "hasReachOut": true,
+ "glossary": [
+  {
+   "term": "Imprint",
+   "forms": [
+    "Imprint",
+    "imprints",
+    "imprinted"
+   ],
+   "def": "A trauma or a pattern from early life, held in the body and mind, that can block health and wellness."
+  },
+  {
+   "term": "Somatic",
+   "forms": [
+    "Somatic"
+   ],
+   "def": "Working through the body, not only through talk."
+  },
+  {
+   "term": "Ego state",
+   "forms": [
+    "Ego state",
+    "ego states",
+    "ego-state",
+    "ego-states"
+   ],
+   "def": "A part of the personality. Some form naturally, and some split off during trauma."
+  },
+  {
+   "term": "Affect bridge",
+   "forms": [
+    "Affect bridge"
+   ],
+   "def": "A hypnosis technique that follows a feeling felt now back to an earlier time when the same feeling was felt."
+  },
+  {
+   "term": "Regression",
+   "forms": [
+    "Regression"
+   ],
+   "def": "Returning in the mind, often in hypnosis, to an earlier time such as the womb or birth, to find where a fear or belief began."
+  },
+  {
+   "term": "Inner child",
+   "forms": [
+    "Inner child"
+   ],
+   "def": "The younger self who still carries early feelings."
+  },
+  {
+   "term": "Prenatal",
+   "forms": [
+    "Prenatal",
+    "pre-natal"
+   ],
+   "def": "Before birth: the time in the womb, from conception to birth."
+  },
+  {
+   "term": "Perinatal",
+   "forms": [
+    "Perinatal",
+    "peri-natal"
+   ],
+   "def": "Around the time of birth: late pregnancy, birth, and the days just after."
+  },
+  {
+   "term": "Fourth trimester",
+   "forms": [
+    "Fourth trimester"
+   ],
+   "def": "The first three months after birth, as a baby adjusts to life outside the womb."
+  },
+  {
+   "term": "NICU",
+   "forms": [
+    "NICU"
+   ],
+   "def": "Neonatal Intensive Care Unit: the hospital unit that cares for premature or very ill newborns."
+  },
+  {
+   "term": "Regulation",
+   "forms": [
+    "Regulation"
+   ],
+   "def": "Settling the body and feelings back to calm. Babies first do this through a caregiver's closeness."
+  },
+  {
+   "term": "Contemplative",
+   "forms": [
+    "Contemplative"
+   ],
+   "def": "Healing through stillness and inner attention."
+  },
+  {
+   "term": "Hypnoanalytic",
+   "forms": [
+    "Hypnoanalytic"
+   ],
+   "def": "Combining hypnosis with exploring the feelings and memories beneath a problem."
+  },
+  {
+   "term": "Induction",
+   "forms": [
+    "Induction"
+   ],
+   "def": "The opening of a hypnosis session, when the guide leads the person into a relaxed, focused state."
+  },
+  {
+   "term": "Body-Mind Centering",
+   "forms": [
+    "Body-Mind Centering"
+   ],
+   "def": "A movement and body awareness practice. Brook drew on it in her somatic work."
+  },
+  {
+   "term": "Cortices",
+   "forms": [
+    "Cortices"
+   ],
+   "def": "In BodyTalk, a simple tapping technique for the three brains: head, heart, and gut."
+  },
+  {
+   "term": "Samskaras",
+   "forms": [
+    "Samskaras",
+    "samskāras",
+    "samskara"
+   ],
+   "def": "Deep mental and emotional imprints."
+  }
+ ],
  "modalities": [
   {
    "id": "craniosacral-therapy-cst",

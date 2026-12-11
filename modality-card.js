@@ -53,7 +53,28 @@
   function section(title, body, cls){
     return body ? `<section class="mc-sec${cls ? " " + cls : ""}"><h3>${title}</h3>${body}</section>` : "";
   }
-  const para = t => t ? `<p>${esc(t)}</p>` : "";
+  // Tap-to-define: the first use of each glossary word in a card becomes a small button.
+  let GL = [], GLsrc = null, used = new Set();
+  const rx = f => f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/[- ]/g, "[- ]");
+  function setGlossary(list){
+    if (list === GLsrc) return;
+    GLsrc = list;
+    GL = (list || []).map(g => ({...g, re: new RegExp("\\b(?:" + g.forms.map(rx).join("|") + ")\\b", "i")}));
+  }
+  function gloss(html){
+    const hold = [];
+    for (const g of GL) {
+      if (used.has(g.term)) continue;
+      const hit = html.match(g.re);
+      if (!hit) continue;
+      used.add(g.term);
+      hold.push(`<button type="button" class="mc-term" aria-expanded="false" data-term="${esc(g.term)}" data-def="${esc(g.def)}">${hit[0]}</button>`);
+      html = html.slice(0, hit.index) + "\u0000" + (hold.length - 1) + "\u0000" + html.slice(hit.index + hit[0].length);
+    }
+    return html.replace(/\u0000(\d+)\u0000/g, (_, i) => hold[i]);
+  }
+  const text = t => gloss(esc(t));
+  const para = t => t ? `<p>${text(t)}</p>` : "";
   const placeholder = what => `<p class="mc-todo"><span class="mc-flag">Placeholder</span> ${what}</p>`;
 
   // One general line the host page can show, for example in its About section.
@@ -65,19 +86,20 @@
   const CARE_ICON = `<svg class="mc-reach-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11C9.5 9.2 8 7.9 8 6.3 8 5.1 8.9 4.2 10 4.2c.9 0 1.6.5 2 1.2.4-.7 1.1-1.2 2-1.2 1.1 0 2 .9 2 2.1 0 1.6-1.5 2.9-4 4.7z" fill="currentColor" fill-opacity=".22"/><path d="M3 14h3l3 1h3.2a1.5 1.5 0 0 1 0 3H9"/><path d="M12.2 18l4.6-1.8 2.7-1.4a1.4 1.4 0 0 1 1.5 2.3l-5.6 3.3a3 3 0 0 1-2.3.4L6 19.5H3"/></svg>`;
 
   function render(m, data){
+    setGlossary(data && data.glossary); used = new Set();
     const k = typeKey(m.type);
     const stages = (data && data.stages) || m.stages.map(s => s.stage);
     const fits = new Map(m.stages.map(s => [s.stage, s.text]));
     const strip = `<ol class="mc-strip" aria-hidden="true">${stages.map(s =>
       `<li class="${fits.has(s) ? "on" : ""}"><span>${esc(s)}</span></li>`).join("")}</ol>`;
-    const when = strip + `<ul class="mc-when">${m.stages.map(s => `<li><b>${esc(s.stage)}</b> ${esc(s.text)}</li>`).join("")}</ul>`;
+    const when = strip + `<ul class="mc-when">${m.stages.map(s => `<li><b>${text(s.stage)}</b> ${text(s.text)}</li>`).join("")}</ul>`;
     const find = m.find ? `<ul class="mc-find">${m.find.split(/\s*\|\s*/).filter(Boolean).map(x => `<li>${linked(x)}</li>`).join("")}</ul>` : "";
 
     return `<article class="mc" style="--mc-c:var(--t-${k}, #6E8B57);--mc-tint:var(--t-${k}-tint, #CFDDBE)">
   <header class="mc-head">
     <div class="mc-tags"><span class="mc-type">${esc(m.type)}</span></div>
     <h2 tabindex="-1">${esc(m.name)}</h2>
-    <p class="mc-def">${esc(m.definition)}</p>
+    <p class="mc-def">${text(m.definition)}</p>
   </header>
   ${section("For the educator: in plain words", para(m.plain), "mc-plain")}
   <div class="mc-two">
@@ -146,6 +168,12 @@
 .mc-flag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mc-muted);border:1px dashed var(--mc-muted);border-radius:5px;padding:0 5px;margin-left:4px;line-height:1.6;vertical-align:1px}
 .mc-todo{color:var(--mc-muted);font-size:14.5px;border:1px dashed var(--mc-line);border-radius:10px;padding:8px 10px}
 .mc-todo .mc-flag{margin:0 4px 0 0}
+.mc{position:relative}
+.mc-term{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:help;text-decoration:underline dotted;text-decoration-color:var(--mc-c);text-decoration-thickness:2px;text-underline-offset:3px}
+.mc-term[aria-expanded="true"]{background:var(--mc-tint);border-radius:3px;color:var(--mc-ink)}
+.mc-term:focus-visible{outline:2px solid var(--mc-c);outline-offset:2px;border-radius:3px}
+.mc-tip{position:absolute;z-index:5;width:max-content;max-width:min(300px,calc(100% - 8px));background:var(--mc-surface);color:var(--mc-ink);border:1px solid var(--mc-c);border-radius:10px;padding:9px 12px;font-size:14.5px;line-height:1.45;box-shadow:0 6px 20px rgba(0,0,0,.14);text-transform:none;letter-spacing:normal;font-weight:400}
+.mc-tip b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mc-muted);margin-bottom:2px}
 .mc-roots{display:grid;gap:12px;border-top:1px solid var(--mc-line);padding-top:14px;font-size:14.5px}
 .mc-roots p{color:var(--mc-ink)}
 `;
@@ -155,6 +183,38 @@
     document.head.prepend(s);   // first, so the host page can override any of it
   }
   if (typeof document !== "undefined") injectCSS();
+
+  // One definition bubble at a time, placed under the word inside its card.
+  let openBtn = null;
+  function closeTip(returnFocus){
+    const t = document.getElementById("mc-tip");
+    if (t) t.remove();
+    if (openBtn) { openBtn.setAttribute("aria-expanded", "false"); openBtn.removeAttribute("aria-describedby"); if (returnFocus) openBtn.focus(); }
+    openBtn = null;
+  }
+  function openTip(b){
+    const card = b.closest(".mc"); if (!card) return;
+    const t = document.createElement("span");
+    t.id = "mc-tip"; t.className = "mc-tip"; t.setAttribute("role", "tooltip");
+    t.innerHTML = `<b>${esc(b.dataset.term)}</b>${esc(b.dataset.def)}`;
+    card.appendChild(t);
+    const c = card.getBoundingClientRect(), r = b.getBoundingClientRect();
+    const left = Math.max(4, Math.min(r.left - c.left, c.width - t.offsetWidth - 4));
+    t.style.left = left + "px"; t.style.top = (r.bottom - c.top + 6) + "px";
+    b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-describedby", "mc-tip");
+    openBtn = b;
+  }
+  if (typeof document !== "undefined") {
+    document.addEventListener("click", e => {
+      const b = e.target.closest && e.target.closest(".mc-term");
+      if (e.target.closest && e.target.closest("#mc-tip")) return;
+      const same = b && b === openBtn;
+      closeTip(false);
+      if (b && !same) openTip(b);
+    });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && openBtn) closeTip(true); });
+    addEventListener("resize", () => closeTip(false));
+  }
 
   window.ModalityCard = {render, typeKey, esc, linked, crisisLine, CRISIS, CARE_ICON};
 })();
