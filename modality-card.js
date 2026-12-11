@@ -68,8 +68,8 @@
     const k = typeKey(m.type);
     const stages = (data && data.stages) || m.stages.map(s => s.stage);
     const fits = new Map(m.stages.map(s => [s.stage, s.text]));
-    const strip = `<ol class="mc-strip" aria-label="When it fits">${stages.map(s =>
-      `<li class="${fits.has(s) ? "on" : ""}"><span>${esc(s)}</span>${fits.has(s) ? "" : `<span class="mc-sr"> (not listed)</span>`}</li>`).join("")}</ol>`;
+    const strip = `<ol class="mc-strip" aria-hidden="true">${stages.map(s =>
+      `<li class="${fits.has(s) ? "on" : ""}"><span>${esc(s)}</span></li>`).join("")}</ol>`;
     const when = strip + `<ul class="mc-when">${m.stages.map(s => `<li><b>${esc(s.stage)}</b> ${esc(s.text)}</li>`).join("")}</ul>`;
     const find = m.find ? `<ul class="mc-find">${m.find.split(/\s*\|\s*/).filter(Boolean).map(x => `<li>${linked(x)}</li>`).join("")}</ul>` : "";
 

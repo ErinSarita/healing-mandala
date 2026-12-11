@@ -24,6 +24,8 @@ TYPES_CSV = HERE / "data" / "types.csv"
 # Longer "What a session looks like" text drawn from the Module 12 readings, drafted for review.
 # A row here replaces the spreadsheet's text for that modality. Delete a row to go back to the sheet.
 SESSIONS_CSV = HERE / "data" / "sessions.csv"
+# Fuller "Explore it yourself" text drawn from the Module 12 readings, drafted for review. Works the same way.
+SELFHELP_CSV = HERE / "data" / "selfhelp.csv"
 
 STAGES = ["Preconception", "Pregnancy", "Birth", "Fourth trimester", "Early childhood", "Adulthood"]
 TYPES = ["Somatic", "Relational", "Sound", "Contemplative", "Energetic", "Hypnotic", "Cognitive"]   # order around the wheel
@@ -153,12 +155,15 @@ def main():
     if missing:
         sys.exit(f"Missing columns in {src.name}: {', '.join(missing)}")
 
-    sessions = {}
-    if SESSIONS_CSV.exists():
-        srows = read_csv(SESSIONS_CSV)
-        for sr in srows[1:]:
-            if len(sr) > 1 and sr[0].strip() and sr[1].strip():
-                sessions[sr[0].strip()] = sr[1].strip()
+    def overlay(path):
+        found = {}
+        if path.exists():
+            for sr in read_csv(path)[1:]:
+                if len(sr) > 1 and sr[0].strip() and sr[1].strip():
+                    found[sr[0].strip()] = sr[1].strip()
+        return found
+    sessions = overlay(SESSIONS_CSV)
+    selfhelp = overlay(SELFHELP_CSV)
 
     problems, out = [], []
     for r in rows[1:]:
@@ -174,6 +179,8 @@ def main():
             m[key] = text.strip()
         if m["name"] in sessions:
             m["session"] = sessions.pop(m["name"])
+        if m["name"] in selfhelp:
+            m["selfHelp"] = selfhelp.pop(m["name"])
         m["stages"] = [{"stage": s, "text": rec[f"When it fits: {s}"]} for s in STAGES if rec[f"When it fits: {s}"]]
         m["whoGroups"] = [k for k, _, pats in WHO if any(re.search(p, m["who"], re.I) for p in pats)]
         if m["type"] not in TYPES:
@@ -211,6 +218,8 @@ def main():
         problems.append(f"Expected 20 modalities, found {len(out)}")
     for name in sessions:
         problems.append(f'data/sessions.csv: no modality named "{name}"')
+    for name in selfhelp:
+        problems.append(f'data/selfhelp.csv: no modality named "{name}"')
     for p in problems:
         print("Check:", p)
 
