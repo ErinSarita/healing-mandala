@@ -157,6 +157,8 @@ svg.filtering .wedge.off{opacity:.2}
 .howto .key{display:grid;gap:6px;margin-top:4px}
 .howto .klabel{font-size:12.5px;color:var(--muted)}
 .spothint{font-size:14px;color:var(--muted)}
+.spotbar{margin:0;text-align:center}
+.spotbar[hidden]{display:none}
 [data-part]{transition:opacity .25s ease}
 svg[data-spot] [data-part]{opacity:.13}
 svg[data-spot="petals"] [data-part="petals"],svg[data-spot="rings"] [data-part="rings"],svg[data-spot="outer"] [data-part="outer"]{opacity:1}
@@ -219,6 +221,7 @@ try{ var t=localStorage.getItem("hm-theme"); if(t==="light"||t==="dark") documen
         <svg id="m" viewBox="-630 -630 1260 1260" role="group" aria-label="The Healing Modalities Mandala: twenty healing modalities as petals around the Seed of Life, colored by type, ringed by six life stages from preconception to adulthood.">
         </svg>
       </div>
+      <p class="spotbar" id="spotbar" hidden><button type="button" class="btn" id="spotclear">Show the whole wheel</button></p>
     </div>
 
     <div class="panel">
@@ -513,15 +516,17 @@ function markSel(){ wedges.forEach(g=>g.classList.toggle("sel",g.dataset.id===se
 function spot(part,user){
   if(part) svg.dataset.spot=part; else delete svg.dataset.spot;
   panel.querySelectorAll(".spotbtn").forEach(b=>b.setAttribute("aria-pressed",b.dataset.spot===part));
+  document.getElementById("spotbar").hidden=!part;
   // on a narrow screen the wheel sits above the panel: bring it into view if it has scrolled away
   if(part&&user){ const r=svg.getBoundingClientRect(); if(r.bottom<120||r.top>innerHeight-120) svg.scrollIntoView({behavior:"smooth",block:"center"}); }
 }
+document.getElementById("spotclear").addEventListener("click",()=>spot(null));
 function showIntro(user){
   spot(null); view="read"; selId=null; markSel(); setTab("read");
   panel.innerHTML=`<div class="intro">
     <div class="eyebrow">Begin here</div>
     <h2>How to read this mandala</h2>
-    <p class="spothint">Tap a name below to see that part light up on the mandala.</p>
+    <p class="spothint">Tap a name below to see that part light up on the mandala. Tap it again, or tap "Show the whole wheel" under the mandala, to see all of it.</p>
     <ul class="howto">
       <li><button type="button" class="spotbtn" data-spot="petals" aria-pressed="false">Inner petals</button><div>
         <p>The heart of the mandala is a circle of twenty pie pieces, one for each modality. Each piece carries the modality's name and is colored by its main type, so modalities that work in similar ways sit side by side. Hover over a piece for a short summary, and tap it to open its card, which explains what the modality is, who it serves, and how to begin.</p></div></li>
