@@ -77,7 +77,7 @@ window.MODALITIES = {
    "forms": [
     "Somatic"
    ],
-   "def": "Working through the body, not only through talk."
+   "def": "Of the body. Somatic work heals through body awareness, touch, and movement, not only through talk."
   },
   {
    "term": "Ego state",
@@ -152,7 +152,7 @@ window.MODALITIES = {
    "forms": [
     "Contemplative"
    ],
-   "def": "Healing through stillness and inner attention."
+   "def": "Quiet and reflective, with attention turned inward. A contemplative practice, such as meditation or setting an intention, is done in stillness."
   },
   {
    "term": "Hypnoanalytic",

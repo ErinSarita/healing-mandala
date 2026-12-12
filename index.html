@@ -158,6 +158,9 @@ svg.filtering .wedge.off{opacity:.2}
 .group h3{font-family:var(--display);font-weight:400;font-size:22px;margin:8px 0 0;display:flex;align-items:center;gap:10px}
 .group h3 .sw{width:14px;height:14px;border-radius:50%}
 .mlist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.intro h2 .sw{display:inline-block;width:18px;height:18px;border-radius:50%;margin-right:12px;vertical-align:2px}
+.tcount{margin:6px 0 0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.tback{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .mlist button{font:inherit;width:100%;text-align:left;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;border:1px solid var(--line);border-left:5px solid var(--wc);background:var(--surface);color:var(--ink);border-radius:10px;padding:9px 12px;cursor:pointer}
 .mlist button:hover{border-color:var(--muted);border-left-color:var(--wc)}
 .mlist button span.nm{font-family:var(--display);font-size:17px}
@@ -242,7 +245,7 @@ try{ var t=localStorage.getItem("hm-theme"); if(t==="light"||t==="dark") documen
   </section>
 </div>
 
-<script src="modalities.js?v=12"></script>
+<script src="modalities.js?v=13"></script>
 <script src="modality-card.js?v=11"></script>
 <script>
 (function(){
@@ -365,12 +368,14 @@ function draw(){
   DATA.types.forEach(t=>{
     const idx=MODS.map((m,i)=>m.type===t?i:-1).filter(i=>i>=0); if(!idx.length) return;
     const a0=wA(idx[0])[0]+0.5, a1=wA(idx[idx.length-1])[1]-0.5, k=typeKey(t);
-    const band=el("path",{d:sector(R.type[0],R.type[1],a0,a1,0),class:"tband",fill:`var(--p-${k})`,tabindex:"0",role:"button","aria-label":`${t}. Show only ${t.toLowerCase()} modalities`});
-    const act=()=>{ if(on.type.size===1&&on.type.has(t)) on.type.clear(); else setFilter("type",t); applyFilters(); };
+    const band=el("path",{d:sector(R.type[0],R.type[1],a0,a1,0),class:"tband",fill:`var(--p-${k})`,tabindex:"0",role:"button","aria-label":`${t}. List the ${t.toLowerCase()} modalities`});
+    const act=()=>{ showTip(null);
+      if(view==="type"&&typeShown===t){ on.type.clear(); applyFilters(); showIntro(true); }
+      else { setFilter("type",t); showType(t,true); } };
     // its hover note: what the type means (from build.py's type descriptions), or else the modalities it holds
     const names=idx.map(i=>MODS[i].name), desc=(DATA.typeInfo||{})[t];
     const bandTip=()=>{ const [x,y]=P(R.type[0],(a0+a1)/2);
-      showTip(x,y,`<b>${esc(t)}</b>${desc?esc(desc):`${names.length===1?"One modality":names.length+" modalities"}: ${names.map(esc).join(", ")}`}<span>${names.length===1?"One modality":names.length+" modalities"}. Tap to show only ${names.length===1?"this one":"these"}.</span>`,`var(--t-${k})`); };
+      showTip(x,y,`<b>${esc(t)}</b>${desc?esc(desc):`${names.length===1?"One modality":names.length+" modalities"}: ${names.map(esc).join(", ")}`}<span>${names.length===1?"One modality":names.length+" modalities"}. Tap to list ${names.length===1?"it":"them"}.</span>`,`var(--t-${k})`); };
     band.addEventListener("mouseenter",bandTip);
     band.addEventListener("mouseleave",()=>showTip(null));
     band.addEventListener("focus",()=>{ if(band.matches(":focus-visible")) bandTip(); });
@@ -486,7 +491,7 @@ function showIntro(user){
     <ul class="howto">
       <li><b>Petals</b><p>Tap a petal to open its card.</p></li>
       <li><b>Rings</b><p>A filled, named mark means the modality may fit that stage of life. Hover over it to read how. Preconception is healing a person does for themselves before conceiving, which also prepares the best start in the womb for a child to be.</p></li>
-      <li><b>Outer band</b><p>Tap a type to see only its modalities. Hover over it to read what the type means.</p></li>
+      <li><b>Outer band</b><p>Tap a type to list its modalities. Hover over it to read what the type means.</p></li>
     </ul>
     <p>Each card follows a path: what the modality is and what it is for, what a person can explore on their own, when to go deeper with a practitioner, and when to reach out. Words with a dotted underline can be tapped for a short definition.</p>
     <p>The filters find modalities by who they are for, their type, and when they may fit.</p>
@@ -518,6 +523,24 @@ function showAll(user){
         `<li class="${any&&!matches(m)?"off":""}"><button type="button" data-id="${m.id}" style="--wc:var(--t-${typeKey(t)})"><span class="nm">${esc(m.name)}</span></button></li>`).join("")}</ul></div>`; }).join("")}
   </div>`;
   panel.querySelectorAll(".mlist button").forEach(b=>b.addEventListener("click",()=>select(b.dataset.id,true,true)));
+  reveal(user);
+}
+// a type tapped in the outer band: what the type means, then its modalities
+let typeShown=null;
+function showType(t,user){
+  view="type"; typeShown=t; selId=null; markSel(); setTab(null);
+  const k=typeKey(t), list=MODS.filter(m=>m.type===t), desc=(DATA.typeInfo||{})[t];
+  panel.innerHTML=`<div class="intro">
+    <div class="eyebrow">Type</div>
+    <h2>${sw(`var(--t-${k})`)}${esc(t)}</h2>
+    ${desc?`<p>${esc(desc)}</p>`:""}
+    <h3 class="tcount">${list.length===1?"One modality":list.length+" modalities"}</h3>
+    <ul class="mlist">${list.map(m=>`<li><button type="button" data-id="${m.id}" style="--wc:var(--t-${k})"><span class="nm">${esc(m.name)}</span></button></li>`).join("")}</ul>
+    <p class="tback"><button type="button" class="btn" id="tAll">See all twenty</button> <button type="button" class="btn" id="tClear">Show the whole wheel</button></p>
+  </div>`;
+  panel.querySelectorAll(".mlist button").forEach(b=>b.addEventListener("click",()=>select(b.dataset.id,true,true)));
+  panel.querySelector("#tAll").addEventListener("click",()=>{ on.type.clear(); applyFilters(); showAll(true); });
+  panel.querySelector("#tClear").addEventListener("click",()=>{ on.type.clear(); applyFilters(); showIntro(true); });
   reveal(user);
 }
 function select(id,user,focus){
