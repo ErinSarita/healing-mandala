@@ -29,6 +29,8 @@ The build checks that every type is one it knows and reports anything it could n
 
 **Who it is for.** The card always shows the spreadsheet's own words. `build.py` still sorts them into eight groups (prenate, newborn, baby, child, mother, partner, family, adult) by the words listed in `WHO` near its top, though the site no longer has a filter for them.
 
+**The rule for types.** The main type is the method: how the healing happens. An "Also draws on" type must be a core part of the method, not an incidental step. Every reason in `data/typewhy.csv` names its Module 12 source in the "Source" column; the one reason not found in the Module 12 folder (EFT, Energetic) says so. The seventh type, "Memory reprocessing," was called "Cognitive" until the type review; EMDR's type is set through `data/edits.csv`.
+
 **Type descriptions.** Hovering over a type on the outer band shows what that type means. The descriptions live in `data/types.csv` (columns "Type" and "Description"). A tab named "Types" with the same columns in the spreadsheet takes their place if you add one. Rebuild after editing either.
 
 **Reach out if.** Each card's third step shows the sheet's "Reach out if" text. One general line appears once, in the About section: "Thoughts of self-harm, severe depression, or a medical emergency: call or text 988, or call 911." That line is set as `CRISIS` in `modality-card.js`.

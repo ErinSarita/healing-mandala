@@ -21,9 +21,9 @@
   --t-contemplative:#8E7C52; --t-contemplative-tint:#E9E0CB;
   --t-energetic:#A87535; --t-energetic-tint:#F0DCC0;
   --t-hypnotic:#94705A; --t-hypnotic-tint:#E2D2C4;
-  --t-cognitive:#767B66; --t-cognitive-tint:#D8D9CC;
+  --t-memoryreprocessing:#767B66; --t-memoryreprocessing-tint:#D8D9CC;
   /* the petals and the type band; in dark mode they stay light, with dark text */
-  --p-somatic:var(--t-somatic-tint); --p-relational:var(--t-relational-tint); --p-sound:var(--t-sound-tint); --p-contemplative:var(--t-contemplative-tint); --p-energetic:var(--t-energetic-tint); --p-hypnotic:var(--t-hypnotic-tint); --p-cognitive:var(--t-cognitive-tint); --petal-ink:var(--ink);
+  --p-somatic:var(--t-somatic-tint); --p-relational:var(--t-relational-tint); --p-sound:var(--t-sound-tint); --p-contemplative:var(--t-contemplative-tint); --p-energetic:var(--t-energetic-tint); --p-hypnotic:var(--t-hypnotic-tint); --p-memoryreprocessing:var(--t-memoryreprocessing-tint); --petal-ink:var(--ink);
   --s-self:#9DB585; --s-edu:#C9B48A; --s-prac:#A98A73;
   /* when it may fit: one shade per stage, a soft rainbow with a touch of warm neutral, rose at preconception to lavender at adulthood,
      the same in both themes; -ink is the text on it
@@ -41,8 +41,8 @@
   --t-contemplative:#D6C7A0; --t-contemplative-tint:#6B6041;
   --t-energetic:#E5B77E; --t-energetic-tint:#7C5A34;
   --t-hypnotic:#CFA78D; --t-hypnotic-tint:#775C49;
-  --t-cognitive:#B7BBA6; --t-cognitive-tint:#5E6354;
-  --p-somatic:#BED99A; --p-relational:#D5E09A; --p-sound:#AAD9C8; --p-contemplative:#E7D5AB; --p-energetic:#F6CE95; --p-hypnotic:#E4C5A9; --p-cognitive:#CFD1B0; --petal-ink:#2E3A2B;
+  --t-memoryreprocessing:#B7BBA6; --t-memoryreprocessing-tint:#5E6354;
+  --p-somatic:#BED99A; --p-relational:#D5E09A; --p-sound:#AAD9C8; --p-contemplative:#E7D5AB; --p-energetic:#F6CE95; --p-hypnotic:#E4C5A9; --p-memoryreprocessing:#CFD1B0; --petal-ink:#2E3A2B;
   --when-0:#EFB9B4; --when-0-ink:#2B211F; --when-1:#EEC5A3; --when-1-ink:#2B211F; --when-2:#E7D9A1; --when-2-ink:#2B211F; --when-3:#B8D9B2; --when-3-ink:#2B211F; --when-4:#ABCEE2; --when-4-ink:#2B211F; --when-5:#CBBBDF; --when-5-ink:#2B211F;
   --s-self:#8FAE77; --s-edu:#C8B07E; --s-prac:#B08F76; color-scheme:dark }}
 :root[data-theme="dark"]{
@@ -54,8 +54,8 @@
   --t-contemplative:#D6C7A0; --t-contemplative-tint:#6B6041;
   --t-energetic:#E5B77E; --t-energetic-tint:#7C5A34;
   --t-hypnotic:#CFA78D; --t-hypnotic-tint:#775C49;
-  --t-cognitive:#B7BBA6; --t-cognitive-tint:#5E6354;
-  --p-somatic:#BED99A; --p-relational:#D5E09A; --p-sound:#AAD9C8; --p-contemplative:#E7D5AB; --p-energetic:#F6CE95; --p-hypnotic:#E4C5A9; --p-cognitive:#CFD1B0; --petal-ink:#2E3A2B;
+  --t-memoryreprocessing:#B7BBA6; --t-memoryreprocessing-tint:#5E6354;
+  --p-somatic:#BED99A; --p-relational:#D5E09A; --p-sound:#AAD9C8; --p-contemplative:#E7D5AB; --p-energetic:#F6CE95; --p-hypnotic:#E4C5A9; --p-memoryreprocessing:#CFD1B0; --petal-ink:#2E3A2B;
   --when-0:#EFB9B4; --when-0-ink:#2B211F; --when-1:#EEC5A3; --when-1-ink:#2B211F; --when-2:#E7D9A1; --when-2-ink:#2B211F; --when-3:#B8D9B2; --when-3-ink:#2B211F; --when-4:#ABCEE2; --when-4-ink:#2B211F; --when-5:#CBBBDF; --when-5-ink:#2B211F;
   --s-self:#8FAE77; --s-edu:#C8B07E; --s-prac:#B08F76; color-scheme:dark }
 :root[data-theme="light"]{color-scheme:light}
@@ -256,7 +256,7 @@ try{ var t=localStorage.getItem("hm-theme"); if(t==="light"||t==="dark") documen
   </section>
 </div>
 
-<script src="modalities.js?v=18"></script>
+<script src="modalities.js?v=19"></script>
 <script src="modality-card.js?v=12"></script>
 <script>
 (function(){
@@ -402,7 +402,11 @@ function draw(){
     band.addEventListener("blur",()=>showTip(null));
     band.addEventListener("click",act);
     band.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); act(); } });
-    arcText((R.type[0]+R.type[1])/2,a0,a1,t.toUpperCase(),"tlbl",idx.length>1?12:10.5,idx.length>1?2.2:1.2).setAttribute("data-part","outer");
+    // the name along the band, made a little smaller if it would crowd the ends of a short band
+    const rr=(R.type[0]+R.type[1])/2, fs=idx.length>1?12:10.5, tl=arcText(rr,a0,a1,t.toUpperCase(),"tlbl",fs,idx.length>1?2.2:1.2);
+    tl.setAttribute("data-part","outer");
+    const room=rr*Math.PI/180*(a1-a0)*0.86, w=tl.getComputedTextLength();
+    if(w>room){ tl.setAttribute("font-size",f(fs*room/w)); tl.setAttribute("letter-spacing",0.6); }
   });
   // the petals, each with its stage marks outside it
   MODS.forEach((m,i)=>{
@@ -534,7 +538,7 @@ function showIntro(user){
         <p>Around the inner petals are six thin rings, one for each stage of life, moving outward from preconception to adulthood. Where a modality may fit a stage, that ring is filled with the stage's color and named. A blank space means that stage is not named for that modality, which leaves room for other possibilities. Hover over a filled mark to read how the modality may fit at that time.</p>
         <div class="key"><span class="klabel">Key, from the inside out. Tap a stage to show only the modalities that may fit it.</span>${keyChips("stage")}</div></div></li>
       <li><button type="button" class="spotbtn" data-spot="outer" aria-pressed="false">Outer petals and band</button><div>
-        <p>The outer band names the seven types, the main ways these modalities work, such as through the body, through relationship, or through sound. Tap a type on the band to list its modalities, along with the ones that also draw on it. Past the band, each modality has a small bloom of petals. The largest petal, at the back, is its main type, and any smaller petals layered in front are other types it draws on, ranked by how much. Hover over a petal to read which type it is and why it fits.</p>
+        <p>Each modality is placed by its main method, the way the healing happens. "Also draws on" shows other methods that are a core part of the practice. The outer band names the seven types, the main ways these modalities work, such as through the body, through relationship, or through sound. Tap a type on the band to list its modalities, along with the ones that also draw on it. Past the band, each modality has a small bloom of petals. The largest petal, at the back, is its main type, and any smaller petals layered in front are other types it draws on, ranked by how much. Hover over a petal to read which type it is and why it fits.</p>
         <div class="key"><span class="klabel">Key. Tap a type to show only the modalities that use it.</span>${keyChips("type")}</div></div></li>
     </ul>
     <p class="fstatus" id="fstatus" hidden><span id="fcount"></span><button type="button" class="btn" id="fclear">Clear</button></p>

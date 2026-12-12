@@ -42,7 +42,7 @@ ALSO_CSV = HERE / "data" / "alsotypes.csv"
 WHY_CSV = HERE / "data" / "typewhy.csv"
 
 STAGES = ["Preconception", "Pregnancy", "Birth", "Fourth trimester", "Early childhood", "Adulthood"]
-TYPES = ["Somatic", "Relational", "Sound", "Contemplative", "Energetic", "Hypnotic", "Cognitive"]   # order around the wheel
+TYPES = ["Somatic", "Relational", "Sound", "Contemplative", "Energetic", "Hypnotic", "Memory reprocessing"]   # order around the wheel
 
 # The "who it is for" filter. The card always shows the spreadsheet's own words; these groups only
 # decide which filter buttons a modality answers to. A modality can belong to several.

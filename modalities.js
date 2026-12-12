@@ -16,7 +16,7 @@ window.MODALITIES = {
   "Contemplative",
   "Energetic",
   "Hypnotic",
-  "Cognitive"
+  "Memory reprocessing"
  ],
  "who": [
   {
@@ -59,7 +59,7 @@ window.MODALITIES = {
   "Contemplative": "Healing through stillness and inner attention. Meditation, intention, and spiritual practice make space to clear and honor what the womb holds.",
   "Energetic": "Healing through the body's energy. Tapping on acupressure points, imagery, and muscle feedback ease emotional charge and restore balance.",
   "Hypnotic": "Healing through a relaxed, focused state of mind. In this state a person can reach early memories, even from the womb or birth, and meet them with new understanding and care.",
-  "Cognitive": "Healing through the way the mind stores memory. A structured process helps disturbing memories, including birth experiences, lose their charge."
+  "Memory reprocessing": "Healing through the way the mind stores memory. A structured process helps disturbing memories, including birth experiences, lose their charge."
  },
  "hasReachOut": true,
  "glossary": [
@@ -215,7 +215,7 @@ window.MODALITIES = {
    "overview": "Craniosacral therapy is a very gentle, hands-on therapy. With a light, steady touch, the practitioner helps the body let go of tension it has been holding, including tension from birth. For babies, it can ease stress after a hard birth and help with settling and feeding. Mothers, older children, and adults can receive it too, for the patterns their own beginnings left in the body.",
    "alsoTypes": [],
    "typeWhy": {
-    "Somatic": "Gentle, hands-on touch helps the body let go of tension it has held, including tension from birth."
+    "Somatic": "As a body therapy, it works gently to resolve birth imprints held in the body."
    },
    "stages": [
     {
@@ -275,9 +275,9 @@ window.MODALITIES = {
     "Relational"
    ],
    "typeWhy": {
-    "Somatic": "It works through the baby's body, following movements and cues where the birth story shows.",
-    "Energetic": "Castellino tracks a baby's energy field, and he was a pioneer of energetic approaches with families.",
-    "Relational": "Its aim is attachment and bonding, with the whole family taking part."
+    "Somatic": "It includes the body in healing, following the baby's movements and cues, because trauma is imprinted physically.",
+    "Energetic": "The first step is to track the baby's energetic responses, and Castellino was a pioneer of energetic and somatic approaches to bonding.",
+    "Relational": "Parents take part, protecting the baby during sessions and working through their own feelings about the baby's cries."
    },
    "stages": [
     {
@@ -331,8 +331,8 @@ window.MODALITIES = {
     "Relational"
    ],
    "typeWhy": {
-    "Somatic": "It works with birth trauma through regression and emotional release.",
-    "Relational": "Parents take part, and their empathic response helps trust and bonding grow."
+    "Somatic": "Children point to or rub the places that were hurt at birth and act out its movements and postures, and the work follows what their bodies show.",
+    "Relational": "Parents do much of the work, with gentle massage and birth tunnels, and they respond to their child's feelings with empathy."
    },
    "stages": [
     {
@@ -386,8 +386,8 @@ window.MODALITIES = {
     "Relational"
    ],
    "typeWhy": {
-    "Somatic": "Movement, touch, and tummy time help a baby move through birth patterns held in the body.",
-    "Relational": "It relies on attuned interaction, with parents taking part."
+    "Somatic": "Baby yoga, developmental movement, and tummy time help babies repattern their birth imprints.",
+    "Relational": "Parental support is one of its tools, alongside baby yoga and tummy time."
    },
    "stages": [
     {
@@ -429,7 +429,7 @@ window.MODALITIES = {
    ],
    "typeWhy": {
     "Relational": "Closeness between parent and baby is the heart of it, supporting bonding and feeding.",
-    "Somatic": "It is skin-to-skin touch, which helps a baby's temperature, breathing, and heart rate settle."
+    "Somatic": "Skin-to-skin contact helps a baby's breathing, heartbeat, and temperature stay steady."
    },
    "stages": [
     {
@@ -565,7 +565,7 @@ window.MODALITIES = {
    ],
    "typeWhy": {
     "Hypnotic": "Therapeutic hypnosis helps an adult reach early memories and meet the inner child.",
-    "Somatic": "Body awareness is part of the work, and sessions begin with somatic awareness exercises."
+    "Somatic": "Guided somatic activities and body awareness are part of the work, alongside hypnosis."
    },
    "stages": [
     {
@@ -585,7 +585,7 @@ window.MODALITIES = {
    "id": "emdr",
    "name": "EMDR",
    "definition": "Eye Movement Desensitization and Reprocessing: an eight-phase psychotherapy that uses side-to-side stimulation (eye movements, taps, or tones) to help reprocess disturbing memories.",
-   "type": "Cognitive",
+   "type": "Memory reprocessing",
    "who": "Adult; child with a child-trained therapist",
    "addresses": "Trauma memories, including prenatal and perinatal trauma and a mother's traumatic birth",
    "plain": "A structured therapy that uses eye movements or other side-to-side stimulation to help the brain reprocess hard memories so they feel less charged.",
@@ -605,8 +605,8 @@ window.MODALITIES = {
     "Somatic"
    ],
    "typeWhy": {
-    "Cognitive": "A structured, eight-phase process helps the brain reprocess hard memories so they feel less charged.",
-    "Somatic": "Shapiro describes EMDR as partly body-based, and it can use side-to-side taps."
+    "Memory reprocessing": "A structured, eight-phase process helps the brain reprocess hard memories so they feel less charged.",
+    "Somatic": "Part of EMDR is a body scan, noticing any feeling a memory still leaves in the body."
    },
    "stages": [
     {
@@ -653,7 +653,7 @@ window.MODALITIES = {
    "overview": "Havening is a soothing touch technique that calms the nervous system. Slow strokes on the arms, face, and palms are paired with simple attention exercises while a person holds a hard feeling or memory in mind, and the feeling's charge begins to ease. It can be done with a practitioner or as self-havening. Pregnant and postpartum mothers, children, and adults use it to ease stress and build calm and resilience.",
    "alsoTypes": [],
    "typeWhy": {
-    "Somatic": "Soothing touch on the arms, face, and palms calms the nervous system."
+    "Somatic": "Gentle touch, with intention and body awareness, helps calm the nervous system and release stored trauma."
    },
    "stages": [
     {
@@ -749,7 +749,7 @@ window.MODALITIES = {
    "overview": "Matrix Birth ReImprinting uses tapping and imagination to revisit a hard beginning. An adult may return to their own conception, time in the womb, or birth, and a mother may revisit the birth of her child. In imagination, the person brings in the support and bonding that was missing. What happened stays the same, but the way it is carried can change.",
    "alsoTypes": [],
    "typeWhy": {
-    "Energetic": "It uses EFT tapping, together with imagery, to reimprint early experiences."
+    "Energetic": "It builds on EFT, together with imagery, such as imagining oneself as the baby, to reimprint early experiences."
    },
    "stages": [
     {
@@ -783,25 +783,25 @@ window.MODALITIES = {
    "type": "Energetic",
    "who": "Whole family: pregnant and postpartum person, newborn, other children",
    "addresses": "Stress and the balance of body systems, early imprints",
-   "plain": "An energy-based approach that uses light tapping on the head, heart, and navel to help the body's systems communicate and rebalance.",
+   "plain": "An energy-based approach that uses light tapping on the head, heart, and gut to help the body's systems communicate and rebalance.",
    "practitioner": "Certified BodyTalk practitioner. The Cortices technique is taught to the public.",
    "selfHelp": "Yes: Cortices tapping across the three brains (head, heart, gut)",
    "find": "bodytalksystem.com",
    "myReferrals": "",
-   "session": "The practitioner uses muscle feedback, then taps on the head, heart, and navel. The client stays clothed.",
+   "session": "The practitioner uses muscle feedback, then taps on the head, heart, and gut. The client stays clothed.",
    "questions": "Is it like acupuncture? It draws on energy medicine, but there are no needles.",
    "offer": "Here is a short tapping practice some families use for calm.",
    "careful": "Consciousness-based, with little scientific research. Present it as complementary.",
    "reachOut": "Stress or imbalance that continues after simple tapping practices: a certified BodyTalk practitioner, alongside medical care for any health concern.",
    "founder": "John Veltheim; Phyllis Klaus and Joann Fisher (course presenters)",
    "origin": "Developed in the 1990s by John Veltheim, an Australian chiropractor and acupuncturist. International BodyTalk Association founded 2000.",
-   "overview": "BodyTalk is an energy-based approach that looks at how well the body's systems are communicating with each other. A practitioner uses muscle feedback to find what needs attention first, then gentle tapping on the head, heart, and navel to help the systems rebalance. It is offered to the whole family, from the pregnant or postpartum parent to the newborn and other children. A simple form, Cortices tapping, is taught for use at home.",
+   "overview": "BodyTalk is an energy-based approach that looks at how well the body's systems are communicating with each other. A practitioner uses muscle feedback to find what needs attention first, then gentle tapping on the head, heart, and gut to help the systems rebalance. It is offered to the whole family, from the pregnant or postpartum parent to the newborn and other children. A simple form, Cortices tapping, is taught for use at home.",
    "alsoTypes": [
     "Somatic"
    ],
    "typeWhy": {
-    "Energetic": "It works with the body's energy, using muscle feedback and tapping to restore balance.",
-    "Somatic": "It uses light, hands-on tapping on the head, heart, and navel to help the body's systems communicate and rebalance."
+    "Energetic": "It is a method of energy healing that uses tapping to help release early trauma and rebalance the nervous system.",
+    "Somatic": "It uses light tapping on the head, heart, and gut, with deep respect for the body's own wisdom."
    },
    "stages": [
     {
@@ -846,7 +846,7 @@ window.MODALITIES = {
    "overview": "Prenatal Bonding, also called Bonding Analysis, is a series of regular sessions that begins around the 20th week of pregnancy. A guide helps the mother turn her attention inward toward her baby, and over time the two build a felt, two-way connection. A partner can take part. The bond that grows before birth helps prepare mother and baby for the birth and the weeks after.",
    "alsoTypes": [],
    "typeWhy": {
-    "Relational": "Its whole aim is the bond and two-way communication between mother and unborn baby."
+    "Relational": "Parents connect and communicate with their baby in the womb, and that connection is the method itself."
    },
    "stages": [
     {
@@ -889,12 +889,10 @@ window.MODALITIES = {
    "origin": "Heartfulness, a heart-centered meditation tradition",
    "overview": "Womb cleaning is a meditation from the Heartfulness tradition. The mother, or a couple, rests attention on the womb, lets go of old impressions that may feel heavy, and holds a heartfelt intention for their baby. It is often used while preparing to conceive, and it can continue in pregnancy. It is offered as a quiet, contemplative practice.",
    "alsoTypes": [
-    "Somatic",
     "Energetic"
    ],
    "typeWhy": {
     "Contemplative": "It is a meditation, using relaxation, inner attention, and intention.",
-    "Somatic": "It begins by calming the body, and the practice softens the body with each breath while attention rests on the womb.",
     "Energetic": "It uses imagery of healing light and of what is heavy leaving as smoke, to clear impressions from the womb space."
    },
    "stages": [
@@ -940,8 +938,8 @@ window.MODALITIES = {
     "Relational"
    ],
    "typeWhy": {
-    "Sound": "Voice, singing, chanting, and music are the tools themselves.",
-    "Relational": "A mother's voice and singing draw parent and baby together and support bonding."
+    "Sound": "Voice, singing, tones, and music are the tools themselves.",
+    "Relational": "A mother's voice, as she talks and sings, carries love and calm to her baby."
    },
    "stages": [
     {
@@ -987,13 +985,10 @@ window.MODALITIES = {
    "reachOut": "A separation at birth or NICU stay that still feels unresolved, or a child with asthma or bonding difficulty (alongside medical care): a therapist trained in Bonding Repair Therapy or clinical hypnosis.",
    "founder": "Antonio (Tony) Madrid, PhD",
    "origin": "Clinical hypnosis, EMDR, and maternal-infant bonding work",
-   "overview": "Bonding Repair Therapy helps a mother heal an early break in the bond with her child, such as a separation at birth. Using clinical hypnosis, she works through the events that got in the way of bonding and then imagines a new birth without them. It can help at any age of the child. Antonio Madrid studied it with children who have asthma and reported that their asthma improved after their mothers' treatment.",
-   "alsoTypes": [
-    "Relational"
-   ],
+   "overview": "Bonding Repair Therapy helps a mother heal an early break in the bond with her child, such as a separation at birth. Using clinical hypnosis, she works through the events that got in the way of bonding and then imagines a new birth without them. It can help at any age of the child. Antonio Madrid studied it with children who have asthma and reported that the asthma of 14 of the 16 children improved after their mothers' treatment.",
+   "alsoTypes": [],
    "typeWhy": {
-    "Hypnotic": "Clinical hypnosis is how the mother works through the events that got in the way of bonding.",
-    "Relational": "The method exists to repair the bond between a mother and her child."
+    "Hypnotic": "Clinical hypnosis is how the mother works through the events that got in the way of bonding."
    },
    "stages": [
     {
@@ -1036,7 +1031,7 @@ window.MODALITIES = {
    "overview": "This work uses body awareness and movement to help the body complete and release birth experiences. It rests on the idea that birth can leave patterns held in the body, in children and adults alike. Parents, children, and adults can each do this work, with a somatic psychotherapist as their guide.",
    "alsoTypes": [],
    "typeWhy": {
-    "Somatic": "Body awareness and movement help the body complete and release birth experiences."
+    "Somatic": "Somatic tools and practices, rooted in body-centered work, support healing from birth trauma."
    },
    "stages": [
     {
@@ -1079,13 +1074,11 @@ window.MODALITIES = {
    "origin": "Nurse and psychologist; founding chair and core faculty at Santa Barbara Graduate Institute; author of Welcoming Consciousness",
    "overview": "Wendy Anne McCarty's approach treats the baby as a full, conscious participant from the very beginning of life. The baby is included directly in the work, and families are helped to speak honestly and lovingly about what happened in the womb and at birth. Alongside healing early trauma and unmet needs, it supports each person's wholeness and potential. It also draws on energy psychology tools.",
    "alsoTypes": [
-    "Energetic",
-    "Contemplative"
+    "Energetic"
    ],
    "typeWhy": {
     "Relational": "The baby is included as a full participant, and families are helped to speak openly and lovingly about what happened.",
-    "Energetic": "McCarty uses energy psychology tools, such as EFT, with families.",
-    "Contemplative": "Her work honors babies as conscious beings and supports spiritual human potential."
+    "Energetic": "McCarty uses energy psychology tools, like EFT, with families, including the baby."
    },
    "stages": [
     {
@@ -1140,8 +1133,8 @@ window.MODALITIES = {
    ],
    "typeWhy": {
     "Contemplative": "It draws on Eastern spiritual healing traditions and wisdom practices.",
-    "Somatic": "It blends in Western somatic psychology, and sessions include somatic work.",
-    "Relational": "The practices are shared with the whole family to deepen the bond between mother, baby, and family."
+    "Somatic": "It blends in Western somatic psychology.",
+    "Relational": "The practices are offered to the whole family, to heal together and build soul-to-soul connections."
    },
    "stages": [
     {
