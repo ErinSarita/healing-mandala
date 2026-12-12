@@ -111,7 +111,7 @@
   </header>
   ${m.overview ? "" : section("In plain words", para(m.plain), "mc-plain")}
   <div class="mc-two">
-    ${section("Who it is for", whoChips(m, data) + para(m.who))}
+    ${section("Who it is for", whoChips(m, data) + para(m.who) + (m.fathers ? `<p class="mc-fathers">${text(m.fathers)}</p>` : ""))}
     ${section("What it addresses", para(m.addresses))}
   </div>
   ${section("When it may fit", when)}
@@ -154,6 +154,7 @@
 .mc-plain p{font-size:16.5px}
 .mc-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .mc-who{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 8px;padding:0;list-style:none}
+.mc-fathers{margin:8px 0 0;font-size:.94em;color:var(--mc-muted)}
 .mc-who li{font-size:12.5px;font-weight:600;color:var(--mc-ink);background:color-mix(in srgb, var(--mc-ink) 7%, transparent);border:1px solid color-mix(in srgb, var(--mc-ink) 16%, transparent);border-radius:999px;padding:1px 10px;margin:0}
 @media (max-width:520px){.mc-two{grid-template-columns:1fr}}
 .mc-strip{list-style:none;margin:2px 0 4px;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:3px}

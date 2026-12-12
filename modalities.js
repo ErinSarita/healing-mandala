@@ -323,10 +323,12 @@ window.MODALITIES = {
    ],
    "whoGroups": [
     "mother",
+    "partner",
     "baby",
     "child",
     "adult"
-   ]
+   ],
+   "fathers": "Fathers and partners can take part with their baby and family, or use it on their own to heal their own birth story. Their healing helps the mother, the baby, and the whole family."
   },
   {
    "id": "somatotropic-therapy-castellino",
@@ -381,8 +383,10 @@ window.MODALITIES = {
    ],
    "whoGroups": [
     "family",
+    "partner",
     "baby"
-   ]
+   ],
+   "fathers": "Fathers and partners can take part with their baby and family."
   },
   {
    "id": "emerson-birth-trauma-treatment",
@@ -434,10 +438,12 @@ window.MODALITIES = {
     }
    ],
    "whoGroups": [
+    "partner",
     "baby",
     "child",
     "adult"
-   ]
+   ],
+   "fathers": "Fathers and partners can take part with their baby and family, or use it on their own to heal their own birth story. Their healing helps the mother, the baby, and the whole family."
   },
   {
    "id": "baby-therapy-and-developmental-movement",
@@ -478,8 +484,10 @@ window.MODALITIES = {
    ],
    "whoGroups": [
     "family",
+    "partner",
     "baby"
-   ]
+   ],
+   "fathers": "Fathers and partners can take part with their baby and family."
   },
   {
    "id": "kangaroo-care-skin-to-skin",
@@ -567,9 +575,11 @@ window.MODALITIES = {
     }
    ],
    "whoGroups": [
+    "partner",
     "child",
     "adult"
-   ]
+   ],
+   "fathers": "Fathers and partners can use it on their own to heal their own birth story. Their healing helps the mother, the baby, and the whole family."
   },
   {
    "id": "ego-state-hypnotherapy-watkins",
@@ -614,8 +624,10 @@ window.MODALITIES = {
    ],
    "whoGroups": [
     "mother",
+    "partner",
     "adult"
-   ]
+   ],
+   "fathers": "Fathers and partners can use it on their own to heal their own birth story. Their healing helps the mother, the baby, and the whole family."
   },
   {
    "id": "hypnosis-and-inner-child-work-gerland",
@@ -655,8 +667,10 @@ window.MODALITIES = {
     }
    ],
    "whoGroups": [
+    "partner",
     "adult"
-   ]
+   ],
+   "fathers": "Fathers and partners can use it on their own to heal their own birth story. Their healing helps the mother, the baby, and the whole family."
   },
   {
    "id": "emdr",
@@ -704,9 +718,11 @@ window.MODALITIES = {
     }
    ],
    "whoGroups": [
+    "partner",
     "child",
     "adult"
-   ]
+   ],
+   "fathers": "Fathers and partners can use it on their own to heal their own birth story. Their healing helps the mother, the baby, and the whole family."
   },
   {
    "id": "havening-techniques",
@@ -752,9 +768,11 @@ window.MODALITIES = {
    ],
    "whoGroups": [
     "mother",
+    "partner",
     "child",
     "adult"
-   ]
+   ],
+   "fathers": "Fathers and partners can use it on their own to heal their own birth story. Their healing helps the mother, the baby, and the whole family."
   },
   {
    "id": "emotional-freedom-technique-eft",
@@ -800,9 +818,11 @@ window.MODALITIES = {
    ],
    "whoGroups": [
     "mother",
+    "partner",
     "child",
     "adult"
-   ]
+   ],
+   "fathers": "Fathers and partners can use it on their own to heal their own birth story. Their healing helps the mother, the baby, and the whole family."
   },
   {
    "id": "matrix-birth-reimprinting",
@@ -849,16 +869,18 @@ window.MODALITIES = {
    "whoGroups": [
     "family",
     "mother",
+    "partner",
     "child",
     "adult"
-   ]
+   ],
+   "fathers": "Fathers and partners can take part with their baby and family, or use it on their own to heal their own birth story. Their healing helps the mother, the baby, and the whole family."
   },
   {
    "id": "bodytalk",
    "name": "BodyTalk",
    "definition": "A consciousness-based energy approach that uses muscle feedback to find priorities and tapping to restore communication between the body's systems.",
    "type": "Energetic",
-   "who": "Whole family: pregnant and postpartum person, newborn, other children",
+   "who": "Whole family: pregnant and postpartum person, newborn, other children, and adults of any age",
    "addresses": "Stress and the balance of body systems, early imprints",
    "plain": "An energy-based approach that uses light tapping on the head, heart, and gut to help the body's systems communicate and rebalance.",
    "practitioner": "Certified BodyTalk practitioner. The Cortices technique is taught to the public.",
@@ -892,14 +914,21 @@ window.MODALITIES = {
     {
      "stage": "Fourth trimester",
      "text": "Calm and balance after birth"
+    },
+    {
+     "stage": "Adulthood",
+     "text": "Early imprints that still shape the body and feelings"
     }
    ],
    "whoGroups": [
     "family",
     "mother",
+    "partner",
     "baby",
-    "child"
-   ]
+    "child",
+    "adult"
+   ],
+   "fathers": "Fathers and partners can take part with their baby and family, or use it on their own to heal their own birth story. Their healing helps the mother, the baby, and the whole family."
   },
   {
    "id": "prenatal-bonding-ba",
@@ -1125,9 +1154,11 @@ window.MODALITIES = {
    ],
    "whoGroups": [
     "family",
+    "partner",
     "child",
     "adult"
-   ]
+   ],
+   "fathers": "Fathers and partners can take part with their baby and family, or use it on their own to heal their own birth story. Their healing helps the mother, the baby, and the whole family."
   },
   {
    "id": "integrative-ppn-family-approach-mccarty",
@@ -1180,8 +1211,10 @@ window.MODALITIES = {
    ],
    "whoGroups": [
     "family",
+    "partner",
     "baby"
-   ]
+   ],
+   "fathers": "Fathers and partners can take part with their baby and family."
   },
   {
    "id": "womb-wisdom-practices-ketscher",
@@ -1229,8 +1262,10 @@ window.MODALITIES = {
    "whoGroups": [
     "family",
     "mother",
+    "partner",
     "baby"
-   ]
+   ],
+   "fathers": "Fathers and partners can take part with their baby and family."
   }
  ]
 };

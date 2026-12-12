@@ -41,6 +41,9 @@ EDITS_CSV = HERE / "data" / "edits.csv"
 ALSO_CSV = HERE / "data" / "alsotypes.csv"
 # Why each type fits each modality, shown when hovering over its outer petals. Columns: Modality, Type, Why it fits, Drawn from.
 WHY_CSV = HERE / "data" / "typewhy.csv"
+# Where fathers and partners fit, beyond the sheet's own words: healing their own birth story, taking part with the family, or both.
+# Columns: Modality, How fathers and partners fit, Line shown on the card (blank where the sheet already names them).
+FATHERS_CSV = HERE / "data" / "fathers.csv"
 
 STAGES = ["Preconception", "Pregnancy", "Birth", "Fourth trimester", "Early childhood", "Adulthood"]
 TYPES = ["Somatic", "Relational", "Sound", "Contemplative", "Energetic", "Hypnotic", "Memory reprocessing"]   # order around the wheel
@@ -209,6 +212,12 @@ def main():
             ar = [x.strip() for x in ar] + ["", ""]
             if ar[0] and ar[1]:
                 also[ar[0]] = [t.strip() for t in ar[1].split("|") if t.strip()]
+    fathers = {}
+    if FATHERS_CSV.exists():
+        for fr in read_csv(FATHERS_CSV)[1:]:
+            fr = [x.strip() for x in fr] + ["", ""]
+            if fr[0]:
+                fathers[fr[0]] = fr[2]
     why = {}
     if WHY_CSV.exists():
         for wr in read_csv(WHY_CSV)[1:]:
@@ -270,6 +279,12 @@ def main():
         added = extra_stages.pop(m["name"], {})
         m["stages"] = [{"stage": s, "text": added.get(s) or rec[f"When it fits: {s}"]} for s in STAGES if added.get(s) or rec[f"When it fits: {s}"]]
         m["whoGroups"] = [k for k, _, pats in WHO if any(re.search(p, m["who"], re.I) for p in pats)]
+        if m["name"] in fathers:
+            line = fathers.pop(m["name"])
+            if line:
+                m["fathers"] = line
+            if "partner" not in m["whoGroups"]:
+                m["whoGroups"] = [k for k, _, _ in WHO if k in m["whoGroups"] or k == "partner"]
         if m["type"] not in TYPES:
             problems.append(f'{m["name"]}: type "{m["type"]}" is not one of {", ".join(TYPES)}')
         if not m["stages"]:
@@ -305,6 +320,8 @@ def main():
         print('Note: no "Reach out if" column yet. Each card shows a placeholder for it.')
     if len(out) != 20:
         problems.append(f"Expected 20 modalities, found {len(out)}")
+    for name in fathers:
+        problems.append(f'data/fathers.csv: no modality named "{name}"')
     for name in sessions:
         problems.append(f'data/sessions.csv: no modality named "{name}"')
     for name in why:
