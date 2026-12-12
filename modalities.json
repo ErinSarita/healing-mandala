@@ -19,36 +19,28 @@
  ],
  "who": [
   {
-   "id": "prenate",
-   "label": "Prenate"
-  },
-  {
-   "id": "newborn",
-   "label": "Newborn"
-  },
-  {
-   "id": "baby",
-   "label": "Baby"
-  },
-  {
-   "id": "child",
-   "label": "Child"
+   "id": "family",
+   "label": "Families"
   },
   {
    "id": "mother",
-   "label": "Mother"
+   "label": "Mothers"
   },
   {
    "id": "partner",
-   "label": "Partner"
+   "label": "Fathers and partners"
   },
   {
-   "id": "family",
-   "label": "Family"
+   "id": "baby",
+   "label": "Babies"
+  },
+  {
+   "id": "child",
+   "label": "Children"
   },
   {
    "id": "adult",
-   "label": "Adult"
+   "label": "Adults"
   }
  ],
  "typeInfo": {
@@ -329,9 +321,9 @@
     }
    ],
    "whoGroups": [
+    "mother",
     "baby",
     "child",
-    "mother",
     "adult"
    ]
   },
@@ -387,9 +379,8 @@
     }
    ],
    "whoGroups": [
-    "newborn",
-    "baby",
-    "family"
+    "family",
+    "baby"
    ]
   },
   {
@@ -485,8 +476,8 @@
     }
    ],
    "whoGroups": [
-    "baby",
-    "family"
+    "family",
+    "baby"
    ]
   },
   {
@@ -531,9 +522,9 @@
     }
    ],
    "whoGroups": [
-    "newborn",
     "mother",
-    "partner"
+    "partner",
+    "baby"
    ]
   },
   {
@@ -759,8 +750,8 @@
     }
    ],
    "whoGroups": [
-    "child",
     "mother",
+    "child",
     "adult"
    ]
   },
@@ -807,8 +798,8 @@
     }
    ],
    "whoGroups": [
-    "child",
     "mother",
+    "child",
     "adult"
    ]
   },
@@ -855,9 +846,9 @@
     }
    ],
    "whoGroups": [
-    "child",
-    "mother",
     "family",
+    "mother",
+    "child",
     "adult"
    ]
   },
@@ -903,10 +894,10 @@
     }
    ],
    "whoGroups": [
-    "newborn",
-    "child",
+    "family",
     "mother",
-    "family"
+    "baby",
+    "child"
    ]
   },
   {
@@ -948,9 +939,9 @@
     }
    ],
    "whoGroups": [
-    "prenate",
     "mother",
-    "partner"
+    "partner",
+    "baby"
    ]
   },
   {
@@ -1045,10 +1036,9 @@
     }
    ],
    "whoGroups": [
-    "prenate",
-    "newborn",
-    "child",
-    "mother"
+    "mother",
+    "baby",
+    "child"
    ]
   },
   {
@@ -1090,8 +1080,8 @@
     }
    ],
    "whoGroups": [
-    "child",
-    "mother"
+    "mother",
+    "child"
    ]
   },
   {
@@ -1133,8 +1123,8 @@
     }
    ],
    "whoGroups": [
-    "child",
     "family",
+    "child",
     "adult"
    ]
   },
@@ -1188,8 +1178,8 @@
     }
    ],
    "whoGroups": [
-    "baby",
-    "family"
+    "family",
+    "baby"
    ]
   },
   {
@@ -1236,9 +1226,9 @@
     }
    ],
    "whoGroups": [
-    "baby",
+    "family",
     "mother",
-    "family"
+    "baby"
    ]
   }
  ]

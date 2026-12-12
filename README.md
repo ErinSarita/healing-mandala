@@ -15,7 +15,7 @@ Created by Erin Singleton, a student in APPPAH's Prenatal & Perinatal Educator c
 
 Each card follows the path an educator walks with a family, ending in three steps: explore it yourself, go deeper with a practitioner, and reach out if.
 
-The "How to read" tab explains the wheel in three rows: inner petals, rings, and outer petals and band. Tapping a row's name lights up that part of the wheel and fades the rest; tapping it again brings the whole wheel back. The Rings row and the Outer petals and band row each end with a key. Tapping a stage or a type in a key filters the wheel to the modalities that match, and a Clear button brings them all back.
+The "How to read" tab explains the wheel in three rows: inner petals, rings, and outer petals and band. Tapping a row's name lights up that part of the wheel and fades the rest; tapping it again brings the whole wheel back. The Rings row and the Outer petals and band row each end with a key, and a fourth row, Who it is for, has a key of its own. Tapping a stage or a type in a key filters the wheel to the modalities that match, and a Clear button brings them all back.
 
 ## The data
 
@@ -27,7 +27,7 @@ The spreadsheet is the source of truth. Its text is never retyped in the code.
 
 The build checks that every type is one it knows and reports anything it could not place.
 
-**Who it is for.** The card always shows the spreadsheet's own words. `build.py` still sorts them into eight groups (prenate, newborn, baby, child, mother, partner, family, adult) by the words listed in `WHO` near its top, though the site no longer has a filter for them.
+**Who it is for.** Each card shows small chips for its groups, then the spreadsheet's own words. `build.py` sorts the words into six groups that follow the Module 12 objective: Families, Mothers, Fathers and partners, Babies (prenate, newborn, baby, infant), Children, and Adults. The words for each group are listed in `WHO` near the top of `build.py`. "Fathers and partners" appears only where the sheet names a father, partner, or couple. The How to read tab has a fourth row, Who it is for, whose key filters the wheel by group.
 
 **The rule for types.** The main type is the method: how the healing happens. An "Also draws on" type must be a core part of the method, not an incidental step. Every reason in `data/typewhy.csv` names its Module 12 source in the "Source" column; the one reason not found in the Module 12 folder (EFT, Energetic) says so. The seventh type, "Memory reprocessing," was called "Cognitive" until the type review; EMDR's type is set through `data/edits.csv`.
 

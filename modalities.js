@@ -20,36 +20,28 @@ window.MODALITIES = {
  ],
  "who": [
   {
-   "id": "prenate",
-   "label": "Prenate"
-  },
-  {
-   "id": "newborn",
-   "label": "Newborn"
-  },
-  {
-   "id": "baby",
-   "label": "Baby"
-  },
-  {
-   "id": "child",
-   "label": "Child"
+   "id": "family",
+   "label": "Families"
   },
   {
    "id": "mother",
-   "label": "Mother"
+   "label": "Mothers"
   },
   {
    "id": "partner",
-   "label": "Partner"
+   "label": "Fathers and partners"
   },
   {
-   "id": "family",
-   "label": "Family"
+   "id": "baby",
+   "label": "Babies"
+  },
+  {
+   "id": "child",
+   "label": "Children"
   },
   {
    "id": "adult",
-   "label": "Adult"
+   "label": "Adults"
   }
  ],
  "typeInfo": {
@@ -330,9 +322,9 @@ window.MODALITIES = {
     }
    ],
    "whoGroups": [
+    "mother",
     "baby",
     "child",
-    "mother",
     "adult"
    ]
   },
@@ -388,9 +380,8 @@ window.MODALITIES = {
     }
    ],
    "whoGroups": [
-    "newborn",
-    "baby",
-    "family"
+    "family",
+    "baby"
    ]
   },
   {
@@ -486,8 +477,8 @@ window.MODALITIES = {
     }
    ],
    "whoGroups": [
-    "baby",
-    "family"
+    "family",
+    "baby"
    ]
   },
   {
@@ -532,9 +523,9 @@ window.MODALITIES = {
     }
    ],
    "whoGroups": [
-    "newborn",
     "mother",
-    "partner"
+    "partner",
+    "baby"
    ]
   },
   {
@@ -760,8 +751,8 @@ window.MODALITIES = {
     }
    ],
    "whoGroups": [
-    "child",
     "mother",
+    "child",
     "adult"
    ]
   },
@@ -808,8 +799,8 @@ window.MODALITIES = {
     }
    ],
    "whoGroups": [
-    "child",
     "mother",
+    "child",
     "adult"
    ]
   },
@@ -856,9 +847,9 @@ window.MODALITIES = {
     }
    ],
    "whoGroups": [
-    "child",
-    "mother",
     "family",
+    "mother",
+    "child",
     "adult"
    ]
   },
@@ -904,10 +895,10 @@ window.MODALITIES = {
     }
    ],
    "whoGroups": [
-    "newborn",
-    "child",
+    "family",
     "mother",
-    "family"
+    "baby",
+    "child"
    ]
   },
   {
@@ -949,9 +940,9 @@ window.MODALITIES = {
     }
    ],
    "whoGroups": [
-    "prenate",
     "mother",
-    "partner"
+    "partner",
+    "baby"
    ]
   },
   {
@@ -1046,10 +1037,9 @@ window.MODALITIES = {
     }
    ],
    "whoGroups": [
-    "prenate",
-    "newborn",
-    "child",
-    "mother"
+    "mother",
+    "baby",
+    "child"
    ]
   },
   {
@@ -1091,8 +1081,8 @@ window.MODALITIES = {
     }
    ],
    "whoGroups": [
-    "child",
-    "mother"
+    "mother",
+    "child"
    ]
   },
   {
@@ -1134,8 +1124,8 @@ window.MODALITIES = {
     }
    ],
    "whoGroups": [
-    "child",
     "family",
+    "child",
     "adult"
    ]
   },
@@ -1189,8 +1179,8 @@ window.MODALITIES = {
     }
    ],
    "whoGroups": [
-    "baby",
-    "family"
+    "family",
+    "baby"
    ]
   },
   {
@@ -1237,9 +1227,9 @@ window.MODALITIES = {
     }
    ],
    "whoGroups": [
-    "baby",
+    "family",
     "mother",
-    "family"
+    "baby"
    ]
   }
  ]

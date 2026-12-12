@@ -48,15 +48,15 @@ TYPES = ["Somatic", "Relational", "Sound", "Contemplative", "Energetic", "Hypnot
 # The "who it is for" filter. The card always shows the spreadsheet's own words; these groups only
 # decide which filter buttons a modality answers to. A modality can belong to several.
 # Each group lists the words (regular expressions) that place a modality in it. Edit freely.
+# "Who it is for" groups, in the order of the Module 12 objective (families, mothers, fathers, babies), then children and adults.
+# Each is matched against the sheet's own words; "Fathers and partners" only where the sheet names them.
 WHO = [
-    ("prenate", "Prenate",  [r"\bfetus\b", r"\bprenates?\b"]),
-    ("newborn", "Newborn",  [r"\bnewborns?\b", r"\bpreterm\b"]),
-    ("baby",    "Baby",     [r"\bbab(y|ies)\b", r"(?<!preterm )\binfants?\b"]),
-    ("child",   "Child",    [r"\bchild(ren)?\b"]),
-    ("mother",  "Mother",   [r"\bmothers?\b", r"\bpregnant\b", r"\bpostpartum\b"]),
-    ("partner", "Partner",  [r"\bpartners?\b", r"\bfathers?\b", r"\bcouples?\b"]),
-    ("family",  "Family",   [r"\bfamil(y|ies)\b", r"\bparents?\b"]),
-    ("adult",   "Adult",    [r"\badults?\b"]),
+    ("family",  "Families",             [r"\bfamil(y|ies)\b", r"\bparents?\b"]),
+    ("mother",  "Mothers",              [r"\bmothers?\b", r"\bpregnant\b", r"\bpostpartum\b"]),
+    ("partner", "Fathers and partners", [r"\bpartners?\b", r"\bfathers?\b", r"\bcouples?\b"]),
+    ("baby",    "Babies",               [r"\bfetus\b", r"\bprenates?\b", r"\bnewborns?\b", r"\bpreterm\b", r"\bbab(y|ies)\b", r"\binfants?\b"]),
+    ("child",   "Children",             [r"\bchild(ren)?\b"]),
+    ("adult",   "Adults",               [r"\badults?\b"]),
 ]
 
 FIELDS = {   # spreadsheet column -> key in the data

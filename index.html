@@ -274,8 +274,8 @@ try{ var t=localStorage.getItem("hm-theme"); if(t==="light"||t==="dark") documen
   </section>
 </div>
 
-<script src="modalities.js?v=20"></script>
-<script src="modality-card.js?v=12"></script>
+<script src="modalities.js?v=21"></script>
+<script src="modality-card.js?v=13"></script>
 <script>
 (function(){
 "use strict";
@@ -370,16 +370,17 @@ document.getElementById("care-note").innerHTML=ModalityCard.CARE_ICON+ModalityCa
 
 /* ---------- Filters ---------- */
 const FILTERS=[
+  {id:"who",   label:"Who it is for", options:DATA.who.map(w=>({v:w.id,label:w.label})), test:(m,v)=>m.whoGroups.includes(v)},
   {id:"type",  label:"Type",          options:DATA.types.map(t=>({v:t,label:t,sw:`var(--t-${typeKey(t)})`})), test:(m,v)=>m.type===v||(m.alsoTypes||[]).includes(v)},
   {id:"stage", label:"When it may fit",  options:DATA.stages.map((s,j)=>({v:s,label:s,sw:`var(--when-${j})`})), test:(m,v)=>m.stages.some(s=>s.stage===v)},
 ];
-const on={type:new Set(),stage:new Set()};
+const on={who:new Set(),type:new Set(),stage:new Set()};
 const matches=m=>FILTERS.every(F=>!on[F.id].size || [...on[F.id]].some(v=>F.test(m,v)));
 const filtering=()=>FILTERS.some(F=>on[F.id].size);
 // the keys in the How to read rows double as filters: tap a stage or a type to show only those modalities
 const keyChips=id=>{ const F=FILTERS.find(F=>F.id===id);
   return `<div class="chips" role="group" aria-label="${F.label}">${F.options.map(o=>
-    `<button type="button" class="chip" aria-pressed="${on[id].has(o.v)}" data-f="${id}" data-v="${esc(o.v)}"><span class="sw" style="background:${o.sw}"></span>${esc(o.label)}</button>`).join("")}</div>`; };
+    `<button type="button" class="chip" aria-pressed="${on[id].has(o.v)}" data-f="${id}" data-v="${esc(o.v)}">${o.sw?`<span class="sw" style="background:${o.sw}"></span>`:""}${esc(o.label)}</button>`).join("")}</div>`; };
 panel.addEventListener("click",e=>{
   const b=e.target.closest(".chip[data-f]"); if(b){ const set=on[b.dataset.f], v=b.dataset.v; set.has(v)?set.delete(v):set.add(v); applyFilters(); return; }
   if(e.target.closest("#fclear")){ Object.values(on).forEach(set=>set.clear()); applyFilters(); }
@@ -558,6 +559,9 @@ function showIntro(user){
       <li><button type="button" class="spotbtn" data-spot="outer" aria-pressed="false">Outer petals and band</button><div>
         <p>Each modality is placed by its main method, the way the healing happens. "Also draws on" shows other methods that are a core part of the practice. The outer band names the seven types, the main ways these modalities work, such as through the body, through relationship, or through sound. Tap a type on the band to list its modalities, along with the ones that also draw on it. Past the band, each modality has a small bloom of petals. The largest petal, at the back, is its main type, and any smaller petals layered in front are other types it draws on, ranked by how much. Hover over a petal to read which type it is and why it fits.</p>
         <div class="key"><span class="klabel">Key. Tap a type to show only the modalities that use it.</span>${keyChips("type")}</div></div></li>
+      <li><b>Who it is for</b><div>
+        <p>Each card names who the modality is for, from the reference's own words. The groups follow the people this work serves: families, mothers, fathers and partners, babies, children, and adults healing their own early experiences.</p>
+        <div class="key"><span class="klabel">Key. Tap a group to show only the modalities for them.</span>${keyChips("who")}</div></div></li>
     </ul>
     <p class="fstatus" id="fstatus" hidden><span id="fcount"></span><button type="button" class="btn" id="fclear">Clear</button></p>
     <p>Each card follows a path: what the modality is and what it is for, what a person can explore on their own, when to go deeper with a practitioner, and when to reach out. Words with a dotted underline can be tapped for a short definition.</p>

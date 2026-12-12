@@ -88,6 +88,11 @@
   // Each stage of life keeps its colour from the wheel's rings (--when-0 to --when-5) when the host page has them.
   const stColor = j => j < 0 ? "" : `--st:var(--when-${j});--st-ink:var(--when-${j}-ink)`;
 
+  // the "Who it is for" groups as small chips, in the site's order
+  function whoChips(m, data){
+    const groups = ((data && data.who) || []).filter(g => (m.whoGroups || []).includes(g.id));
+    return groups.length ? `<ul class="mc-who" aria-label="Groups">${groups.map(g => `<li>${esc(g.label)}</li>`).join("")}</ul>` : "";
+  }
   function render(m, data){
     setGlossary(data && data.glossary); used = new Set();
     const k = typeKey(m.type);
@@ -106,7 +111,7 @@
   </header>
   ${m.overview ? "" : section("In plain words", para(m.plain), "mc-plain")}
   <div class="mc-two">
-    ${section("Who it is for", para(m.who))}
+    ${section("Who it is for", whoChips(m, data) + para(m.who))}
     ${section("What it addresses", para(m.addresses))}
   </div>
   ${section("When it may fit", when)}
@@ -148,6 +153,8 @@
 .mc-plain{background:color-mix(in srgb, var(--mc-tint) 55%, var(--mc-surface));border-radius:12px;padding:12px 14px}
 .mc-plain p{font-size:16.5px}
 .mc-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mc-who{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 8px;padding:0;list-style:none}
+.mc-who li{font-size:12.5px;font-weight:600;color:var(--mc-ink);background:color-mix(in srgb, var(--mc-ink) 7%, transparent);border:1px solid color-mix(in srgb, var(--mc-ink) 16%, transparent);border-radius:999px;padding:1px 10px;margin:0}
 @media (max-width:520px){.mc-two{grid-template-columns:1fr}}
 .mc-strip{list-style:none;margin:2px 0 4px;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
 .mc-strip li{font-size:11.5px;line-height:1.2;text-align:center;padding:6px 2px;border-radius:6px;border:1px dashed var(--mc-line);color:var(--mc-muted)}
