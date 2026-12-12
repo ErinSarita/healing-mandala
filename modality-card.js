@@ -155,7 +155,7 @@
 .mc-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .mc-who{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 8px;padding:0;list-style:none}
 .mc-fathers{margin:8px 0 0;font-size:.94em;color:var(--mc-muted)}
-.mc-who li{font-size:12.5px;font-weight:600;color:var(--mc-ink);background:color-mix(in srgb, var(--mc-ink) 7%, transparent);border:1px solid color-mix(in srgb, var(--mc-ink) 16%, transparent);border-radius:999px;padding:1px 10px;margin:0}
+.mc-who li{font-size:12.5px;font-weight:600;color:var(--who-ink,#3A2E28);background:var(--who-bg,#FBE3D6);border:1px solid var(--who-line,#EDBFA5);border-radius:999px;padding:1px 10px;margin:0}
 @media (max-width:520px){.mc-two{grid-template-columns:1fr}}
 .mc-strip{list-style:none;margin:2px 0 4px;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
 .mc-strip li{font-size:11.5px;line-height:1.2;text-align:center;padding:6px 2px;border-radius:6px;border:1px dashed var(--mc-line);color:var(--mc-muted)}

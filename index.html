@@ -15,6 +15,7 @@
 :root{
   --bg:#F5F3EC; --surface:#FFFFFF; --ink:#2E3A2B; --muted:#5C6655; --line:#DEDACB;
   --center:#B9C9A0; --seed:#FAFAF3; --gold:#A9822F; --empty:#EEECE3;
+  --who-bg:#FBE3D6; --who-line:#EDBFA5; --who-ink:#3A2E28; --who-dot:#E39A70;
   --t-somatic:#6E8B57; --t-somatic-tint:#CFDDBE;
   --t-relational:#7A8A45; --t-relational-tint:#E0E6C4;
   --t-sound:#4F8574; --t-sound-tint:#C6DDD4;
@@ -35,6 +36,7 @@
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --bg:#1B201A; --surface:#242A22; --ink:#ECEDE3; --muted:#B2B9A6; --line:#394136;
   --center:#6E8159; --seed:#EEF2E4; --gold:#D9B565; --empty:#2C332A;
+  --who-bg:#F4CDB4; --who-line:#F4CDB4; --who-ink:#2E2A26; --who-dot:#F4B58F;
   --t-somatic:#A9C391; --t-somatic-tint:#4E693E;
   --t-relational:#C3CF8F; --t-relational-tint:#5A662E;
   --t-sound:#8DC2B0; --t-sound-tint:#376B5C;
@@ -48,6 +50,7 @@
 :root[data-theme="dark"]{
   --bg:#1B201A; --surface:#242A22; --ink:#ECEDE3; --muted:#B2B9A6; --line:#394136;
   --center:#6E8159; --seed:#EEF2E4; --gold:#D9B565; --empty:#2C332A;
+  --who-bg:#F4CDB4; --who-line:#F4CDB4; --who-ink:#2E2A26; --who-dot:#F4B58F;
   --t-somatic:#A9C391; --t-somatic-tint:#4E693E;
   --t-relational:#C3CF8F; --t-relational-tint:#5A662E;
   --t-sound:#8DC2B0; --t-sound-tint:#376B5C;
@@ -276,7 +279,7 @@ try{ var t=localStorage.getItem("hm-theme"); if(t==="light"||t==="dark") documen
 </div>
 
 <script src="modalities.js?v=23"></script>
-<script src="modality-card.js?v=14"></script>
+<script src="modality-card.js?v=15"></script>
 <script>
 (function(){
 "use strict";
@@ -371,7 +374,7 @@ document.getElementById("care-note").innerHTML=ModalityCard.CARE_ICON+ModalityCa
 
 /* ---------- Filters ---------- */
 const FILTERS=[
-  {id:"who",   label:"Who it is for", options:DATA.who.map(w=>({v:w.id,label:w.label})), test:(m,v)=>m.whoGroups.includes(v)},
+  {id:"who",   label:"Who it is for", options:DATA.who.map(w=>({v:w.id,label:w.label,sw:"var(--who-dot)"})), test:(m,v)=>m.whoGroups.includes(v)},
   {id:"type",  label:"Type",          options:DATA.types.map(t=>({v:t,label:t,sw:`var(--t-${typeKey(t)})`})), test:(m,v)=>m.type===v||(m.alsoTypes||[]).includes(v)},
   {id:"stage", label:"When it may fit",  options:DATA.stages.map((s,j)=>({v:s,label:s,sw:`var(--when-${j})`})), test:(m,v)=>m.stages.some(s=>s.stage===v)},
 ];
