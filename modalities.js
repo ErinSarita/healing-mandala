@@ -814,6 +814,10 @@ window.MODALITIES = {
     {
      "stage": "Pregnancy",
      "text": "Relaxation and meditation in pregnancy"
+    },
+    {
+     "stage": "Adulthood",
+     "text": "May also suit adults drawn to connect with the womb space and release old impressions"
     }
    ],
    "whoGroups": [

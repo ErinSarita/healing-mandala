@@ -34,6 +34,8 @@ OVERVIEW_CSV = HERE / "data" / "overview.csv"
 # Extra "When it may fit" stages, such as preconception, added after the spreadsheet. Columns: Modality, Stage, Note.
 # A row adds that stage to the modality (or replaces its note if the sheet already has one).
 STAGES_CSV = HERE / "data" / "stages.csv"
+# Single cells changed after the spreadsheet. Columns: Modality, Column (as named in the sheet), New text, Why.
+EDITS_CSV = HERE / "data" / "edits.csv"
 
 STAGES = ["Preconception", "Pregnancy", "Birth", "Fourth trimester", "Early childhood", "Adulthood"]
 TYPES = ["Somatic", "Relational", "Sound", "Contemplative", "Energetic", "Hypnotic", "Cognitive"]   # order around the wheel
@@ -184,6 +186,15 @@ def main():
     sessions = overlay(SESSIONS_CSV)
     selfhelp = overlay(SELFHELP_CSV)
     overview = overlay(OVERVIEW_CSV)
+    edits = {}
+    if EDITS_CSV.exists():
+        for er in read_csv(EDITS_CSV)[1:]:
+            er = [x.strip() for x in er] + ["", "", ""]
+            if er[0] and er[1] and er[2]:
+                if er[1] not in FIELDS:
+                    problems_early.append(f'data/edits.csv: "{er[1]}" is not a column of the sheet')
+                else:
+                    edits.setdefault(er[0], {})[FIELDS[er[1]]] = er[2]
     extra_stages = {}
     if STAGES_CSV.exists():
         for sr in read_csv(STAGES_CSV)[1:]:
@@ -208,6 +219,7 @@ def main():
             m[key] = text.strip()
         if m["name"] in sessions:
             m["session"] = sessions.pop(m["name"])
+        m.update(edits.pop(m["name"], {}))
         m["overview"] = overview.pop(m["name"], "")
         if m["name"] in selfhelp:
             m["selfHelp"] = selfhelp.pop(m["name"])
@@ -250,6 +262,8 @@ def main():
         problems.append(f"Expected 20 modalities, found {len(out)}")
     for name in sessions:
         problems.append(f'data/sessions.csv: no modality named "{name}"')
+    for name in edits:
+        problems.append(f'data/edits.csv: no modality named "{name}"')
     for name in extra_stages:
         problems.append(f'data/stages.csv: no modality named "{name}"')
     for name in overview:
