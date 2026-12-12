@@ -6,7 +6,7 @@ Created by Erin Singleton, a student in APPPAH's Prenatal & Perinatal Educator c
 
 ## The wheel
 
-- **The center:** the Seed of Life, holding the person or family seeking support.
+- **The center:** prenatal and perinatal healing, the heart of the mandala. Tapping it shows what the mandala centers on.
 - **The petals:** the twenty modalities, one to a petal, grouped and colored by type, with the name written along the long edge. Tap a petal to open its card.
 - **Outer petals:** past the type band, each wedge ends in a small bloom. The largest petal, at the back and as wide as the wedge, is the modality's main type; when it draws on other types, smaller petals are layered in front of it, each smaller than the last, in order of how much (up to three in all). The choices, their order, and the evidence for each are in `data/alsotypes.csv`, most significant first (a "Support" column marks the thinner ones). Hovering over an outer petal shows what the type means and why it fits that modality, from `data/typewhy.csv` (drafted by Claude for review). Tapping a type lists its own modalities and then the ones that also draw on it, and the type filter includes both.
 - **When it may fit:** six thin rings around the petals, one for each stage of life, from the inside out: preconception, pregnancy, birth, fourth trimester, early childhood, and adulthood. Each stage has its own shade, in a soft rainbow, from rose at preconception to lavender at adulthood, the same in light and dark mode, set as `--when-0` to `--when-5` in `index.html`. Each filled mark carries its stage name; empty marks stay blank.

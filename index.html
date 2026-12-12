@@ -217,8 +217,8 @@ try{ var t=localStorage.getItem("hm-theme"); if(t==="light"||t==="dark") documen
     <div class="stage">
       <div class="svgbox">
         <div class="tip" id="tip" role="status"></div>
-        <div class="coretip" id="coretip" aria-hidden="true"><b>The Seed of Life</b>The person or family seeking support. Tap to read more.</div>
-        <svg id="m" viewBox="-630 -630 1260 1260" role="group" aria-label="The Healing Modalities Mandala: twenty healing modalities as petals around the Seed of Life, colored by type, ringed by six life stages from preconception to adulthood.">
+        <div class="coretip" id="coretip" aria-hidden="true"><b>The Healing Modalities Mandala</b>At its center is healing from the earliest parts of life. Tap to read more.</div>
+        <svg id="m" viewBox="-630 -630 1260 1260" role="group" aria-label="The Healing Modalities Mandala: twenty healing modalities as petals around a center of prenatal and perinatal healing, colored by type, ringed by six life stages from preconception to adulthood.">
         </svg>
       </div>
       <p class="spotbar" id="spotbar" hidden><button type="button" class="btn" id="spotclear">Show the whole wheel</button></p>
@@ -450,7 +450,7 @@ function draw(){
     });
   });
   // the center: the Seed of Life, seven circles of equal radius, six centered on the rim of the first
-  const core=el("g",{class:"core","data-part":"core",tabindex:"0",role:"button","aria-label":"The Seed of Life at the center: the person or family seeking support. Read more"});
+  const core=el("g",{class:"core","data-part":"core",tabindex:"0",role:"button","aria-label":"The center of the mandala: healing from the earliest parts of life. Read more"});
   el("circle",{cx:0,cy:0,r:R.core,fill:"var(--center)",class:"disc"},core);
   const sr=26, sg=el("g",{fill:"none",stroke:"var(--seed)","stroke-width":2,"pointer-events":"none"},core);
   // its six petals carry the six stage colors, clockwise from preconception at the top
@@ -548,8 +548,8 @@ function showCenter(user){
   spot(null); view="center"; selId=null; markSel(); setTab(null);
   panel.innerHTML=`<div class="center-msg">
     <div class="eyebrow">At the center</div>
-    <h2>The Seed of Life</h2>
-    <p>At the center is the person or family seeking support. Every petal around them is one way that support can come: through the body, through relationship, through sound, through stillness, or through the mind.</p>
+    <h2>The Healing Modalities Mandala</h2>
+    <p>At the center of this mandala is healing from prenatal and perinatal experiences, the earliest parts of life, from conception through pregnancy, birth, and the time just after. Everything around the center grows from it. Each petal is one way that healing can come: through the body, through relationship, through sound, through stillness, or through the mind.</p>
     <p>The educator stands beside the family, describes what is possible, and refers. The healing work itself belongs to trained practitioners.</p>
     <p><button type="button" class="btn" id="toRead">How to read this mandala</button></p>
   </div>`;
