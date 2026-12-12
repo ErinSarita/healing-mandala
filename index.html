@@ -90,6 +90,7 @@ svg#m{width:100%;height:100%;display:block;overflow:visible}
 .tip b{font-family:var(--display);font-weight:400;font-size:16px;display:block}
 .tip span{color:var(--muted);font-size:12.5px;display:block;margin-top:4px}
 .tip em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:block}
+.tip .tipwhat{font-style:italic;color:var(--muted);display:block;margin-bottom:3px}
 .coretip{position:absolute;left:50%;top:50%;transform:translate(-50%,calc(-100% - 8%));width:min(250px,70%);background:color-mix(in srgb, var(--center) 18%, var(--surface));color:var(--ink);border:1px solid var(--line);border-top:5px solid var(--center);border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.45;text-align:center;box-shadow:0 6px 20px color-mix(in srgb, var(--ink) 16%, transparent);pointer-events:none;opacity:0;transition:opacity .2s ease}
 .coretip.on{opacity:1}
 .coretip b{font-family:var(--display);font-weight:400;font-size:16px;display:block;margin-bottom:2px}
@@ -106,6 +107,8 @@ svg#m{width:100%;height:100%;display:block;overflow:visible}
 .wedge.sel .petal{stroke:var(--gold);stroke-width:4}
 .wname{font-family:var(--display);fill:var(--petal-ink);pointer-events:none}
 .st{stroke:var(--bg);stroke-width:1.6}
+.bloom{fill:var(--bf);stroke:var(--bc);stroke-width:1.4;transition:fill .15s ease}
+.wedge:hover .bloom,.wedge:focus-visible .bloom{fill:color-mix(in srgb, var(--bc) 35%, var(--bf))}
 .st.on{fill:var(--sc)}
 .st.off{fill:var(--empty)}
 svg.filtering .wedge.off{opacity:.2}
@@ -245,7 +248,7 @@ try{ var t=localStorage.getItem("hm-theme"); if(t==="light"||t==="dark") documen
   </section>
 </div>
 
-<script src="modalities.js?v=14"></script>
+<script src="modalities.js?v=18"></script>
 <script src="modality-card.js?v=12"></script>
 <script>
 (function(){
@@ -261,11 +264,14 @@ const MODS=DATA.types.flatMap(t=>DATA.modalities.filter(m=>m.type===t));
 const N=MODS.length;
 
 /* ---------- Geometry ---------- */
-// radii, [inner, outer]: the seed, the petals, six thin rings for the stages of life,
-// the "also draws on" ring (other types a modality uses), the type band, the braid
-const R={core:66, petal:[74,400], st:[434,542], also:[552,572], type:[580,606], braid:[620,646]};
+// radii, [inner, outer]: the seed, the petals, six thin rings for the stages of life, the type band, the braid
+// and beyond the band, a small bloom at the end of each wedge: one petal per type the modality draws on
+const R={core:66, petal:[74,400], st:[434,542], type:[550,576], bloom:582, braid:[640,666]};
 const SHOW_BRAID=false;               // the braid is set aside for now; true brings it back
-const VB=SHOW_BRAID?660:620;          // half the width of the drawing
+const VB=SHOW_BRAID?690:650;          // half the width of the drawing
+// the bloom's petals, layered: the main type at the back, as wide as the wedge, then each other type it draws on,
+// in order of how much, smaller and in front. Width as a share of the wedge, and length.
+const BLOOM=[{w:1,len:60},{w:0.62,len:43},{w:0.34,len:28}];
 const BULGE=24;                       // how far each petal's outer edge swells
 const W=360/N;                        // the width of one petal, in degrees
 const A0=0;                           // the first petal starts at the top
@@ -285,6 +291,11 @@ function sector(r0,r1,a0,a1,bulge){
   else d+=arc(r1,a0,a1,1)+" ";
   const b=P(r0,a1); d+=`L${f(b[0])} ${f(b[1])} `+arc(r0,a1,a0,0)+"Z"; return d;
 }
+// a pointed petal standing on the circle of radius r0, centered on angle c, w degrees wide at its base
+function bloomPetal(r0,len,c,w){
+  const L=P(r0,c-w/2), Rt=P(r0,c+w/2), T=P(r0+len,c), cl=P(r0+len*0.62,c-w*0.62), cr=P(r0+len*0.62,c+w*0.62);
+  return `M${f(L[0])} ${f(L[1])} Q${f(cl[0])} ${f(cl[1])} ${f(T[0])} ${f(T[1])} Q${f(cr[0])} ${f(cr[1])} ${f(Rt[0])} ${f(Rt[1])} `+arc(r0,c+w/2,c-w/2,0)+"Z";
+}
 let tpId=0;
 function arcText(r,a0,a1,text,cls,size,ls,parent){
   const m=((a0+a1)/2+360)%360, flip=m>95&&m<265;
@@ -295,10 +306,10 @@ function arcText(r,a0,a1,text,cls,size,ls,parent){
   const tp=el("textPath",{href:"#"+id,startOffset:"50%"},t); tp.textContent=text; return t;
 }
 // a name written along the long edge of its petal, reading outward on the right and inward on the left so it stays upright
-function radialText(name,a,parent){
+function radialText(name,a,parent,scale=1){
   const left=a>180, rot=left? a+90 : a-90, mid=(R.petal[0]+R.petal[1])/2+34;
   const g=el("g",{transform:`rotate(${f(rot)})`},parent);
-  let size=17.5, lines=[name];
+  let size=17.5*scale, lines=[name];
   const t=el("text",{class:"wname","font-size":size,"text-anchor":"middle","dominant-baseline":"central",x:f(left?-mid:mid),y:0},g);
   t.textContent=name;
   const max=R.petal[1]-R.petal[0]-110;
@@ -307,7 +318,7 @@ function radialText(name,a,parent){
     const words=name.split(" "); let best=1, bestD=1e9;
     for(let i=1;i<words.length;i++){ const a1=words.slice(0,i).join(" "), d=Math.abs(a1.length-name.length/2)-(words[i].startsWith("(")?6:0); if(d<bestD){bestD=d;best=i;} }
     lines=[words.slice(0,best).join(" "), words.slice(best).join(" ")];
-    t.textContent=""; size=16;
+    t.textContent=""; size=16*scale;
     t.setAttribute("font-size",size);
     lines.forEach((ln,i)=>{ const s=el("tspan",{x:f(left?-mid:mid),dy:i?size*1.12:-size*0.56},t); s.textContent=ln; });
     // in case a line is still too long, shrink to fit
@@ -392,6 +403,15 @@ function draw(){
       style:`--wc:var(--t-${k});--wt:var(--p-${k})`,
       "aria-label":`${m.name}. ${m.type}${m.alsoTypes.length?`, also draws on ${m.alsoTypes.join(" and ")}`:""}. May fit: ${m.stages.map(s=>s.stage).join(", ")}. Open its card`});
     el("path",{d:sector(R.petal[0],R.petal[1],a0+0.8,a1-0.8,BULGE),class:"petal",fill:`var(--p-${k})`},g);
+    // the bloom beyond the type band: the main type's petal largest, then the others it draws on, smaller in turn
+    const ptypes=[m.type,...(m.alsoTypes||[])].slice(0,3), full=a1-a0-1.6;
+    ptypes.forEach((t,n)=>{ const tk=typeKey(t), {len}=BLOOM[n], w=full*BLOOM[n].w, c=mid;
+      const bp=el("path",{d:bloomPetal(R.bloom,len,c,w),class:"bloom",style:`--bc:var(--t-${tk});--bf:var(--p-${tk})`},g);
+      bp.addEventListener("mouseenter",e=>{ e.stopPropagation(); const [x,y]=P(R.bloom+len*0.6,c);
+        const what=((DATA.typeInfo||{})[t]||"").split(". ")[0].replace(/\.$/,""), why=(m.typeWhy||{})[t]||"";
+        showTip(x,y,`<em>${n?"Also draws on":"Main type"}</em><b>${esc(t)}</b>${what?`<i class="tipwhat">${esc(what)}.</i>`:""}${esc(why)}<span>${esc(m.name)}. Tap to open its card.</span>`,`var(--t-${tk})`); });
+      bp.addEventListener("mouseleave",()=>showTip(null));
+    });
     DATA.stages.forEach((s,j)=>{
       const st=m.stages.find(x=>x.stage===s);
       const c=el("path",{d:sector(R.st[0]+STW*j,R.st[0]+STW*(j+1),a0+0.8,a1-0.8,0),class:"st "+(st?"on":"off"),style:`--sc:var(--when-${j})`},g);
@@ -399,16 +419,6 @@ function draw(){
         c.addEventListener("mouseenter",e=>{ e.stopPropagation(); const [x,y]=P(R.st[0]+STW*j,mid); showTip(x,y,`<b>${esc(s)}</b>${esc(st.text)}<span>${esc(m.name)}</span>`,`var(--when-${j})`); });
         c.addEventListener("mouseleave",()=>showTip(null));
       }
-    });
-    // the "also draws on" ring: one stripe for each other type, blank when there are none
-    const at=m.alsoTypes, span=(a1-a0-1.6)/Math.max(1,at.length);
-    if(!at.length) el("path",{d:sector(R.also[0],R.also[1],a0+0.8,a1-0.8,0),class:"st off"},g);
-    at.forEach((t,n)=>{
-      const b0=a0+0.8+span*n, b1=b0+span, tk=typeKey(t);
-      const c=el("path",{d:sector(R.also[0],R.also[1],b0,b1,0),class:"st on",style:`--sc:var(--p-${tk})`},g);
-      c.addEventListener("mouseenter",e=>{ e.stopPropagation(); const [x,y]=P(R.also[0],(b0+b1)/2);
-        showTip(x,y,`<em>Also draws on</em><b>${esc(t)}</b>${esc((DATA.typeInfo||{})[t]||"")}<span>${esc(m.name)}</span>`,`var(--t-${tk})`); });
-      c.addEventListener("mouseleave",()=>showTip(null));
     });
     radialText(m.name,mid,g);
     const petalTip=()=>{ const [x,y]=P(R.petal[0]+60,mid); showTip(x,y,`<em>${esc(m.type)}</em><b>${esc(m.name)}</b>${esc(m.definition)}<span>Tap to open its card.</span>`,`var(--t-${k})`); };
@@ -429,14 +439,6 @@ function draw(){
       const t=arcText(r,a0+0.8,a1-0.8,s,"stlbl on",11.5,0.1,lbl);
       t.style.setProperty("--lbl",`var(--when-${j}-ink)`);
       const w=t.getComputedTextLength(); if(w>room) t.setAttribute("font-size",f(11.5*room/w));
-    });
-    // and each "also draws on" stripe carries its type's name
-    const at=m.alsoTypes, span=(a1-a0-1.6)/Math.max(1,at.length);
-    at.forEach((t,n)=>{
-      const b0=a0+0.8+span*n, b1=b0+span, r=(R.also[0]+R.also[1])/2, room=r*Math.PI/180*(span-1)-6;
-      const x=arcText(r,b0,b1,t,"stlbl on",11.5,0.1,lbl);
-      x.style.setProperty("--lbl","var(--petal-ink)");
-      const w=x.getComputedTextLength(); if(w>room) x.setAttribute("font-size",f(11.5*room/w));
     });
   });
   // the center: the Seed of Life, seven circles of equal radius, six centered on the rim of the first
@@ -510,7 +512,7 @@ function showIntro(user){
     <ul class="howto">
       <li><b>Petals</b><p>Tap a petal to open its card.</p></li>
       <li><b>Rings</b><p>A filled, named mark means the modality may fit that stage of life. Hover over it to read how. Preconception is healing a person does for themselves before conceiving, which also prepares the best start in the womb for a child to be.</p></li>
-      <li><b>Also draws on</b><p>The ring just inside the outer band names any other types a modality draws on. It stays blank when there are none.</p></li>
+      <li><b>Outer petals</b><p>Past the outer band, each modality has a small bloom: the largest petal, at the back, is its main type, and any smaller petals layered in front are other types it draws on, in order of how much. Hover over one to read which.</p></li>
       <li><b>Outer band</b><p>Tap a type to list its modalities, and the ones that also draw on it. Hover over it to read what the type means.</p></li>
     </ul>
     <p>Each card follows a path: what the modality is and what it is for, what a person can explore on their own, when to go deeper with a practitioner, and when to reach out. Words with a dotted underline can be tapped for a short definition.</p>

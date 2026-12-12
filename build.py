@@ -36,8 +36,10 @@ OVERVIEW_CSV = HERE / "data" / "overview.csv"
 STAGES_CSV = HERE / "data" / "stages.csv"
 # Single cells changed after the spreadsheet. Columns: Modality, Column (as named in the sheet), New text, Why.
 EDITS_CSV = HERE / "data" / "edits.csv"
-# Other types a modality draws on, beyond its main type. Columns: Modality, Also draws on (types joined by |), Support, Evidence.
+# Other types a modality draws on, beyond its main type, most significant first. Columns: Modality, Also draws on (types joined by |), Support, Evidence.
 ALSO_CSV = HERE / "data" / "alsotypes.csv"
+# Why each type fits each modality, shown when hovering over its outer petals. Columns: Modality, Type, Why it fits, Drawn from.
+WHY_CSV = HERE / "data" / "typewhy.csv"
 
 STAGES = ["Preconception", "Pregnancy", "Birth", "Fourth trimester", "Early childhood", "Adulthood"]
 TYPES = ["Somatic", "Relational", "Sound", "Contemplative", "Energetic", "Hypnotic", "Cognitive"]   # order around the wheel
@@ -191,6 +193,12 @@ def main():
             ar = [x.strip() for x in ar] + ["", ""]
             if ar[0] and ar[1]:
                 also[ar[0]] = [t.strip() for t in ar[1].split("|") if t.strip()]
+    why = {}
+    if WHY_CSV.exists():
+        for wr in read_csv(WHY_CSV)[1:]:
+            wr = [x.strip() for x in wr] + ["", ""]
+            if wr[0] and wr[1] and wr[2]:
+                why.setdefault(wr[0], {})[wr[1]] = wr[2]
     sessions = overlay(SESSIONS_CSV)
     selfhelp = overlay(SELFHELP_CSV)
     overview = overlay(OVERVIEW_CSV)
@@ -233,7 +241,14 @@ def main():
         for t in m["alsoTypes"]:
             if t not in TYPES or t == m["type"]:
                 problems_early.append(f'data/alsotypes.csv: {m["name"]}: "{t}" is not another of {", ".join(TYPES)}')
-        m["alsoTypes"] = [t for t in TYPES if t in m["alsoTypes"] and t != m["type"]]
+        m["alsoTypes"] = [t for t in m["alsoTypes"] if t in TYPES and t != m["type"]]   # kept in the order given: most significant first
+        m["typeWhy"] = why.pop(m["name"], {})
+        for t in [m["type"]] + m["alsoTypes"]:
+            if t not in m["typeWhy"]:
+                problems_early.append(f'data/typewhy.csv: no line for {m["name"]} / {t}')
+        for t in m["typeWhy"]:
+            if t != m["type"] and t not in m["alsoTypes"]:
+                problems_early.append(f'data/typewhy.csv: {m["name"]} has a line for {t}, which is not one of its types')
         if m["name"] in selfhelp:
             m["selfHelp"] = selfhelp.pop(m["name"])
         added = extra_stages.pop(m["name"], {})
@@ -275,6 +290,8 @@ def main():
         problems.append(f"Expected 20 modalities, found {len(out)}")
     for name in sessions:
         problems.append(f'data/sessions.csv: no modality named "{name}"')
+    for name in why:
+        problems.append(f'data/typewhy.csv: no modality named "{name}"')
     for name in also:
         problems.append(f'data/alsotypes.csv: no modality named "{name}"')
     for name in edits:
