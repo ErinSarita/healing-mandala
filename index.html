@@ -193,6 +193,19 @@ section.about h3{font-family:var(--display);font-weight:400;font-size:21px;margi
 section.about p{margin:0;max-width:68ch}
 section.about a{color:var(--ink)}
 .dirs{margin:0;padding-left:20px;display:grid;gap:6px}
+.refs-dd{border-top:1px solid var(--line);padding-top:10px;margin-top:8px}
+.refs-dd summary{cursor:pointer;font-family:var(--display);font-size:21px;list-style:none;display:flex;align-items:center;gap:10px;width:max-content}
+.refs-dd summary::-webkit-details-marker{display:none}
+.refs-dd summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .2s ease}
+.refs-dd[open] summary::before{transform:rotate(45deg) translate(-2px,-2px)}
+.refs-dd summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:4px}
+.refs-note{color:var(--muted);font-size:14px;margin:8px 0 0}
+.refs{margin:10px 0 0;padding-left:22px;display:grid;gap:10px;font-size:14.5px;line-height:1.5}
+.refs li{padding-left:22px;text-indent:-22px;list-style:none}
+.refs a{color:inherit;word-break:break-all}
+.refs .cited{display:block;text-indent:0;font-size:13px;color:var(--muted);margin-top:2px}
+.refs .cited button{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline dotted;text-underline-offset:3px}
+.refs .cited button:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:3px}
 .foot{max-width:none!important;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:10px}
 .loaderr{background:var(--surface);border:1px dashed var(--muted);border-radius:12px;padding:14px}
 @media (prefers-reduced-motion: reduce){.wedge,.petal,.tip,.coretip,[data-part]{transition:none}}
@@ -252,11 +265,16 @@ try{ var t=localStorage.getItem("hm-theme"); if(t==="light"||t==="dark") documen
     <div class="care-note" id="care-note"></div>
     </div>
     </div>
+    <details class="refs-dd" id="refs-dd">
+      <summary>References</summary>
+      <p class="refs-note">The articles from the Module 12 readings that the cards draw on. Tap a modality name to open its card.</p>
+      <ul class="refs" id="refs"></ul>
+    </details>
     <p class="foot">Created by Erin Singleton, a student in APPPAH's Prenatal &amp; Perinatal Educator certification. An educational map, not medical advice.</p>
   </section>
 </div>
 
-<script src="modalities.js?v=19"></script>
+<script src="modalities.js?v=20"></script>
 <script src="modality-card.js?v=12"></script>
 <script>
 (function(){
@@ -608,6 +626,17 @@ function select(id,user,focus){
   reveal(user);
 }
 
+
+/* ---------- References: the Module 12 articles, in a drop-down in About ---------- */
+(function(){
+  const list=document.getElementById("refs"), refs=DATA.references||[];
+  if(!refs.length){ document.getElementById("refs-dd").hidden=true; return; }
+  const cite=t=>esc(t).replace(/\*([^*]+)\*/g,"<i>$1</i>");
+  list.innerHTML=refs.map(r=>{ const mods=r.citedIn.map(n=>MODS.find(m=>m.name===n)).filter(Boolean);
+    return `<li>${cite(r.cite)}${r.url?` <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url)}</a>`:""}${mods.length?`<span class="cited">Cited in: ${mods.map(m=>`<button type="button" data-id="${m.id}">${esc(m.name)}</button>`).join(", ")}</span>`:""}</li>`; }).join("");
+  list.addEventListener("click",e=>{ const b=e.target.closest("button[data-id]"); if(!b) return;
+    select(b.dataset.id,false,true); document.querySelector(".panel").scrollIntoView({behavior:"smooth",block:"start"}); });
+})();
 
 /* ---------- Light and dark ---------- */
 const root=document.documentElement, tbtn=document.getElementById("themebtn"), sysDark=window.matchMedia("(prefers-color-scheme: dark)");

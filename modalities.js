@@ -192,6 +192,92 @@ window.MODALITIES = {
    "def": "Deep mental and emotional imprints."
   }
  ],
+ "references": [
+  {
+   "cite": "Castellino, R. (2021). Being with newborns: An introduction to Somatotropic Therapy®. Attention to the newborn: Healing betrayal, new hope for prevention of violence. *Journal of Prenatal and Perinatal Psychology and Health, 35*(3).",
+   "url": "",
+   "citedIn": [
+    "Somatotropic Therapy (Castellino)"
+   ]
+  },
+  {
+   "cite": "Digitale, E. (2024, August 6). Skin-to-skin “kangaroo care” found to boost neurodevelopment in preemies. *Stanford Medicine News Center*.",
+   "url": "https://med.stanford.edu/news/all-news/2024/08/kangaroo-preemies.html",
+   "citedIn": [
+    "Kangaroo care (skin to skin)"
+   ]
+  },
+  {
+   "cite": "Emerson, W. R. (2001). Treating cesarean birth trauma during infancy and childhood. *Journal of Prenatal & Perinatal Psychology & Health, 15*(3), 177–192.",
+   "url": "",
+   "citedIn": [
+    "Emerson birth trauma treatment"
+   ]
+  },
+  {
+   "cite": "Ingram, J. (2016). Hypnotherapy in the treatment of children and adults who suffer anxiety due to prenatal and birth trauma. *Journal of Prenatal and Perinatal Psychology and Health, 30*(4).",
+   "url": "https://birthpsychology.com/?p=70378",
+   "citedIn": [
+    "Hypnotherapy and regression (Ingram)"
+   ]
+  },
+  {
+   "cite": "Jefferies, A. L., & Canadian Paediatric Society, Fetus and Newborn Committee. (2012). Kangaroo care for the preterm infant and family. *Paediatrics & Child Health, 17*(3), 141–143.",
+   "url": "",
+   "citedIn": [
+    "Kangaroo care (skin to skin)"
+   ]
+  },
+  {
+   "cite": "MacLean, C. A. (2003). Transpersonal dimensions in healing pre/perinatal trauma with EMDR (eye movement desensitization and reprocessing). *Journal of Prenatal & Perinatal Psychology & Health, 18*(1), 39–70.",
+   "url": "",
+   "citedIn": [
+    "EMDR"
+   ]
+  },
+  {
+   "cite": "Madrid, A., Pennington, D., Brown, G., & Wolfe, M. (2011). Helping asthmatic children through bonding therapy. *Journal of Prenatal and Perinatal Psychology and Health, 26*(2), 65–85.",
+   "url": "https://birthpsychology.com/?p=70406",
+   "citedIn": [
+    "Bonding Repair Therapy (Madrid)"
+   ]
+  },
+  {
+   "cite": "*Music for infants and children* [Handout]. (n.d.). About Ani Williams and Songaia Sound.",
+   "url": "",
+   "citedIn": [
+    "Sound, music, and voice"
+   ]
+  },
+  {
+   "cite": "Schwartz, F. J. (2004). The use of perinatal music to decrease the stress response and promote health. In M. Nöcker-Ribaupierre (Ed.), *Medical music therapy for premature and newborn infants*. Barcelona Publishers.",
+   "url": "",
+   "citedIn": [
+    "Sound, music, and voice"
+   ]
+  },
+  {
+   "cite": "*Sound healing for birth recovery* [Handout]. (n.d.).",
+   "url": "",
+   "citedIn": [
+    "Sound, music, and voice"
+   ]
+  },
+  {
+   "cite": "Watkins, H. H. (1986). Treating the trauma of abortion. *Pre- and Peri-natal Psychology Journal, 1*(2), 135–142.",
+   "url": "",
+   "citedIn": [
+    "Ego-state hypnotherapy (Watkins)"
+   ]
+  },
+  {
+   "cite": "White, K. (n.d.). *Interview with Wendy Anne McCarty, PhD, RN, HNB-BC, DCEP* [Interview].",
+   "url": "",
+   "citedIn": [
+    "Integrative PPN family approach (McCarty)"
+   ]
+  }
+ ],
  "modalities": [
   {
    "id": "craniosacral-therapy-cst",

@@ -28,6 +28,7 @@ SESSIONS_CSV = HERE / "data" / "sessions.csv"
 SELFHELP_CSV = HERE / "data" / "selfhelp.csv"
 # Words a reader can tap for a short definition, drafted for review. Each card underlines the first use of each word.
 GLOSSARY_CSV = HERE / "data" / "glossary.csv"
+REFS_CSV = HERE / "data" / "references.csv"       # the articles listed under References in About
 # A fuller opening paragraph for each card, drafted for review. It replaces the card's one-line definition
 # and the "in plain words" box. The short definition still shows when hovering over a petal.
 OVERVIEW_CSV = HERE / "data" / "overview.csv"
@@ -187,6 +188,21 @@ def main():
                 forms = [g[0]] + [f.strip() for f in g[1].split("|") if f.strip()]
                 found.append({"term": g[0], "forms": forms, "def": g[2]})
         return found
+    def references(names):
+        # the Module 12 articles, each with the modalities whose cards draw on it
+        if not REFS_CSV.exists():
+            return []
+        found = []
+        for rr in read_csv(REFS_CSV)[1:]:
+            rr = [x.strip() for x in rr] + ["", "", ""]
+            if not rr[0]:
+                continue
+            cited = [c.strip() for c in rr[2].split("|") if c.strip()]
+            for c in cited:
+                if c not in names:
+                    problems_early.append(f'data/references.csv: "{c}" is not a modality name')
+            found.append({"cite": rr[0], "url": rr[1], "citedIn": [c for c in cited if c in names]})
+        return found
     also = {}
     if ALSO_CSV.exists():
         for ar in read_csv(ALSO_CSV)[1:]:
@@ -270,6 +286,7 @@ def main():
         "typeInfo": type_info(src),
         "hasReachOut": "Reach out if" in head,
         "glossary": glossary(),
+        "references": references({m["name"] for m in out}),
         "modalities": out,
     }
     text = json.dumps(data, ensure_ascii=False, indent=1)
