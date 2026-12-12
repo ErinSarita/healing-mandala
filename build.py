@@ -28,6 +28,12 @@ SESSIONS_CSV = HERE / "data" / "sessions.csv"
 SELFHELP_CSV = HERE / "data" / "selfhelp.csv"
 # Words a reader can tap for a short definition, drafted for review. Each card underlines the first use of each word.
 GLOSSARY_CSV = HERE / "data" / "glossary.csv"
+# A fuller opening paragraph for each card, drafted for review. It replaces the card's one-line definition
+# and the "in plain words" box. The short definition still shows when hovering over a petal.
+OVERVIEW_CSV = HERE / "data" / "overview.csv"
+# Extra "When it may fit" stages, such as preconception, added after the spreadsheet. Columns: Modality, Stage, Note.
+# A row adds that stage to the modality (or replaces its note if the sheet already has one).
+STAGES_CSV = HERE / "data" / "stages.csv"
 
 STAGES = ["Preconception", "Pregnancy", "Birth", "Fourth trimester", "Early childhood", "Adulthood"]
 TYPES = ["Somatic", "Relational", "Sound", "Contemplative", "Energetic", "Hypnotic", "Cognitive"]   # order around the wheel
@@ -157,6 +163,7 @@ def main():
     if missing:
         sys.exit(f"Missing columns in {src.name}: {', '.join(missing)}")
 
+    problems_early = []
     def overlay(path):
         found = {}
         if path.exists():
@@ -176,8 +183,18 @@ def main():
         return found
     sessions = overlay(SESSIONS_CSV)
     selfhelp = overlay(SELFHELP_CSV)
+    overview = overlay(OVERVIEW_CSV)
+    extra_stages = {}
+    if STAGES_CSV.exists():
+        for sr in read_csv(STAGES_CSV)[1:]:
+            sr = [x.strip() for x in sr] + ["", "", ""]
+            if sr[0] and sr[1] and sr[2]:
+                if sr[1] not in STAGES:
+                    problems_early.append(f'data/stages.csv: "{sr[1]}" is not one of {", ".join(STAGES)}')
+                else:
+                    extra_stages.setdefault(sr[0], {})[sr[1]] = sr[2]
 
-    problems, out = [], []
+    problems, out = problems_early, []
     for r in rows[1:]:
         r = [x.strip() for x in r] + [""] * (len(head) - len(r))
         rec = dict(zip(head, r))
@@ -191,9 +208,11 @@ def main():
             m[key] = text.strip()
         if m["name"] in sessions:
             m["session"] = sessions.pop(m["name"])
+        m["overview"] = overview.pop(m["name"], "")
         if m["name"] in selfhelp:
             m["selfHelp"] = selfhelp.pop(m["name"])
-        m["stages"] = [{"stage": s, "text": rec[f"When it fits: {s}"]} for s in STAGES if rec[f"When it fits: {s}"]]
+        added = extra_stages.pop(m["name"], {})
+        m["stages"] = [{"stage": s, "text": added.get(s) or rec[f"When it fits: {s}"]} for s in STAGES if added.get(s) or rec[f"When it fits: {s}"]]
         m["whoGroups"] = [k for k, _, pats in WHO if any(re.search(p, m["who"], re.I) for p in pats)]
         if m["type"] not in TYPES:
             problems.append(f'{m["name"]}: type "{m["type"]}" is not one of {", ".join(TYPES)}')
@@ -231,6 +250,10 @@ def main():
         problems.append(f"Expected 20 modalities, found {len(out)}")
     for name in sessions:
         problems.append(f'data/sessions.csv: no modality named "{name}"')
+    for name in extra_stages:
+        problems.append(f'data/stages.csv: no modality named "{name}"')
+    for name in overview:
+        problems.append(f'data/overview.csv: no modality named "{name}"')
     for name in selfhelp:
         problems.append(f'data/selfhelp.csv: no modality named "{name}"')
     for p in problems:

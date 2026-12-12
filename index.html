@@ -5,7 +5,7 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Healing Modalities Mandala</title>
-<meta name="description" content="A teaching map of twenty healing modalities from prenatal and perinatal psychology: what each one is, who it serves, when in life it fits, what a person can explore on their own, and when to refer to a trained practitioner.">
+<meta name="description" content="A teaching map of twenty healing modalities from prenatal and perinatal psychology: what each one is, who it serves, when in life it may fit, what a person can explore on their own, and when to refer to a trained practitioner.">
 <link rel="icon" href="favicon.svg?v=1" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +25,7 @@
   /* the petals and the type band; in dark mode they stay light, with dark text */
   --p-somatic:var(--t-somatic-tint); --p-relational:var(--t-relational-tint); --p-sound:var(--t-sound-tint); --p-contemplative:var(--t-contemplative-tint); --p-energetic:var(--t-energetic-tint); --p-hypnotic:var(--t-hypnotic-tint); --p-cognitive:var(--t-cognitive-tint); --petal-ink:var(--ink);
   --s-self:#9DB585; --s-edu:#C9B48A; --s-prac:#A98A73;
-  /* when it fits: one shade per stage, a soft rainbow with a touch of warm neutral, rose at preconception to lavender at adulthood,
+  /* when it may fit: one shade per stage, a soft rainbow with a touch of warm neutral, rose at preconception to lavender at adulthood,
      the same in both themes; -ink is the text on it
      (the peach to terracotta set, for going back: #F4CFBB #E8BCA6 #DDA991 #D1967E #C6836B #BA7059) */
   --when-0:#EFB9B4; --when-0-ink:#2B211F; --when-1:#EEC5A3; --when-1-ink:#2B211F; --when-2:#E7D9A1; --when-2-ink:#2B211F; --when-3:#B8D9B2; --when-3-ink:#2B211F; --when-4:#ABCEE2; --when-4-ink:#2B211F; --when-5:#CBBBDF; --when-5-ink:#2B211F;
@@ -193,7 +193,7 @@ try{ var t=localStorage.getItem("hm-theme"); if(t==="light"||t==="dark") documen
     </button>
     <div class="eyebrow">Prenatal &amp; Perinatal Healing</div>
     <h1>The Healing Modalities Mandala</h1>
-    <p class="lede">A reference map of twenty healing modalities from prenatal and perinatal psychology, for anyone who wants to understand their options for healing the earliest parts of life. Each petal is one modality, colored by its type. The thin rings around the petals show when in life it fits, from preconception to adulthood. Tap a petal to read what it is, who it serves, what a person can explore on their own, and when to look for a trained practitioner.</p>
+    <p class="lede">A reference map of twenty healing modalities from prenatal and perinatal psychology, for anyone who wants to understand their options for healing the earliest parts of life. Each petal is one modality, colored by its type. The thin rings around the petals show when in life it may fit, from preconception to adulthood. Tap a petal to read what it is, who it serves, what a person can explore on their own, and when to look for a trained practitioner.</p>
   </header>
 
   <div class="main">
@@ -219,7 +219,7 @@ try{ var t=localStorage.getItem("hm-theme"); if(t==="light"||t==="dark") documen
     <h2>About this mandala</h2>
     <div class="about-cols">
     <div class="about-col">
-    <p>This mandala is a reference and a place to begin. It gathers twenty healing modalities taught in APPPAH's Prenatal and Perinatal Educator program and gives a basic understanding of each one: what it is, who it serves, when in life it fits, what a person can explore on their own, and when to look for a trained practitioner.</p>
+    <p>This mandala is a reference and a place to begin. It gathers twenty healing modalities taught in APPPAH's Prenatal and Perinatal Educator program and gives a basic understanding of each one: what it is, who it serves, when in life it may fit, what a person can explore on their own, and when to look for a trained practitioner.</p>
     <h3>Who it serves</h3>
     <p>It is made to be used in layers. Educators can use it to explore ways to go deeper into this work themselves, and as a reference when guiding others toward this kind of healing. Parents can use it to learn their options. It is also for anyone who wants to heal something that began early in their life.</p>
     <p>The modalities reach across a whole life, from the prenate and newborn to the baby, the child, and the adult. An adult does not need to be a parent to find something here. Many come to this work to heal a part of themselves that began in the womb, at birth, or in childhood.</p>
@@ -242,8 +242,8 @@ try{ var t=localStorage.getItem("hm-theme"); if(t==="light"||t==="dark") documen
   </section>
 </div>
 
-<script src="modalities.js?v=8"></script>
-<script src="modality-card.js?v=9"></script>
+<script src="modalities.js?v=10"></script>
+<script src="modality-card.js?v=11"></script>
 <script>
 (function(){
 "use strict";
@@ -332,7 +332,7 @@ document.getElementById("care-note").innerHTML=ModalityCard.CARE_ICON+ModalityCa
 const FILTERS=[
   {id:"who",   label:"Who it is for", options:DATA.who.map(w=>({v:w.id,label:w.label})), test:(m,v)=>m.whoGroups.includes(v)},
   {id:"type",  label:"Type",          options:DATA.types.map(t=>({v:t,label:t,sw:`var(--t-${typeKey(t)})`})), test:(m,v)=>m.type===v},
-  {id:"stage", label:"When it fits",  options:DATA.stages.map((s,j)=>({v:s,label:s,sw:`var(--when-${j})`})), test:(m,v)=>m.stages.some(s=>s.stage===v)},
+  {id:"stage", label:"When it may fit",  options:DATA.stages.map((s,j)=>({v:s,label:s,sw:`var(--when-${j})`})), test:(m,v)=>m.stages.some(s=>s.stage===v)},
 ];
 const on={who:new Set(),type:new Set(),stage:new Set()};
 const matches=m=>FILTERS.every(F=>!on[F.id].size || [...on[F.id]].some(v=>F.test(m,v)));
@@ -385,7 +385,7 @@ function draw(){
     const [a0,a1]=wA(i), k=typeKey(m.type), mid=(a0+a1)/2;
     const g=el("g",{class:"wedge",tabindex:"0",role:"button","data-id":m.id,
       style:`--wc:var(--t-${k});--wt:var(--p-${k})`,
-      "aria-label":`${m.name}. ${m.type}. Fits: ${m.stages.map(s=>s.stage).join(", ")}. Open its card`});
+      "aria-label":`${m.name}. ${m.type}. May fit: ${m.stages.map(s=>s.stage).join(", ")}. Open its card`});
     el("path",{d:sector(R.petal[0],R.petal[1],a0+0.8,a1-0.8,BULGE),class:"petal",fill:`var(--p-${k})`},g);
     DATA.stages.forEach((s,j)=>{
       const st=m.stages.find(x=>x.stage===s);
@@ -479,11 +479,11 @@ function showIntro(user){
     <h2>How to read this mandala</h2>
     <ul class="howto">
       <li><b>Petals</b><p>Tap a petal to open its card.</p></li>
-      <li><b>Rings</b><p>A filled mark means the modality fits that stage of life. Hover over it to read how.</p></li>
+      <li><b>Rings</b><p>A filled mark means the modality may fit that stage of life. Hover over it to read how. Preconception is healing a person does for themselves before conceiving, which also prepares the best start in the womb for a child to be.</p></li>
       <li><b>Outer band</b><p>Tap a type to see only its modalities. Hover over it to read what the type means.</p></li>
     </ul>
-    <p>Each card follows a path: what the modality is, what it means in plain words, what a person can explore on their own, when to go deeper with a practitioner, and when to reach out. Words with a dotted underline can be tapped for a short definition.</p>
-    <p>The filters find modalities by who they are for, their type, and when they fit.</p>
+    <p>Each card follows a path: what the modality is and what it is for, what a person can explore on their own, when to go deeper with a practitioner, and when to reach out. Words with a dotted underline can be tapped for a short definition.</p>
+    <p>The filters find modalities by who they are for, their type, and when they may fit.</p>
   </div>`;
   panel.querySelector(".intro").appendChild(fbox);
   reveal(user);

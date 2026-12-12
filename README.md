@@ -1,6 +1,6 @@
 # The Healing Modalities Mandala
 
-A teaching map of twenty healing modalities from prenatal and perinatal psychology: what each one is, who it serves, when in life it fits, what a person can explore on their own, and when to refer to a trained practitioner.
+A teaching map of twenty healing modalities from prenatal and perinatal psychology: what each one is, who it serves, when in life it may fit, what a person can explore on their own, and when to refer to a trained practitioner.
 
 Created by Erin Singleton, a student in APPPAH's Prenatal & Perinatal Educator certification. An educational map, not medical advice.
 
@@ -8,13 +8,13 @@ Created by Erin Singleton, a student in APPPAH's Prenatal & Perinatal Educator c
 
 - **The center:** the Seed of Life, holding the person or family seeking support.
 - **The petals:** the twenty modalities, one to a petal, grouped and colored by type, with the name written along the long edge. Tap a petal to open its card.
-- **When it fits:** six thin rings around the petals, one for each stage of life, from the inside out: preconception, pregnancy, birth, fourth trimester, early childhood, and adulthood. Each stage has its own shade, in a soft rainbow, from rose at preconception to lavender at adulthood, the same in light and dark mode, set as `--when-0` to `--when-5` in `index.html`. The stage names are written on the rings at the four diagonals.
+- **When it may fit:** six thin rings around the petals, one for each stage of life, from the inside out: preconception, pregnancy, birth, fourth trimester, early childhood, and adulthood. Each stage has its own shade, in a soft rainbow, from rose at preconception to lavender at adulthood, the same in light and dark mode, set as `--when-0` to `--when-5` in `index.html`. The stage names are written on the rings at the four diagonals.
 - **Type:** the outer band names the seven types. Tapping one shows only its modalities.
 - **The braid** (set aside for now): three strands, the self, the educator, and the practitioner. Set `SHOW_BRAID` to `true` in `index.html` to bring it back.
 
 Each card follows the path an educator walks with a family, ending in three steps: explore it yourself, go deeper with a practitioner, and reach out if.
 
-Filters in the "How to read" tab find modalities by who they are for, type, and when they fit.
+Filters in the "How to read" tab find modalities by who they are for, type, and when they may fit.
 
 ## The data
 
@@ -32,7 +32,7 @@ The build checks that every type is one it knows and reports anything it could n
 
 **Reach out if.** Each card's third step shows the sheet's "Reach out if" text. One general line appears once, in the About section: "Thoughts of self-harm, severe depression, or a medical emergency: call or text 988, or call 911." That line is set as `CRISIS` in `modality-card.js`.
 
-**Session text.** `data/sessions.csv` holds longer "What a session looks like" text for ten modalities, drawn from the Module 12 readings named in its "Drawn from" column. Claude drafted it for Erin's review. A row there replaces the spreadsheet's text for that modality; delete a row to go back to the sheet, and rebuild. `data/selfhelp.csv` does the same for "Explore it yourself" (Heartfulness womb cleaning and Bonding Repair Therapy so far), also drafted by Claude for review. `data/glossary.csv` holds the tap-to-define words (term, other forms, definition, and where it came from); each card underlines the first use of each word. The definitions were drafted by Claude for review.
+**Session text.** `data/sessions.csv` holds longer "What a session looks like" text for ten modalities, drawn from the Module 12 readings named in its "Drawn from" column. Claude drafted it for Erin's review. A row there replaces the spreadsheet's text for that modality; delete a row to go back to the sheet, and rebuild. `data/selfhelp.csv` does the same for "Explore it yourself" (Heartfulness womb cleaning and Bonding Repair Therapy so far), also drafted by Claude for review. `data/glossary.csv` holds the tap-to-define words (term, other forms, definition, and where it came from); each card underlines the first use of each word. The definitions were drafted by Claude for review. `data/overview.csv` holds the opening paragraph at the top of each card, also drafted by Claude for review. It replaces the one-line definition and the "in plain words" box on the card; the one-line definition still shows when hovering over a petal. `data/stages.csv` adds "When it may fit" stages after the sheet, such as preconception for modalities a person can use for their own healing before conceiving. The notes were drafted by Claude for review.
 
 **Course wording.** The page is public, so `build.py` shows "(module presenters)" as "(course presenters)" and leaves out the sheet's link notes, such as "(from module notes)" and "Not verified" (see `PUBLIC`). The sheet's source column is not used; the mandala does not list references.
 

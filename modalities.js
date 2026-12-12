@@ -212,7 +212,12 @@ window.MODALITIES = {
    "reachOut": "A baby who stays tense, hard to settle, or struggles to feed after a hard birth, once the pediatrician has ruled out medical causes: a CST practitioner trained with infants.",
    "founder": "John E. Upledger (Upledger CST); Carol McLellan (CST for conception, pregnancy, and birth)",
    "origin": "Developed by osteopathic physician John Upledger, building on Sutherland's cranial work. Upledger Institute founded 1985.",
+   "overview": "Craniosacral therapy is a very gentle, hands-on therapy. With a light, steady touch, the practitioner helps the body let go of tension it has been holding, including tension from birth. For babies, it can ease stress after a hard birth and help with settling and feeding. Mothers, older children, and adults can receive it too, for the patterns their own beginnings left in the body.",
    "stages": [
+    {
+     "stage": "Preconception",
+     "text": "Releasing tension held in the body before conceiving. Upledger lists conception among its areas."
+    },
     {
      "stage": "Pregnancy",
      "text": "Body tension in pregnancy, preparing the body for birth. Upledger lists conception, pregnancy, and birth among its areas."
@@ -260,7 +265,12 @@ window.MODALITIES = {
    "reachOut": "A baby who startles often, cries without settling, or struggles to attach at the breast, or parents who feel the birth is still with them: a practitioner trained in Castellino's prenatal and birth therapy.",
    "founder": "Ray Castellino",
    "origin": "Introduced Somatotropic Therapy in 1996, within prenatal and perinatal psychology",
+   "overview": "Somatotropic Therapy is a slow, body-centered way of being with a baby and the whole family. It starts from the view that what happens in the womb and at birth can stay in a baby's body, and it gives the baby room to show that story. The practitioner follows the baby's lead, and parents learn to see and answer what their baby is telling them. It can help with early overwhelm and with a bond that got off to a hard start.",
    "stages": [
+    {
+     "stage": "Preconception",
+     "text": "Adults resolving their own prenatal and birth imprints before becoming parents"
+    },
     {
      "stage": "Birth",
      "text": "A baby who shows signs of overwhelm after birth"
@@ -303,7 +313,12 @@ window.MODALITIES = {
    "reachOut": "After a cesarean or difficult birth, a baby or child who seems stuck, distressed, or hard to comfort: a therapist trained in Emerson's methods.",
    "founder": "William R. Emerson, PhD",
    "origin": "First in the field to develop treatment for infants with prenatal and perinatal trauma. Published in JOPPPAH, 2001.",
+   "overview": "This approach gives babies, children, and adults a way to work through a hard start in life. A baby or child is helped to express what their birth was like, while a parent listens and responds with empathy. Being met in this way helps trust and bonding grow. It speaks to feelings that can follow a difficult or cesarean birth, such as feeling stuck, giving up, or feeling intruded upon.",
    "stages": [
+    {
+     "stage": "Preconception",
+     "text": "Healing one's own birth before conceiving"
+    },
     {
      "stage": "Birth",
      "text": "After a cesarean or difficult birth"
@@ -346,6 +361,7 @@ window.MODALITIES = {
    "reachOut": "A baby who arches, favors one side, or seems uncomfortable moving: the pediatrician first, then a trained baby therapist.",
    "founder": "Ellynne Skove (GoGo Babies); Matthew Appleton (integrative baby therapy)",
    "origin": "Skove: creative arts and somatic PPN therapy. Appleton: body psychotherapy and craniosacral therapy.",
+   "overview": "Baby therapy and developmental movement help a baby move through the patterns birth left in the body. Parents take part, using gentle movement, baby yoga, tummy time, and attuned touch and play. The aim is easy, natural movement and a baby who settles more readily. It suits babies whose posture, movement, or tension seem shaped by how they were born.",
    "stages": [
     {
      "stage": "Fourth trimester",
@@ -380,6 +396,7 @@ window.MODALITIES = {
    "reachOut": "Any concern about a baby's breathing, color, or temperature during skin to skin, or a preterm or medically fragile baby: the NICU or care team right away.",
    "founder": "Nils Bergman",
    "origin": "Developed for preterm infants. The Canadian Paediatric Society recommends it for all nurseries caring for preterm infants.",
+   "overview": "Kangaroo care means holding a baby skin to skin on a parent's bare chest, from birth and as often and as long as possible. It began as care for babies born early and is now used with full-term newborns as well. Close skin contact helps a baby's temperature, breathing, and heart rate settle, eases pain, and supports breastfeeding, bonding, and brain development. Mothers, fathers, and partners can all do it, and in the NICU the care team guides it.",
    "stages": [
     {
      "stage": "Pregnancy",
@@ -419,7 +436,12 @@ window.MODALITIES = {
    "reachOut": "A fear of birth or lifelong anxiety that feels older than this pregnancy and does not ease with self-care: a licensed therapist or certified hypnotherapist with regression training.",
    "founder": "Julia Ingram, MA",
    "origin": "Psychotherapist and hypnotherapist with over 35 years of practice. Author of Born Scared.",
+   "overview": "This approach uses clinical hypnosis to help a child or adult find where a fear began. In a deeply relaxed, guided state, a person may return to an early memory, sometimes from the womb or birth. Julia Ingram finds that knowing where a fear started opens the way to healing it. It is used for anxiety that seems older than memory, including grief from losing a twin in the womb.",
    "stages": [
+    {
+     "stage": "Preconception",
+     "text": "Easing a fear of birth or old anxiety before a pregnancy begins"
+    },
     {
      "stage": "Pregnancy",
      "text": "Fear of birth that seems older than the pregnancy"
@@ -453,7 +475,12 @@ window.MODALITIES = {
    "reachOut": "Guilt or grief around a pregnancy decision or loss, or a lifelong sense of not being wanted: a licensed therapist trained in ego-state therapy or clinical hypnosis.",
    "founder": "Helen H. Watkins and John G. Watkins",
    "origin": "Co-creators of Ego State Therapy, University of Montana",
+   "overview": "Ego-state therapy sees each of us as made up of different parts, and some of those parts carry feelings from hard times. Using hypnosis and visualization, a person can meet these parts and listen to them, and a pregnant mother can speak with her baby. Helen Watkins wrote about this work with a mother deciding about an abortion and with adults who survived an attempted abortion. In both, guilt, grief, or a lifelong sense of not being wanted can run deep.",
    "stages": [
+    {
+     "stage": "Preconception",
+     "text": "Working with an early sense of not being wanted before becoming a parent"
+    },
     {
      "stage": "Pregnancy",
      "text": "Before a planned abortion"
@@ -487,7 +514,12 @@ window.MODALITIES = {
    "reachOut": "Early memories or old wounds that keep shaping daily life and relationships: a trained hypnotherapist, or a licensed therapist if distress is strong.",
    "founder": "Francois Gerland; Kelduyn Garland",
    "origin": "Co-founder of Birth the Change and Birthing the New Humanity; hypnotherapy trainer",
+   "overview": "This work combines hypnosis with body awareness to meet the inner child, the younger self who still carries early feelings. In a guided, relaxed state, an adult can return to early memories and bring them care and understanding. It is for adults whose earliest experiences still shape how they act, their health, and how they relate to others.",
    "stages": [
+    {
+     "stage": "Preconception",
+     "text": "Meeting the inner child before welcoming a child"
+    },
     {
      "stage": "Adulthood",
      "text": "Adults exploring their earliest imprints"
@@ -516,7 +548,12 @@ window.MODALITIES = {
    "reachOut": "Flashbacks, nightmares, panic, or avoidance after a traumatic birth or early trauma: a licensed therapist trained in EMDR.",
    "founder": "Francine Shapiro; Catherine Anne MacLean (article)",
    "origin": "Shapiro describes it as integrating psychodynamic, experiential, behavioral, cognitive, body-based, and systems therapies.",
+   "overview": "EMDR, short for Eye Movement Desensitization and Reprocessing, is a structured therapy for hard memories. While the person keeps a memory in mind, the therapist guides eye movements, taps, or tones from side to side, which helps the brain process the memory so it feels less charged. It has a broad research base for trauma in general. In prenatal and perinatal work, it has been used for trauma from the womb and birth and for a mother's traumatic birth.",
    "stages": [
+    {
+     "stage": "Preconception",
+     "text": "Processing early trauma, or a past traumatic birth, before conceiving again"
+    },
     {
      "stage": "Birth",
      "text": "A mother's distress after a traumatic birth"
@@ -554,7 +591,12 @@ window.MODALITIES = {
    "reachOut": "Self-havening does not settle the feeling, or strong emotions surface during practice: a certified Havening practitioner.",
    "founder": "Ronald Ruden, MD (founder); Alison Shaloe and Ellynne Skove (course presenters)",
    "origin": "Developed by Ronald Ruden. Havening Techniques is a registered trademark.",
+   "overview": "Havening is a soothing touch technique that calms the nervous system. Slow strokes on the arms, face, and palms are paired with simple attention exercises while a person holds a hard feeling or memory in mind, and the feeling's charge begins to ease. It can be done with a practitioner or as self-havening. Pregnant and postpartum mothers, children, and adults use it to ease stress and build calm and resilience.",
    "stages": [
+    {
+     "stage": "Preconception",
+     "text": "Calming old distress while preparing to conceive"
+    },
     {
      "stage": "Pregnancy",
      "text": "Stress, anxiety, or fear in pregnancy"
@@ -593,7 +635,12 @@ window.MODALITIES = {
    "reachOut": "Tapping brings up strong distress, or the issue is a significant trauma: a trained EFT practitioner or licensed therapist.",
    "founder": "Gary Craig",
    "origin": "Created by Gary Craig. The basis for Matrix Reimprinting.",
+   "overview": "EFT, often called tapping, pairs light tapping on points on the face and body with naming a feeling or worry out loud. Many people find this helps a strong feeling settle. The basic steps are easy to learn, so adults, older children, and pregnant or postpartum mothers can use it on their own for stress, fear, or a fear of birth.",
    "stages": [
+    {
+     "stage": "Preconception",
+     "text": "Easing stress, fear, or old emotional charge while preparing to conceive"
+    },
     {
      "stage": "Pregnancy",
      "text": "Fear of birth, stress"
@@ -632,7 +679,12 @@ window.MODALITIES = {
    "reachOut": "A birth experience that still feels heavy or traumatic: a trained Matrix Birth ReImprinting practitioner, as King advises for significant trauma.",
    "founder": "Sharon King; Karl Dawson (Matrix Reimprinting)",
    "origin": "Built on Karl Dawson's Matrix Reimprinting and Gary Craig's EFT. Now called Heal Your Birth.",
+   "overview": "Matrix Birth ReImprinting uses tapping and imagination to revisit a hard beginning. An adult may return to their own conception, time in the womb, or birth, and a mother may revisit the birth of her child. In imagination, the person brings in the support and bonding that was missing. What happened stays the same, but the way it is carried can change.",
    "stages": [
+    {
+     "stage": "Preconception",
+     "text": "Rewriting one's own conception, womb, or birth story before conceiving"
+    },
     {
      "stage": "Pregnancy",
      "text": "Easing fears, or a previous birth, before this one"
@@ -672,7 +724,12 @@ window.MODALITIES = {
    "reachOut": "Stress or imbalance that continues after simple tapping practices: a certified BodyTalk practitioner, alongside medical care for any health concern.",
    "founder": "John Veltheim; Phyllis Klaus and Joann Fisher (course presenters)",
    "origin": "Developed in the 1990s by John Veltheim, an Australian chiropractor and acupuncturist. International BodyTalk Association founded 2000.",
+   "overview": "BodyTalk is an energy-based approach that looks at how well the body's systems are communicating with each other. A practitioner uses muscle feedback to find what needs attention first, then light tapping on the head and chest to help the systems rebalance. It is offered to the whole family, from the pregnant or postpartum parent to the newborn and other children. A simple form, Cortices tapping, is taught for use at home.",
    "stages": [
+    {
+     "stage": "Preconception",
+     "text": "Stress and balance while preparing to conceive"
+    },
     {
      "stage": "Pregnancy",
      "text": "Stress in pregnancy"
@@ -708,6 +765,7 @@ window.MODALITIES = {
    "reachOut": "A mother who struggles to feel connected to her baby, or a pregnancy after loss: a certified Prenatal Bonding (BA) facilitator. Persistent low mood or anxiety: a perinatal mental health provider.",
    "founder": "Jeno Raffai and Gyorgy Hidas; Gerhard Schroth and Anne Goertz-Schroth",
    "origin": "Developed in Hungary in the early 1990s (Bindungsanalyse)",
+   "overview": "Prenatal Bonding, also called Bonding Analysis, is a series of regular sessions that begins around the 20th week of pregnancy. A guide helps the mother turn her attention inward toward her baby, and over time the two build a felt, two-way connection. A partner can take part. The bond that grows before birth helps prepare mother and baby for the birth and the weeks after.",
    "stages": [
     {
      "stage": "Pregnancy",
@@ -747,6 +805,7 @@ window.MODALITIES = {
    "reachOut": "Old grief, a previous loss, or heaviness that meditation stirs up: a Heartfulness trainer for guidance, or a licensed therapist for grief or trauma.",
    "founder": "Heartfulness Institute",
    "origin": "Heartfulness, a heart-centered meditation tradition",
+   "overview": "Womb cleaning is a meditation from the Heartfulness tradition. The mother, or a couple, rests attention on the womb, lets go of old impressions that may feel heavy, and holds a heartfelt intention for their baby. It is often used while preparing to conceive, and it can continue in pregnancy. It is offered as a quiet, contemplative practice.",
    "stages": [
     {
      "stage": "Preconception",
@@ -781,6 +840,7 @@ window.MODALITIES = {
    "reachOut": "A baby in the NICU: ask the care team about a board-certified music therapist.",
    "founder": "Fred J. Schwartz, MD; Ani Williams",
    "origin": "Schwartz: anesthesiologist and music therapist. Williams: harpist, singer, and sound healer.",
+   "overview": "Sound, music, and voice bring calm and closeness through what a baby hears. A mother can sing and talk to her baby before and after birth, and lullabies, chanting, toning, and gentle music can calm the stress response and help a baby settle. Newborns prefer their own mother's voice. In the NICU, music therapy is used to support preterm babies.",
    "stages": [
     {
      "stage": "Pregnancy",
@@ -825,6 +885,7 @@ window.MODALITIES = {
    "reachOut": "A separation at birth or NICU stay that still feels unresolved, or a child with asthma or bonding difficulty (alongside medical care): a therapist trained in Bonding Repair Therapy or clinical hypnosis.",
    "founder": "Antonio (Tony) Madrid, PhD",
    "origin": "Clinical hypnosis, EMDR, and maternal-infant bonding work",
+   "overview": "Bonding Repair Therapy helps a mother heal an early break in the bond with her child, such as a separation at birth. Using clinical hypnosis, she works through the events that got in the way of bonding and then imagines a new birth without them. It can help at any age of the child. Antonio Madrid studied it with children who have asthma and reported that their asthma improved after their mothers' treatment.",
    "stages": [
     {
      "stage": "Birth",
@@ -863,7 +924,12 @@ window.MODALITIES = {
    "reachOut": "Birth experiences that seem held in the body and do not ease with gentle self-care: a somatic psychotherapist.",
    "founder": "Annie Brook, PhD",
    "origin": "Founder of the Brook Institute, with a background in Body-Mind Centering",
+   "overview": "This work uses body awareness and movement to help the body complete and release birth experiences. It rests on the idea that birth can leave patterns held in the body, in children and adults alike. Parents, children, and adults can each do this work, with a somatic psychotherapist as their guide.",
    "stages": [
+    {
+     "stage": "Preconception",
+     "text": "Releasing one's own birth patterns before becoming a parent"
+    },
     {
      "stage": "Early childhood",
      "text": "Children who seem to carry birth patterns"
@@ -898,6 +964,7 @@ window.MODALITIES = {
    "reachOut": "Families who want help telling a hard birth story or including their baby in healing: a practitioner trained in prenatal and perinatal psychology.",
    "founder": "Wendy Anne McCarty, PhD, RN",
    "origin": "Nurse and psychologist; founding chair and core faculty at Santa Barbara Graduate Institute; author of Welcoming Consciousness",
+   "overview": "Wendy Anne McCarty's approach treats the baby as a full, conscious participant from the very beginning of life. The baby is included directly in the work, and families are helped to speak honestly and lovingly about what happened in the womb and at birth. Alongside healing early trauma and unmet needs, it supports each person's wholeness and potential. It also draws on energy psychology tools.",
    "stages": [
     {
      "stage": "Preconception",
@@ -944,6 +1011,7 @@ window.MODALITIES = {
    "reachOut": "Past trauma that surfaces through womb or family practices: a practitioner trained in somatic and prenatal psychology, or a licensed therapist.",
    "founder": "Nina Ketscher, MA",
    "origin": "Clinical psychology with a somatic specialty; PPNE graduate and mentor; studied at Sri Kaleshwar's Soul University in India",
+   "overview": "Womb wisdom practices honor the womb as the baby's first home. They blend somatic and prenatal psychology from the West with spiritual healing traditions from the East, and they are shared with the whole family. The practices aim to deepen the connection between mother, baby, and family, to help babies stay connected to themselves, and to heal past trauma at any age.",
    "stages": [
     {
      "stage": "Preconception",

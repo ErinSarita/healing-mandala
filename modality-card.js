@@ -85,28 +85,31 @@
   // a heart held in an open hand
   const CARE_ICON = `<svg class="mc-reach-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11C9.5 9.2 8 7.9 8 6.3 8 5.1 8.9 4.2 10 4.2c.9 0 1.6.5 2 1.2.4-.7 1.1-1.2 2-1.2 1.1 0 2 .9 2 2.1 0 1.6-1.5 2.9-4 4.7z" fill="currentColor" fill-opacity=".22"/><path d="M3 14h3l3 1h3.2a1.5 1.5 0 0 1 0 3H9"/><path d="M12.2 18l4.6-1.8 2.7-1.4a1.4 1.4 0 0 1 1.5 2.3l-5.6 3.3a3 3 0 0 1-2.3.4L6 19.5H3"/></svg>`;
 
+  // Each stage of life keeps its colour from the wheel's rings (--when-0 to --when-5) when the host page has them.
+  const stColor = j => j < 0 ? "" : `--st:var(--when-${j});--st-ink:var(--when-${j}-ink)`;
+
   function render(m, data){
     setGlossary(data && data.glossary); used = new Set();
     const k = typeKey(m.type);
     const stages = (data && data.stages) || m.stages.map(s => s.stage);
     const fits = new Map(m.stages.map(s => [s.stage, s.text]));
-    const strip = `<ol class="mc-strip" aria-hidden="true">${stages.map(s =>
-      `<li class="${fits.has(s) ? "on" : ""}"><span>${esc(s)}</span></li>`).join("")}</ol>`;
-    const when = strip + `<ul class="mc-when">${m.stages.map(s => `<li><b>${text(s.stage)}</b> ${text(s.text)}</li>`).join("")}</ul>`;
+    const strip = `<ol class="mc-strip" aria-hidden="true">${stages.map((s, j) =>
+      `<li class="${fits.has(s) ? "on" : ""}" style="${stColor(j)}"><span>${esc(s)}</span></li>`).join("")}</ol>`;
+    const when = strip + `<ul class="mc-when">${m.stages.map(s => `<li style="${stColor(stages.indexOf(s.stage))}"><b>${text(s.stage)}</b> ${text(s.text)}</li>`).join("")}</ul>`;
     const find = m.find ? `<ul class="mc-find">${m.find.split(/\s*\|\s*/).filter(Boolean).map(x => `<li>${linked(x)}</li>`).join("")}</ul>` : "";
 
     return `<article class="mc" style="--mc-c:var(--t-${k}, #6E8B57);--mc-tint:var(--t-${k}-tint, #CFDDBE)">
   <header class="mc-head">
     <div class="mc-tags"><span class="mc-type">${esc(m.type)}</span></div>
     <h2 tabindex="-1">${esc(m.name)}</h2>
-    <p class="mc-def">${text(m.definition)}</p>
+    <p class="mc-def">${text(m.overview || m.definition)}</p>
   </header>
-  ${section("For the educator: in plain words", para(m.plain), "mc-plain")}
+  ${m.overview ? "" : section("In plain words", para(m.plain), "mc-plain")}
   <div class="mc-two">
     ${section("Who it is for", para(m.who))}
     ${section("What it addresses", para(m.addresses))}
   </div>
-  ${section("When it fits", when)}
+  ${section("When it may fit", when)}
   ${section("What a session looks like", para(m.session))}
   ${/* Hidden for now while Erin decides whether to keep it. To show it again, replace this whole line with:
      ${section("Questions a family might ask", m.questions ? qa(m.questions) : "")}  */ ""}
@@ -146,10 +149,12 @@
 @media (max-width:520px){.mc-two{grid-template-columns:1fr}}
 .mc-strip{list-style:none;margin:2px 0 4px;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
 .mc-strip li{font-size:11.5px;line-height:1.2;text-align:center;padding:6px 2px;border-radius:6px;border:1px dashed var(--mc-line);color:var(--mc-muted)}
-.mc-strip li.on{background:var(--mc-tint);border:2px solid var(--mc-c);color:var(--mc-ink);font-weight:700}
+.mc-strip li.on{background:var(--st,var(--mc-tint));border:2px solid var(--st,var(--mc-c));color:var(--st-ink,var(--mc-ink));font-weight:700}
 @media (max-width:420px){.mc-strip{grid-template-columns:repeat(3,1fr)}}
 .mc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.mc-when{margin:0;padding-left:18px;display:grid;gap:5px}
+.mc-when{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.mc-when li{position:relative;padding-left:22px}
+.mc-when li::before{content:"";position:absolute;left:0;top:.3em;width:13px;height:13px;border-radius:50%;background:var(--st,var(--mc-c))}
 .mc-when b{font-weight:700}
 .mc-qa{margin:0;display:grid;gap:4px}
 .mc-qa dt{font-family:var(--display,Georgia,serif);font-size:17px;margin-top:4px}
