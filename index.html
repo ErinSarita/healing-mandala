@@ -245,8 +245,8 @@ try{ var t=localStorage.getItem("hm-theme"); if(t==="light"||t==="dark") documen
   </section>
 </div>
 
-<script src="modalities.js?v=13"></script>
-<script src="modality-card.js?v=11"></script>
+<script src="modalities.js?v=14"></script>
+<script src="modality-card.js?v=12"></script>
 <script>
 (function(){
 "use strict";
@@ -261,10 +261,11 @@ const MODS=DATA.types.flatMap(t=>DATA.modalities.filter(m=>m.type===t));
 const N=MODS.length;
 
 /* ---------- Geometry ---------- */
-// radii, [inner, outer]: the seed, the petals, six thin rings for the stages of life, the type band, the braid
-const R={core:66, petal:[74,400], st:[434,542], type:[550,576], braid:[590,616]};
+// radii, [inner, outer]: the seed, the petals, six thin rings for the stages of life,
+// the "also draws on" ring (other types a modality uses), the type band, the braid
+const R={core:66, petal:[74,400], st:[434,542], also:[552,572], type:[580,606], braid:[620,646]};
 const SHOW_BRAID=false;               // the braid is set aside for now; true brings it back
-const VB=SHOW_BRAID?630:590;          // half the width of the drawing
+const VB=SHOW_BRAID?660:620;          // half the width of the drawing
 const BULGE=24;                       // how far each petal's outer edge swells
 const W=360/N;                        // the width of one petal, in degrees
 const A0=0;                           // the first petal starts at the top
@@ -333,7 +334,7 @@ document.getElementById("care-note").innerHTML=ModalityCard.CARE_ICON+ModalityCa
 /* ---------- Filters ---------- */
 const FILTERS=[
   {id:"who",   label:"Who it is for", options:DATA.who.map(w=>({v:w.id,label:w.label})), test:(m,v)=>m.whoGroups.includes(v)},
-  {id:"type",  label:"Type",          options:DATA.types.map(t=>({v:t,label:t,sw:`var(--t-${typeKey(t)})`})), test:(m,v)=>m.type===v},
+  {id:"type",  label:"Type",          options:DATA.types.map(t=>({v:t,label:t,sw:`var(--t-${typeKey(t)})`})), test:(m,v)=>m.type===v||(m.alsoTypes||[]).includes(v)},
   {id:"stage", label:"When it may fit",  options:DATA.stages.map((s,j)=>({v:s,label:s,sw:`var(--when-${j})`})), test:(m,v)=>m.stages.some(s=>s.stage===v)},
 ];
 const on={who:new Set(),type:new Set(),stage:new Set()};
@@ -389,7 +390,7 @@ function draw(){
     const [a0,a1]=wA(i), k=typeKey(m.type), mid=(a0+a1)/2;
     const g=el("g",{class:"wedge",tabindex:"0",role:"button","data-id":m.id,
       style:`--wc:var(--t-${k});--wt:var(--p-${k})`,
-      "aria-label":`${m.name}. ${m.type}. May fit: ${m.stages.map(s=>s.stage).join(", ")}. Open its card`});
+      "aria-label":`${m.name}. ${m.type}${m.alsoTypes.length?`, also draws on ${m.alsoTypes.join(" and ")}`:""}. May fit: ${m.stages.map(s=>s.stage).join(", ")}. Open its card`});
     el("path",{d:sector(R.petal[0],R.petal[1],a0+0.8,a1-0.8,BULGE),class:"petal",fill:`var(--p-${k})`},g);
     DATA.stages.forEach((s,j)=>{
       const st=m.stages.find(x=>x.stage===s);
@@ -398,6 +399,16 @@ function draw(){
         c.addEventListener("mouseenter",e=>{ e.stopPropagation(); const [x,y]=P(R.st[0]+STW*j,mid); showTip(x,y,`<b>${esc(s)}</b>${esc(st.text)}<span>${esc(m.name)}</span>`,`var(--when-${j})`); });
         c.addEventListener("mouseleave",()=>showTip(null));
       }
+    });
+    // the "also draws on" ring: one stripe for each other type, blank when there are none
+    const at=m.alsoTypes, span=(a1-a0-1.6)/Math.max(1,at.length);
+    if(!at.length) el("path",{d:sector(R.also[0],R.also[1],a0+0.8,a1-0.8,0),class:"st off"},g);
+    at.forEach((t,n)=>{
+      const b0=a0+0.8+span*n, b1=b0+span, tk=typeKey(t);
+      const c=el("path",{d:sector(R.also[0],R.also[1],b0,b1,0),class:"st on",style:`--sc:var(--p-${tk})`},g);
+      c.addEventListener("mouseenter",e=>{ e.stopPropagation(); const [x,y]=P(R.also[0],(b0+b1)/2);
+        showTip(x,y,`<em>Also draws on</em><b>${esc(t)}</b>${esc((DATA.typeInfo||{})[t]||"")}<span>${esc(m.name)}</span>`,`var(--t-${tk})`); });
+      c.addEventListener("mouseleave",()=>showTip(null));
     });
     radialText(m.name,mid,g);
     const petalTip=()=>{ const [x,y]=P(R.petal[0]+60,mid); showTip(x,y,`<em>${esc(m.type)}</em><b>${esc(m.name)}</b>${esc(m.definition)}<span>Tap to open its card.</span>`,`var(--t-${k})`); };
@@ -418,6 +429,14 @@ function draw(){
       const t=arcText(r,a0+0.8,a1-0.8,s,"stlbl on",11.5,0.1,lbl);
       t.style.setProperty("--lbl",`var(--when-${j}-ink)`);
       const w=t.getComputedTextLength(); if(w>room) t.setAttribute("font-size",f(11.5*room/w));
+    });
+    // and each "also draws on" stripe carries its type's name
+    const at=m.alsoTypes, span=(a1-a0-1.6)/Math.max(1,at.length);
+    at.forEach((t,n)=>{
+      const b0=a0+0.8+span*n, b1=b0+span, r=(R.also[0]+R.also[1])/2, room=r*Math.PI/180*(span-1)-6;
+      const x=arcText(r,b0,b1,t,"stlbl on",11.5,0.1,lbl);
+      x.style.setProperty("--lbl","var(--petal-ink)");
+      const w=x.getComputedTextLength(); if(w>room) x.setAttribute("font-size",f(11.5*room/w));
     });
   });
   // the center: the Seed of Life, seven circles of equal radius, six centered on the rim of the first
@@ -491,7 +510,8 @@ function showIntro(user){
     <ul class="howto">
       <li><b>Petals</b><p>Tap a petal to open its card.</p></li>
       <li><b>Rings</b><p>A filled, named mark means the modality may fit that stage of life. Hover over it to read how. Preconception is healing a person does for themselves before conceiving, which also prepares the best start in the womb for a child to be.</p></li>
-      <li><b>Outer band</b><p>Tap a type to list its modalities. Hover over it to read what the type means.</p></li>
+      <li><b>Also draws on</b><p>The ring just inside the outer band names any other types a modality draws on. It stays blank when there are none.</p></li>
+      <li><b>Outer band</b><p>Tap a type to list its modalities, and the ones that also draw on it. Hover over it to read what the type means.</p></li>
     </ul>
     <p>Each card follows a path: what the modality is and what it is for, what a person can explore on their own, when to go deeper with a practitioner, and when to reach out. Words with a dotted underline can be tapped for a short definition.</p>
     <p>The filters find modalities by who they are for, their type, and when they may fit.</p>
@@ -529,13 +549,15 @@ function showAll(user){
 let typeShown=null;
 function showType(t,user){
   view="type"; typeShown=t; selId=null; markSel(); setTab(null);
-  const k=typeKey(t), list=MODS.filter(m=>m.type===t), desc=(DATA.typeInfo||{})[t];
+  const k=typeKey(t), list=MODS.filter(m=>m.type===t), also=MODS.filter(m=>(m.alsoTypes||[]).includes(t)), desc=(DATA.typeInfo||{})[t];
+  const items=ms=>ms.map(m=>`<li><button type="button" data-id="${m.id}" style="--wc:var(--t-${typeKey(m.type)})"><span class="nm">${esc(m.name)}</span></button></li>`).join("");
   panel.innerHTML=`<div class="intro">
     <div class="eyebrow">Type</div>
     <h2>${sw(`var(--t-${k})`)}${esc(t)}</h2>
     ${desc?`<p>${esc(desc)}</p>`:""}
     <h3 class="tcount">${list.length===1?"One modality":list.length+" modalities"}</h3>
-    <ul class="mlist">${list.map(m=>`<li><button type="button" data-id="${m.id}" style="--wc:var(--t-${k})"><span class="nm">${esc(m.name)}</span></button></li>`).join("")}</ul>
+    <ul class="mlist">${items(list)}</ul>
+    ${also.length?`<h3 class="tcount">Also draws on ${esc(t.toLowerCase())}</h3><ul class="mlist">${items(also)}</ul>`:""}
     <p class="tback"><button type="button" class="btn" id="tAll">See all twenty</button> <button type="button" class="btn" id="tClear">Show the whole wheel</button></p>
   </div>`;
   panel.querySelectorAll(".mlist button").forEach(b=>b.addEventListener("click",()=>select(b.dataset.id,true,true)));

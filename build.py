@@ -36,6 +36,8 @@ OVERVIEW_CSV = HERE / "data" / "overview.csv"
 STAGES_CSV = HERE / "data" / "stages.csv"
 # Single cells changed after the spreadsheet. Columns: Modality, Column (as named in the sheet), New text, Why.
 EDITS_CSV = HERE / "data" / "edits.csv"
+# Other types a modality draws on, beyond its main type. Columns: Modality, Also draws on (types joined by |), Support, Evidence.
+ALSO_CSV = HERE / "data" / "alsotypes.csv"
 
 STAGES = ["Preconception", "Pregnancy", "Birth", "Fourth trimester", "Early childhood", "Adulthood"]
 TYPES = ["Somatic", "Relational", "Sound", "Contemplative", "Energetic", "Hypnotic", "Cognitive"]   # order around the wheel
@@ -183,6 +185,12 @@ def main():
                 forms = [g[0]] + [f.strip() for f in g[1].split("|") if f.strip()]
                 found.append({"term": g[0], "forms": forms, "def": g[2]})
         return found
+    also = {}
+    if ALSO_CSV.exists():
+        for ar in read_csv(ALSO_CSV)[1:]:
+            ar = [x.strip() for x in ar] + ["", ""]
+            if ar[0] and ar[1]:
+                also[ar[0]] = [t.strip() for t in ar[1].split("|") if t.strip()]
     sessions = overlay(SESSIONS_CSV)
     selfhelp = overlay(SELFHELP_CSV)
     overview = overlay(OVERVIEW_CSV)
@@ -221,6 +229,11 @@ def main():
             m["session"] = sessions.pop(m["name"])
         m.update(edits.pop(m["name"], {}))
         m["overview"] = overview.pop(m["name"], "")
+        m["alsoTypes"] = also.pop(m["name"], [])
+        for t in m["alsoTypes"]:
+            if t not in TYPES or t == m["type"]:
+                problems_early.append(f'data/alsotypes.csv: {m["name"]}: "{t}" is not another of {", ".join(TYPES)}')
+        m["alsoTypes"] = [t for t in TYPES if t in m["alsoTypes"] and t != m["type"]]
         if m["name"] in selfhelp:
             m["selfHelp"] = selfhelp.pop(m["name"])
         added = extra_stages.pop(m["name"], {})
@@ -262,6 +275,8 @@ def main():
         problems.append(f"Expected 20 modalities, found {len(out)}")
     for name in sessions:
         problems.append(f'data/sessions.csv: no modality named "{name}"')
+    for name in also:
+        problems.append(f'data/alsotypes.csv: no modality named "{name}"')
     for name in edits:
         problems.append(f'data/edits.csv: no modality named "{name}"')
     for name in extra_stages:

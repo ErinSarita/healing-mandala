@@ -100,7 +100,7 @@
 
     return `<article class="mc" style="--mc-c:var(--t-${k}, #6E8B57);--mc-tint:var(--t-${k}-tint, #CFDDBE)">
   <header class="mc-head">
-    <div class="mc-tags"><span class="mc-type">${esc(m.type)}</span></div>
+    <div class="mc-tags"><span class="mc-type">${esc(m.type)}</span>${(m.alsoTypes || []).length ? `<span class="mc-alsolbl">Also draws on</span>${m.alsoTypes.map(t => { const tk = typeKey(t); return `<span class="mc-type mc-also" style="--mc-c:var(--t-${tk}, #6E8B57);--mc-tint:var(--t-${tk}-tint, #CFDDBE)">${esc(t)}</span>`; }).join("")}` : ""}</div>
     <h2 tabindex="-1">${esc(m.name)}</h2>
     <p class="mc-def">${text(m.overview || m.definition)}</p>
   </header>
@@ -142,6 +142,8 @@
 .mc-tags{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .mc-type{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mc-ink);background:var(--mc-tint);border-radius:999px;padding:3px 11px 3px 8px}
 .mc-type::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--mc-c)}
+.mc-alsolbl{font-size:12px;color:var(--mc-muted);margin-left:4px}
+.mc-also{background:transparent;box-shadow:inset 0 0 0 1.5px var(--mc-tint)}
 .mc-sec{display:grid;gap:6px;align-content:start}
 .mc-plain{background:color-mix(in srgb, var(--mc-tint) 55%, var(--mc-surface));border-radius:12px;padding:12px 14px}
 .mc-plain p{font-size:16.5px}

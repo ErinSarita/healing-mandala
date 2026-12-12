@@ -8,6 +8,7 @@ Created by Erin Singleton, a student in APPPAH's Prenatal & Perinatal Educator c
 
 - **The center:** the Seed of Life, holding the person or family seeking support.
 - **The petals:** the twenty modalities, one to a petal, grouped and colored by type, with the name written along the long edge. Tap a petal to open its card.
+- **Also draws on:** a thin ring just inside the type band. Where a modality draws on other types besides its main one, its segment is split into a stripe for each, colored and named; otherwise it stays blank. The choices and the evidence for each are in `data/alsotypes.csv` (a "Support" column marks the thinner ones). Tapping a type lists its own modalities and then the ones that also draw on it, and the type filter includes both.
 - **When it may fit:** six thin rings around the petals, one for each stage of life, from the inside out: preconception, pregnancy, birth, fourth trimester, early childhood, and adulthood. Each stage has its own shade, in a soft rainbow, from rose at preconception to lavender at adulthood, the same in light and dark mode, set as `--when-0` to `--when-5` in `index.html`. Each filled mark carries its stage name; empty marks stay blank.
 - **Type:** the outer band names the seven types. Tapping one shows only its modalities.
 - **The braid** (set aside for now): three strands, the self, the educator, and the practitioner. Set `SHOW_BRAID` to `true` in `index.html` to bring it back.
