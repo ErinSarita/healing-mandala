@@ -15,7 +15,7 @@ Created by Erin Singleton, a student in APPPAH's Prenatal & Perinatal Educator c
 
 Each card follows the path an educator walks with a family, ending in three steps: explore it yourself, go deeper with a practitioner, and reach out if.
 
-Filters in the "How to read" tab find modalities by who they are for, type, and when they may fit.
+The "How to read" tab explains the wheel in three rows: inner petals, rings, and outer petals and band. Tapping a row's name lights up that part of the wheel and fades the rest; tapping it again brings the whole wheel back. The Rings row and the Outer petals and band row each end with a key. Tapping a stage or a type in a key filters the wheel to the modalities that match, and a Clear button brings them all back.
 
 ## The data
 
@@ -27,7 +27,7 @@ The spreadsheet is the source of truth. Its text is never retyped in the code.
 
 The build checks that every type is one it knows and reports anything it could not place.
 
-**Who it is for.** The card always shows the spreadsheet's own words. The filter sorts them into eight groups (prenate, newborn, baby, child, mother, partner, family, adult) by the words listed in `WHO` near the top of `build.py`.
+**Who it is for.** The card always shows the spreadsheet's own words. `build.py` still sorts them into eight groups (prenate, newborn, baby, child, mother, partner, family, adult) by the words listed in `WHO` near its top, though the site no longer has a filter for them.
 
 **Type descriptions.** Hovering over a type on the outer band shows what that type means. The descriptions live in `data/types.csv` (columns "Type" and "Description"). A tab named "Types" with the same columns in the spreadsheet takes their place if you add one. Rebuild after editing either.
 

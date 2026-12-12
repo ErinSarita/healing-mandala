@@ -125,10 +125,6 @@ svg.filtering .wedge.off{opacity:.2}
 .core:focus-visible circle.disc{stroke:var(--ink);stroke-width:3}
 
 /* filters */
-.filters{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:10px;width:100%;box-sizing:border-box}
-.fgroup{display:grid;grid-template-columns:118px minmax(0,1fr);gap:8px;align-items:start;min-width:0}
-.fgroup .flabel{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:5px}
-@media (max-width:520px){.fgroup{grid-template-columns:1fr;gap:4px}}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{font:inherit;font-size:13.5px;font-weight:600;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
 .chip:hover{border-color:var(--muted)}
@@ -136,7 +132,8 @@ svg.filtering .wedge.off{opacity:.2}
 .chip .sw{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:0 0 0 1px color-mix(in srgb, var(--ink) 22%, transparent)}
 .chip[aria-pressed="true"] .mc-pips i{background:color-mix(in srgb, var(--bg) 35%, transparent)}
 .chip[aria-pressed="true"] .mc-pips i.on{background:var(--bg)}
-.fstatus{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:8px;font-size:14px;color:var(--muted)}
+.fstatus{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:14px;color:var(--muted)}
+.fstatus[hidden]{display:none}
 .fstatus b{color:var(--ink)}
 .btn{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:5px 14px;cursor:pointer}
 .btn:hover{background:var(--bg)}
@@ -149,11 +146,23 @@ svg.filtering .wedge.off{opacity:.2}
 .intro{display:grid;gap:14px}
 .intro h2{font-family:var(--display);font-weight:400;font-size:30px;margin:0;line-height:1.15}
 .intro p{margin:0;max-width:62ch}
-.howto{display:grid;gap:12px;margin:0;padding:0;list-style:none}
-.howto li{border-left:3px solid var(--line);padding-left:12px}
-.howto b{font-family:var(--display);font-weight:400;font-size:19px;display:block}
-.howto p{color:var(--muted);font-size:15px}
-@media (max-width:900px) and (min-width:600px){.howto{grid-template-columns:repeat(3,1fr);gap:18px}.intro p{max-width:none}}
+.howto{margin:0 0 14px;padding:0;list-style:none;border-top:1px solid var(--line)}
+.howto li{display:grid;grid-template-columns:9.5em 1fr;gap:4px 18px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.howto b{font-family:var(--display);font-weight:400;font-size:19px;line-height:1.2}
+.howto .spotbtn{all:unset;cursor:pointer;font-family:var(--display);font-size:19px;line-height:1.2;color:var(--ink);text-decoration:underline dotted color-mix(in srgb, var(--ink) 45%, transparent);text-underline-offset:5px;text-decoration-thickness:1.5px}
+.howto .spotbtn:hover{text-decoration-style:solid}
+.howto .spotbtn[aria-pressed="true"]{text-decoration:underline solid var(--gold);text-decoration-thickness:3px}
+.howto .spotbtn:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+.howto li>div{display:grid;gap:6px}
+.howto .key{display:grid;gap:6px;margin-top:4px}
+.howto .klabel{font-size:12.5px;color:var(--muted)}
+.spothint{font-size:14px;color:var(--muted)}
+[data-part]{transition:opacity .25s ease}
+svg[data-spot] [data-part]{opacity:.13}
+svg[data-spot="petals"] [data-part="petals"],svg[data-spot="rings"] [data-part="rings"],svg[data-spot="outer"] [data-part="outer"]{opacity:1}
+.howto p{color:var(--muted);font-size:15px;margin:0;max-width:none}
+@media (max-width:520px){.howto li{grid-template-columns:1fr}}
+@media (max-width:900px) and (min-width:600px){.intro p{max-width:none}}
 .care-note{display:flex;gap:10px;align-items:center;margin:4px 0 8px}
 .care-note .mc-crisis{border:0;padding:0;margin:0;font-size:15px}
 .care-note .mc-reach-ic{margin:0}
@@ -184,7 +193,7 @@ section.about a{color:var(--ink)}
 .dirs{margin:0;padding-left:20px;display:grid;gap:6px}
 .foot{max-width:none!important;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:10px}
 .loaderr{background:var(--surface);border:1px dashed var(--muted);border-radius:12px;padding:14px}
-@media (prefers-reduced-motion: reduce){.wedge,.petal,.tip,.coretip{transition:none}}
+@media (prefers-reduced-motion: reduce){.wedge,.petal,.tip,.coretip,[data-part]{transition:none}}
 </style>
 <script>
 try{ var t=localStorage.getItem("hm-theme"); if(t==="light"||t==="dark") document.documentElement.setAttribute("data-theme",t); }catch(e){}
@@ -229,12 +238,8 @@ try{ var t=localStorage.getItem("hm-theme"); if(t==="light"||t==="dark") documen
     <h3>Who it serves</h3>
     <p>It is made to be used in layers. Educators can use it to explore ways to go deeper into this work themselves, and as a reference when guiding others toward this kind of healing. Parents can use it to learn their options. It is also for anyone who wants to heal something that began early in their life.</p>
     <p>The modalities reach across a whole life, from the prenate and newborn to the baby, the child, and the adult. An adult does not need to be a parent to find something here. Many come to this work to heal a part of themselves that began in the womb, at birth, or in childhood.</p>
-    <h3>The educator's part</h3>
-    <p>An educator describes and refers. This mandala does not teach anyone to practice these modalities. Each one requires its own training outside this program, and some also require a license. Each card names who can practice it.</p>
     </div>
     <div class="about-col">
-    <h3>How it was made</h3>
-    <p>Every card comes from one reference spreadsheet, built from the readings and teachers of APPPAH's Prenatal and Perinatal Educator program. It describes each modality as its founders and teachers present it.</p>
     <h3>Finding a practitioner</h3>
     <p>Each card lists where to look for that modality. Two general directories can help with any of them:</p>
     <ul class="dirs">
@@ -308,7 +313,7 @@ function arcText(r,a0,a1,text,cls,size,ls,parent){
 // a name written along the long edge of its petal, reading outward on the right and inward on the left so it stays upright
 function radialText(name,a,parent,scale=1){
   const left=a>180, rot=left? a+90 : a-90, mid=(R.petal[0]+R.petal[1])/2+34;
-  const g=el("g",{transform:`rotate(${f(rot)})`},parent);
+  const g=el("g",{transform:`rotate(${f(rot)})`,"data-part":"petals"},parent);
   let size=17.5*scale, lines=[name];
   const t=el("text",{class:"wname","font-size":size,"text-anchor":"middle","dominant-baseline":"central",x:f(left?-mid:mid),y:0},g);
   t.textContent=name;
@@ -344,28 +349,28 @@ document.getElementById("care-note").innerHTML=ModalityCard.CARE_ICON+ModalityCa
 
 /* ---------- Filters ---------- */
 const FILTERS=[
-  {id:"who",   label:"Who it is for", options:DATA.who.map(w=>({v:w.id,label:w.label})), test:(m,v)=>m.whoGroups.includes(v)},
   {id:"type",  label:"Type",          options:DATA.types.map(t=>({v:t,label:t,sw:`var(--t-${typeKey(t)})`})), test:(m,v)=>m.type===v||(m.alsoTypes||[]).includes(v)},
   {id:"stage", label:"When it may fit",  options:DATA.stages.map((s,j)=>({v:s,label:s,sw:`var(--when-${j})`})), test:(m,v)=>m.stages.some(s=>s.stage===v)},
 ];
-const on={who:new Set(),type:new Set(),stage:new Set()};
+const on={type:new Set(),stage:new Set()};
 const matches=m=>FILTERS.every(F=>!on[F.id].size || [...on[F.id]].some(v=>F.test(m,v)));
 const filtering=()=>FILTERS.some(F=>on[F.id].size);
-const fbox=document.createElement("div"); fbox.className="filters"; fbox.id="filters"; fbox.setAttribute("role","region"); fbox.setAttribute("aria-label","Filters");
-fbox.innerHTML=FILTERS.map(F=>`<div class="fgroup" role="group" aria-labelledby="fl-${F.id}"><span class="flabel" id="fl-${F.id}">${F.label}</span><div class="chips">${F.options.map(o=>
-  `<button type="button" class="chip" aria-pressed="false" data-f="${F.id}" data-v="${esc(o.v)}">${o.sw?`<span class="sw" style="background:${o.sw}"></span>`:""}${esc(o.label)}</button>`).join("")}</div></div>`).join("")
-  +`<div class="fstatus"><span id="fcount"></span><button type="button" class="btn" id="fclear" hidden>Clear filters</button></div>`;
-fbox.addEventListener("click",e=>{ const b=e.target.closest(".chip"); if(!b) return;
-  const s=on[b.dataset.f], v=b.dataset.v; s.has(v)?s.delete(v):s.add(v); applyFilters(); });
-fbox.querySelector("#fclear").addEventListener("click",()=>{ Object.values(on).forEach(s=>s.clear()); applyFilters(); });
+// the keys in the How to read rows double as filters: tap a stage or a type to show only those modalities
+const keyChips=id=>{ const F=FILTERS.find(F=>F.id===id);
+  return `<div class="chips" role="group" aria-label="${F.label}">${F.options.map(o=>
+    `<button type="button" class="chip" aria-pressed="${on[id].has(o.v)}" data-f="${id}" data-v="${esc(o.v)}"><span class="sw" style="background:${o.sw}"></span>${esc(o.label)}</button>`).join("")}</div>`; };
+panel.addEventListener("click",e=>{
+  const b=e.target.closest(".chip[data-f]"); if(b){ const set=on[b.dataset.f], v=b.dataset.v; set.has(v)?set.delete(v):set.add(v); applyFilters(); return; }
+  if(e.target.closest("#fclear")){ Object.values(on).forEach(set=>set.clear()); applyFilters(); }
+});
 function setFilter(id,v){ Object.values(on).forEach(s=>s.clear()); on[id].add(v); applyFilters(); }
 function applyFilters(){
-  fbox.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",on[b.dataset.f].has(b.dataset.v)));
+  panel.querySelectorAll(".chip[data-f]").forEach(b=>b.setAttribute("aria-pressed",on[b.dataset.f].has(b.dataset.v)));
   const n=MODS.filter(matches).length, any=filtering();
   svg.classList.toggle("filtering",any);
   wedges.forEach((g,i)=>g.classList.toggle("off",any&&!matches(MODS[i])));
-  fbox.querySelector("#fcount").innerHTML= any ? `<b>${n}</b> of ${N} modalities match` : `Showing all ${N} modalities. Choose any filters to narrow them.`;
-  fbox.querySelector("#fclear").hidden=!any;
+  const st=panel.querySelector("#fstatus");
+  if(st){ st.hidden=!any; st.querySelector("#fcount").innerHTML=`<b>${n}</b> of ${N} modalities match.`; }
   if(view==="all") showAll();
 }
 
@@ -380,7 +385,7 @@ function draw(){
   DATA.types.forEach(t=>{
     const idx=MODS.map((m,i)=>m.type===t?i:-1).filter(i=>i>=0); if(!idx.length) return;
     const a0=wA(idx[0])[0]+0.5, a1=wA(idx[idx.length-1])[1]-0.5, k=typeKey(t);
-    const band=el("path",{d:sector(R.type[0],R.type[1],a0,a1,0),class:"tband",fill:`var(--p-${k})`,tabindex:"0",role:"button","aria-label":`${t}. List the ${t.toLowerCase()} modalities`});
+    const band=el("path",{d:sector(R.type[0],R.type[1],a0,a1,0),class:"tband","data-part":"outer",fill:`var(--p-${k})`,tabindex:"0",role:"button","aria-label":`${t}. List the ${t.toLowerCase()} modalities`});
     const act=()=>{ showTip(null);
       if(view==="type"&&typeShown===t){ on.type.clear(); applyFilters(); showIntro(true); }
       else { setFilter("type",t); showType(t,true); } };
@@ -394,7 +399,7 @@ function draw(){
     band.addEventListener("blur",()=>showTip(null));
     band.addEventListener("click",act);
     band.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); act(); } });
-    arcText((R.type[0]+R.type[1])/2,a0,a1,t.toUpperCase(),"tlbl",idx.length>1?12:10.5,idx.length>1?2.2:1.2);
+    arcText((R.type[0]+R.type[1])/2,a0,a1,t.toUpperCase(),"tlbl",idx.length>1?12:10.5,idx.length>1?2.2:1.2).setAttribute("data-part","outer");
   });
   // the petals, each with its stage marks outside it
   MODS.forEach((m,i)=>{
@@ -402,11 +407,11 @@ function draw(){
     const g=el("g",{class:"wedge",tabindex:"0",role:"button","data-id":m.id,
       style:`--wc:var(--t-${k});--wt:var(--p-${k})`,
       "aria-label":`${m.name}. ${m.type}${m.alsoTypes.length?`, also draws on ${m.alsoTypes.join(" and ")}`:""}. May fit: ${m.stages.map(s=>s.stage).join(", ")}. Open its card`});
-    el("path",{d:sector(R.petal[0],R.petal[1],a0+0.8,a1-0.8,BULGE),class:"petal",fill:`var(--p-${k})`},g);
+    el("path",{d:sector(R.petal[0],R.petal[1],a0+0.8,a1-0.8,BULGE),class:"petal","data-part":"petals",fill:`var(--p-${k})`},g);
     // the bloom beyond the type band: the main type's petal largest, then the others it draws on, smaller in turn
     const ptypes=[m.type,...(m.alsoTypes||[])].slice(0,3), full=a1-a0-1.6;
     ptypes.forEach((t,n)=>{ const tk=typeKey(t), {len}=BLOOM[n], w=full*BLOOM[n].w, c=mid;
-      const bp=el("path",{d:bloomPetal(R.bloom,len,c,w),class:"bloom",style:`--bc:var(--t-${tk});--bf:var(--p-${tk})`},g);
+      const bp=el("path",{d:bloomPetal(R.bloom,len,c,w),class:"bloom","data-part":"outer",style:`--bc:var(--t-${tk});--bf:var(--p-${tk})`},g);
       bp.addEventListener("mouseenter",e=>{ e.stopPropagation(); const [x,y]=P(R.bloom+len*0.6,c);
         const what=((DATA.typeInfo||{})[t]||"").split(". ")[0].replace(/\.$/,""), why=(m.typeWhy||{})[t]||"";
         showTip(x,y,`<em>${n?"Also draws on":"Main type"}</em><b>${esc(t)}</b>${what?`<i class="tipwhat">${esc(what)}.</i>`:""}${esc(why)}<span>${esc(m.name)}. Tap to open its card.</span>`,`var(--t-${tk})`); });
@@ -414,7 +419,7 @@ function draw(){
     });
     DATA.stages.forEach((s,j)=>{
       const st=m.stages.find(x=>x.stage===s);
-      const c=el("path",{d:sector(R.st[0]+STW*j,R.st[0]+STW*(j+1),a0+0.8,a1-0.8,0),class:"st "+(st?"on":"off"),style:`--sc:var(--when-${j})`},g);
+      const c=el("path",{d:sector(R.st[0]+STW*j,R.st[0]+STW*(j+1),a0+0.8,a1-0.8,0),class:"st "+(st?"on":"off"),"data-part":"rings",style:`--sc:var(--when-${j})`},g);
       if(st){
         c.addEventListener("mouseenter",e=>{ e.stopPropagation(); const [x,y]=P(R.st[0]+STW*j,mid); showTip(x,y,`<b>${esc(s)}</b>${esc(st.text)}<span>${esc(m.name)}</span>`,`var(--when-${j})`); });
         c.addEventListener("mouseleave",()=>showTip(null));
@@ -431,7 +436,7 @@ function draw(){
     wedges.push(g);
   });
   // every filled stage mark is named; empty marks stay blank
-  const lbl=el("g",{"pointer-events":"none","aria-hidden":"true"});
+  const lbl=el("g",{"pointer-events":"none","aria-hidden":"true","data-part":"rings"});
   MODS.forEach((m,i)=>{ const [a0,a1]=wA(i);
     DATA.stages.forEach((s,j)=>{
       if(!m.stages.some(x=>x.stage===s)) return;
@@ -442,7 +447,7 @@ function draw(){
     });
   });
   // the center: the Seed of Life, seven circles of equal radius, six centered on the rim of the first
-  const core=el("g",{class:"core",tabindex:"0",role:"button","aria-label":"The Seed of Life at the center: the person or family seeking support. Read more"});
+  const core=el("g",{class:"core","data-part":"core",tabindex:"0",role:"button","aria-label":"The Seed of Life at the center: the person or family seeking support. Read more"});
   el("circle",{cx:0,cy:0,r:R.core,fill:"var(--center)",class:"disc"},core);
   const sr=26, sg=el("g",{fill:"none",stroke:"var(--seed)","stroke-width":2,"pointer-events":"none"},core);
   // its six petals carry the six stage colors, clockwise from preconception at the top
@@ -504,25 +509,38 @@ fitStage();
 function reveal(user){ if(user && window.matchMedia("(max-width:900px)").matches) panel.scrollIntoView({behavior:"smooth",block:"start"}); }
 function markSel(){ wedges.forEach(g=>g.classList.toggle("sel",g.dataset.id===selId)); }
 
+// light up one part of the wheel (inner petals, rings, or outer petals and band) and fade the rest
+function spot(part,user){
+  if(part) svg.dataset.spot=part; else delete svg.dataset.spot;
+  panel.querySelectorAll(".spotbtn").forEach(b=>b.setAttribute("aria-pressed",b.dataset.spot===part));
+  // on a narrow screen the wheel sits above the panel: bring it into view if it has scrolled away
+  if(part&&user){ const r=svg.getBoundingClientRect(); if(r.bottom<120||r.top>innerHeight-120) svg.scrollIntoView({behavior:"smooth",block:"center"}); }
+}
 function showIntro(user){
-  view="read"; selId=null; markSel(); setTab("read");
+  spot(null); view="read"; selId=null; markSel(); setTab("read");
   panel.innerHTML=`<div class="intro">
     <div class="eyebrow">Begin here</div>
     <h2>How to read this mandala</h2>
+    <p class="spothint">Tap a name below to see that part light up on the mandala.</p>
     <ul class="howto">
-      <li><b>Petals</b><p>Tap a petal to open its card.</p></li>
-      <li><b>Rings</b><p>A filled, named mark means the modality may fit that stage of life. Hover over it to read how. Preconception is healing a person does for themselves before conceiving, which also prepares the best start in the womb for a child to be.</p></li>
-      <li><b>Outer petals</b><p>Past the outer band, each modality has a small bloom: the largest petal, at the back, is its main type, and any smaller petals layered in front are other types it draws on, in order of how much. Hover over one to read which.</p></li>
-      <li><b>Outer band</b><p>Tap a type to list its modalities, and the ones that also draw on it. Hover over it to read what the type means.</p></li>
+      <li><button type="button" class="spotbtn" data-spot="petals" aria-pressed="false">Inner petals</button><div>
+        <p>The heart of the mandala is a circle of twenty pie pieces, one for each modality. Each piece carries the modality's name and is colored by its main type, so modalities that work in similar ways sit side by side. Hover over a piece for a short summary, and tap it to open its card, which explains what the modality is, who it serves, and how to begin.</p></div></li>
+      <li><button type="button" class="spotbtn" data-spot="rings" aria-pressed="false">Rings</button><div>
+        <p>Around the inner petals are six thin rings, one for each stage of life, moving outward from preconception to adulthood. Where a modality may fit a stage, that ring is filled with the stage's color and named. A blank space means that stage is not named for that modality, which leaves room for other possibilities. Hover over a filled mark to read how the modality may fit at that time.</p>
+        <div class="key"><span class="klabel">Key, from the inside out. Tap a stage to show only the modalities that may fit it.</span>${keyChips("stage")}</div></div></li>
+      <li><button type="button" class="spotbtn" data-spot="outer" aria-pressed="false">Outer petals and band</button><div>
+        <p>The outer band names the seven types, the main ways these modalities work, such as through the body, through relationship, or through sound. Tap a type on the band to list its modalities, along with the ones that also draw on it. Past the band, each modality has a small bloom of petals. The largest petal, at the back, is its main type, and any smaller petals layered in front are other types it draws on, ranked by how much. Hover over a petal to read which type it is and why it fits.</p>
+        <div class="key"><span class="klabel">Key. Tap a type to show only the modalities that use it.</span>${keyChips("type")}</div></div></li>
     </ul>
+    <p class="fstatus" id="fstatus" hidden><span id="fcount"></span><button type="button" class="btn" id="fclear">Clear</button></p>
     <p>Each card follows a path: what the modality is and what it is for, what a person can explore on their own, when to go deeper with a practitioner, and when to reach out. Words with a dotted underline can be tapped for a short definition.</p>
-    <p>The filters find modalities by who they are for, their type, and when they may fit.</p>
   </div>`;
-  panel.querySelector(".intro").appendChild(fbox);
+  applyFilters();
+  panel.querySelectorAll(".spotbtn").forEach(b=>b.addEventListener("click",()=>spot(svg.dataset.spot===b.dataset.spot?null:b.dataset.spot,true)));
   reveal(user);
 }
 function showCenter(user){
-  view="center"; selId=null; markSel(); setTab(null);
+  spot(null); view="center"; selId=null; markSel(); setTab(null);
   panel.innerHTML=`<div class="center-msg">
     <div class="eyebrow">At the center</div>
     <h2>The Seed of Life</h2>
@@ -534,7 +552,7 @@ function showCenter(user){
   reveal(user);
 }
 function showAll(user){
-  view="all"; setTab("all");
+  spot(null); view="all"; setTab("all");
   const any=filtering();
   panel.innerHTML=`<div class="intro">
     <div class="eyebrow">The twenty modalities</div>
@@ -550,7 +568,7 @@ function showAll(user){
 // a type tapped in the outer band: what the type means, then its modalities
 let typeShown=null;
 function showType(t,user){
-  view="type"; typeShown=t; selId=null; markSel(); setTab(null);
+  spot(null); view="type"; typeShown=t; selId=null; markSel(); setTab(null);
   const k=typeKey(t), list=MODS.filter(m=>m.type===t), also=MODS.filter(m=>(m.alsoTypes||[]).includes(t)), desc=(DATA.typeInfo||{})[t];
   const items=ms=>ms.map(m=>`<li><button type="button" data-id="${m.id}" style="--wc:var(--t-${typeKey(m.type)})"><span class="nm">${esc(m.name)}</span></button></li>`).join("");
   panel.innerHTML=`<div class="intro">
@@ -570,7 +588,7 @@ function showType(t,user){
 function select(id,user,focus){
   const i=MODS.findIndex(m=>m.id===id); if(i<0) return;
   const m=MODS[i], prev=MODS[(i+N-1)%N], next=MODS[(i+1)%N];
-  view="card"; selId=id; markSel(); setTab(null);
+  spot(null); view="card"; selId=id; markSel(); setTab(null);
   panel.innerHTML=`<div class="rnext">
       <button type="button" class="btn" data-go="${prev.id}" aria-label="Previous: ${esc(prev.name)}">← ${esc(prev.name)}</button>
       <button type="button" class="btn" data-go="${next.id}" aria-label="Next: ${esc(next.name)}">${esc(next.name)} →</button>
