@@ -665,8 +665,8 @@ function showNeeds(user){
     <div class="needgrid">${groups.map(g=>`<section class="needgroup"><h3>${esc(g)}</h3><div class="needopts" role="group" aria-label="${esc(g)}">${
       DATA.concerns.filter(c=>(c.group||"")===g).map(c=>`<button type="button" class="chip need-opt" aria-pressed="${on.need.has(c.id)}" data-f="need" data-v="${esc(c.id)}">${esc(c.label)}</button>`).join("")}</div></section>`).join("")}</div>
     <div class="narrow"><h3>Narrow it down</h3>
-      <div class="nrow"><span class="klabel">Who it is for</span><div>${keyChips("who")}</div></div>
-      <div class="nrow"><span class="klabel">Time in life you want to heal</span><div>${keyChips("time")}</div></div></div>
+      <div class="nrow"><span class="klabel">Who the healing is for</span><div>${keyChips("who")}</div></div>
+      <div class="nrow"><span class="klabel">Time in life that needs healing</span><div>${keyChips("time")}</div></div></div>
     <p class="fstatus" id="fstatus" hidden><span id="fcount"></span><button type="button" class="btn" id="fclear">Clear</button></p>
     <div id="needlist"></div>
   </div>`;
