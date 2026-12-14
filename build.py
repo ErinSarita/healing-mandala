@@ -47,6 +47,10 @@ FATHERS_CSV = HERE / "data" / "fathers.csv"
 # The "What brings you here?" bank: concerns a person may come with, each linked only to modalities whose own card names it.
 # Columns: Group (the heading it sits under), Concern, Modalities (separated by |), Drawn from (the card lines each link comes from).
 CONCERNS_CSV = HERE / "data" / "concerns.csv"
+# The earlier time each modality helps heal, for "Time you want to heal" on the What brings you here tab.
+# Different from the stages, which are where the person is now. Columns: Modality, Time it heals (separated by |), Drawn from, Note.
+HEALTIMES_CSV = HERE / "data" / "healtimes.csv"
+HEAL_TIMES = ["In the womb", "Birth and just after", "Early childhood"]
 
 STAGES = ["Preconception", "Pregnancy", "Birth", "Fourth trimester", "Early childhood", "Adulthood"]
 TYPES = ["Somatic", "Relational", "Sound", "Contemplative", "Energetic", "Hypnotic", "Memory reprocessing"]   # order around the wheel
@@ -324,6 +328,19 @@ def main():
                     problems.append(f'data/concerns.csv: "{label}" lists no modality named "{n}"')
     for m in out:
         m.setdefault("concerns", [])
+    heal = {}
+    if HEALTIMES_CSV.exists():
+        for hr in read_csv(HEALTIMES_CSV)[1:]:
+            hr = [x.strip() for x in hr] + ["", ""]
+            if hr[0]:
+                heal[hr[0]] = [t.strip() for t in hr[1].split("|") if t.strip()]
+    for m in out:
+        m["healTimes"] = heal.pop(m["name"], [])
+        for t in m["healTimes"]:
+            if t not in HEAL_TIMES:
+                problems.append(f'data/healtimes.csv: {m["name"]}: "{t}" is not one of {", ".join(HEAL_TIMES)}')
+    for name in heal:
+        problems.append(f'data/healtimes.csv: no modality named "{name}"')
 
     data = {
         "source": src.name,
@@ -331,6 +348,7 @@ def main():
         "types": TYPES,
         "who": [{"id": k, "label": label} for k, label, _ in WHO],
         "concerns": concerns,
+        "healTimes": HEAL_TIMES,
         "typeInfo": type_info(src),
         "hasReachOut": "Reach out if" in head,
         "glossary": glossary(),

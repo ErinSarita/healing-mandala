@@ -116,6 +116,11 @@ window.MODALITIES = {
    "group": "Feelings and my own story"
   }
  ],
+ "healTimes": [
+  "In the womb",
+  "Birth and just after",
+  "Early childhood"
+ ],
  "typeInfo": {
   "Somatic": "Healing through the body. Gentle touch, movement, and body awareness help release what the body has held since the womb, birth, and early life.",
   "Relational": "Healing through connection. Closeness between parent and baby, before and after birth, is where bonding grows and repair happens.",
@@ -409,6 +414,9 @@ window.MODALITIES = {
     "a-child-who-seems-to-carry-their-birth",
     "stress-or-overwhelm",
     "old-patterns-from-my-own-beginnings"
+   ],
+   "healTimes": [
+    "Birth and just after"
    ]
   },
   {
@@ -477,6 +485,10 @@ window.MODALITIES = {
     "a-child-who-seems-to-carry-their-birth",
     "stress-or-overwhelm",
     "old-patterns-from-my-own-beginnings"
+   ],
+   "healTimes": [
+    "In the womb",
+    "Birth and just after"
    ]
   },
   {
@@ -542,6 +554,10 @@ window.MODALITIES = {
     "a-baby-who-is-tense-hard-to-settle-or-hard-to-feed",
     "a-child-who-seems-to-carry-their-birth",
     "old-patterns-from-my-own-beginnings"
+   ],
+   "healTimes": [
+    "In the womb",
+    "Birth and just after"
    ]
   },
   {
@@ -591,6 +607,9 @@ window.MODALITIES = {
    "concerns": [
     "a-baby-who-is-tense-hard-to-settle-or-hard-to-feed",
     "a-child-who-seems-to-carry-their-birth"
+   ],
+   "healTimes": [
+    "Birth and just after"
    ]
   },
   {
@@ -644,7 +663,8 @@ window.MODALITIES = {
     "separation-at-birth-a-preterm-baby-or-a-nicu-stay",
     "feeling-connected-to-my-baby",
     "a-baby-who-is-tense-hard-to-settle-or-hard-to-feed"
-   ]
+   ],
+   "healTimes": []
   },
   {
    "id": "hypnotherapy-and-regression-ingram",
@@ -696,6 +716,11 @@ window.MODALITIES = {
     "anxiety-or-fear",
     "grief-or-loss",
     "old-patterns-from-my-own-beginnings"
+   ],
+   "healTimes": [
+    "In the womb",
+    "Birth and just after",
+    "Early childhood"
    ]
   },
   {
@@ -748,6 +773,9 @@ window.MODALITIES = {
    "concerns": [
     "grief-or-loss",
     "old-patterns-from-my-own-beginnings"
+   ],
+   "healTimes": [
+    "In the womb"
    ]
   },
   {
@@ -795,6 +823,9 @@ window.MODALITIES = {
    "fathers": "Fathers and partners can use it on their own to heal their own birth story. Their healing helps the mother, the baby, and the whole family.",
    "concerns": [
     "old-patterns-from-my-own-beginnings"
+   ],
+   "healTimes": [
+    "Early childhood"
    ]
   },
   {
@@ -853,6 +884,10 @@ window.MODALITIES = {
     "a-hard-or-traumatic-birth",
     "feeling-overwhelmed-or-distressed-after-birth",
     "old-patterns-from-my-own-beginnings"
+   ],
+   "healTimes": [
+    "In the womb",
+    "Birth and just after"
    ]
   },
   {
@@ -908,7 +943,8 @@ window.MODALITIES = {
     "feeling-overwhelmed-or-distressed-after-birth",
     "stress-or-overwhelm",
     "anxiety-or-fear"
-   ]
+   ],
+   "healTimes": []
   },
   {
    "id": "emotional-freedom-technique-eft",
@@ -964,7 +1000,8 @@ window.MODALITIES = {
     "feeling-overwhelmed-or-distressed-after-birth",
     "stress-or-overwhelm",
     "anxiety-or-fear"
-   ]
+   ],
+   "healTimes": []
   },
   {
    "id": "matrix-birth-reimprinting",
@@ -1021,6 +1058,10 @@ window.MODALITIES = {
     "a-hard-or-traumatic-birth",
     "feeling-overwhelmed-or-distressed-after-birth",
     "old-patterns-from-my-own-beginnings"
+   ],
+   "healTimes": [
+    "In the womb",
+    "Birth and just after"
    ]
   },
   {
@@ -1081,7 +1122,8 @@ window.MODALITIES = {
     "feeling-overwhelmed-or-distressed-after-birth",
     "stress-or-overwhelm",
     "old-patterns-from-my-own-beginnings"
-   ]
+   ],
+   "healTimes": []
   },
   {
    "id": "prenatal-bonding-ba",
@@ -1130,7 +1172,8 @@ window.MODALITIES = {
     "preparing-for-birth",
     "feeling-connected-to-my-baby",
     "grief-or-loss"
-   ]
+   ],
+   "healTimes": []
   },
   {
    "id": "heartfulness-womb-cleaning",
@@ -1181,7 +1224,8 @@ window.MODALITIES = {
    "concerns": [
     "preparing-to-conceive",
     "grief-or-loss"
-   ]
+   ],
+   "healTimes": []
   },
   {
    "id": "sound-music-and-voice",
@@ -1237,7 +1281,8 @@ window.MODALITIES = {
     "separation-at-birth-a-preterm-baby-or-a-nicu-stay",
     "feeling-connected-to-my-baby",
     "stress-or-overwhelm"
-   ]
+   ],
+   "healTimes": []
   },
   {
    "id": "bonding-repair-therapy-madrid",
@@ -1285,6 +1330,9 @@ window.MODALITIES = {
     "separation-at-birth-a-preterm-baby-or-a-nicu-stay",
     "feeling-connected-to-my-baby",
     "a-child-who-seems-to-carry-their-birth"
+   ],
+   "healTimes": [
+    "Birth and just after"
    ]
   },
   {
@@ -1337,6 +1385,9 @@ window.MODALITIES = {
     "a-hard-or-traumatic-birth",
     "a-child-who-seems-to-carry-their-birth",
     "old-patterns-from-my-own-beginnings"
+   ],
+   "healTimes": [
+    "Birth and just after"
    ]
   },
   {
@@ -1402,6 +1453,10 @@ window.MODALITIES = {
     "feeling-connected-to-my-baby",
     "a-child-who-seems-to-carry-their-birth",
     "old-patterns-from-my-own-beginnings"
+   ],
+   "healTimes": [
+    "In the womb",
+    "Birth and just after"
    ]
   },
   {
@@ -1459,7 +1514,8 @@ window.MODALITIES = {
     "preparing-to-conceive",
     "feeling-connected-to-my-baby",
     "old-patterns-from-my-own-beginnings"
-   ]
+   ],
+   "healTimes": []
   }
  ]
 };

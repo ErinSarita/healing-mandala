@@ -300,7 +300,7 @@ try{ var t=localStorage.getItem("hm-theme"); if(t==="light"||t==="dark") documen
   </section>
 </div>
 
-<script src="modalities.js?v=25"></script>
+<script src="modalities.js?v=26"></script>
 <script src="modality-card.js?v=17"></script>
 <script>
 (function(){
@@ -397,11 +397,12 @@ document.getElementById("care-note").innerHTML=ModalityCard.CARE_ICON+ModalityCa
 /* ---------- Filters ---------- */
 const FILTERS=[
   {id:"need",  label:"What brings you here", options:(DATA.concerns||[]).map(c=>({v:c.id,label:c.label})), test:(m,v)=>(m.concerns||[]).includes(v)},
+  {id:"heal",  label:"Time you want to heal", options:(DATA.healTimes||[]).map(t=>({v:t,label:t,sw:`var(--when-${{"In the womb":1,"Birth and just after":2,"Early childhood":4}[t]??1})`})), test:(m,v)=>(m.healTimes||[]).includes(v)},
   {id:"who",   label:"Who it is for", options:DATA.who.map(w=>({v:w.id,label:w.label,sw:"var(--who-dot)"})), test:(m,v)=>m.whoGroups.includes(v)},
   {id:"type",  label:"Type",          options:DATA.types.map(t=>({v:t,label:t,sw:`var(--t-${typeKey(t)})`})), test:(m,v)=>m.type===v||(m.alsoTypes||[]).includes(v)},
   {id:"stage", label:"When it may fit",  options:DATA.stages.map((s,j)=>({v:s,label:s,sw:`var(--when-${j})`})), test:(m,v)=>m.stages.some(s=>s.stage===v)},
 ];
-const on={need:new Set(),who:new Set(),type:new Set(),stage:new Set()};
+const on={need:new Set(),heal:new Set(),who:new Set(),type:new Set(),stage:new Set()};
 const matches=m=>FILTERS.every(F=>!on[F.id].size || [...on[F.id]].some(v=>F.test(m,v)));
 const filtering=()=>FILTERS.some(F=>on[F.id].size);
 // the keys in the How to read rows double as filters: tap a stage or a type to show only those modalities
@@ -583,7 +584,7 @@ function showIntro(user){
       <li><button type="button" class="spotbtn" data-spot="petals" aria-pressed="false">Inner petals</button><div>
         <p>The heart of the mandala is a circle of twenty pie pieces, one for each modality. Each piece carries the modality's name and is colored by its main type, so modalities that work in similar ways sit side by side. Hover over a piece for a short summary, and tap it to open its card, which explains what the modality is, who it serves, and how to begin.</p></div></li>
       <li><button type="button" class="spotbtn" data-spot="rings" aria-pressed="false">Rings</button><div>
-        <p>Around the inner petals are six thin rings, one for each stage of life, moving outward from preconception to adulthood. Where a modality may fit a stage, that ring is filled with the stage's color and named. A blank space means that stage is not named for that modality, which leaves room for other possibilities. Hover over a filled mark to read how the modality may fit at that time.</p>
+        <p>Around the inner petals are six thin rings, one for each stage of life, moving outward from preconception to adulthood. Where a modality may fit a stage, that ring is filled with the stage's color and named. The stage is where the person is in life now, so an adult healing their own birth or childhood is shown under Adulthood. A blank space means that stage is not named for that modality, which leaves room for other possibilities. Hover over a filled mark to read how the modality may fit at that time.</p>
         <div class="key"><span class="klabel">Key, from the inside out. Tap a stage to show only the modalities that may fit it.</span>${keyChips("stage")}</div></div></li>
       <li><button type="button" class="spotbtn" data-spot="outer" aria-pressed="false">Outer petals and band</button><div>
         <p>Each modality is placed by its main method, the way the healing happens. "Also draws on" shows other methods that are a core part of the practice. The outer band names the seven types, the main ways these modalities work, such as through the body, through relationship, or through sound. Tap a type on the band to list its modalities, along with the ones that also draw on it. Past the band, each modality has a small bloom of petals. The largest petal, at the back, is its main type, and any smaller petals layered in front are other types it draws on, ranked by how much. Hover over a petal to read which type it is and why it fits.</p>
@@ -636,7 +637,9 @@ function showNeeds(user){
     <div class="needgrid">${groups.map(g=>`<section class="needgroup"><h3>${esc(g)}</h3><div class="needopts" role="group" aria-label="${esc(g)}">${
       DATA.concerns.filter(c=>(c.group||"")===g).map(c=>`<button type="button" class="chip need-opt" aria-pressed="${on.need.has(c.id)}" data-f="need" data-v="${esc(c.id)}">${esc(c.label)}</button>`).join("")}</div></section>`).join("")}</div>
     <div class="narrow"><h3>Narrow it down</h3>
-      <div class="nrow"><span class="klabel">Time in life</span>${keyChips("stage")}</div>
+      <p class="klabel">Stage of life now is where the person is today. Time you want to heal is the earlier time the healing reaches back to, such as an adult healing their early childhood.</p>
+      <div class="nrow"><span class="klabel">Stage of life now</span>${keyChips("stage")}</div>
+      <div class="nrow"><span class="klabel">Time you want to heal</span>${keyChips("heal")}</div>
       <div class="nrow"><span class="klabel">Who it is for</span>${keyChips("who")}</div></div>
     <p class="fstatus" id="fstatus" hidden><span id="fcount"></span><button type="button" class="btn" id="fclear">Clear</button></p>
     <div id="needlist"></div>
@@ -646,7 +649,7 @@ function showNeeds(user){
 }
 function needList(){
   const box=panel.querySelector("#needlist"); if(!box) return;
-  if(!on.need.size){ box.innerHTML=""; return; }
+  if(!filtering()){ box.innerHTML=""; return; }
   const list=MODS.filter(matches);
   box.innerHTML=list.length?`<h3 class="needhead">Modalities that may help</h3><ul class="mlist needs">${list.map(m=>
     `<li><button type="button" data-id="${m.id}" style="--wc:var(--t-${typeKey(m.type)})"><span class="nm">${esc(m.name)}</span><span class="why">${esc(m.addresses)}</span></button></li>`).join("")}</ul>`
