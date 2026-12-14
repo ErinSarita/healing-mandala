@@ -44,6 +44,9 @@ WHY_CSV = HERE / "data" / "typewhy.csv"
 # Where fathers and partners fit, beyond the sheet's own words: healing their own birth story, taking part with the family, or both.
 # Columns: Modality, How fathers and partners fit, Line shown on the card (blank where the sheet already names them).
 FATHERS_CSV = HERE / "data" / "fathers.csv"
+# The "What brings you here?" bank: concerns a person may come with, each linked only to modalities whose own card names it.
+# Columns: Group (the heading it sits under), Concern, Modalities (separated by |), Drawn from (the card lines each link comes from).
+CONCERNS_CSV = HERE / "data" / "concerns.csv"
 
 STAGES = ["Preconception", "Pregnancy", "Birth", "Fourth trimester", "Early childhood", "Adulthood"]
 TYPES = ["Somatic", "Relational", "Sound", "Contemplative", "Energetic", "Hypnotic", "Memory reprocessing"]   # order around the wheel
@@ -285,6 +288,16 @@ def main():
                 m["fathers"] = line
             if "partner" not in m["whoGroups"]:
                 m["whoGroups"] = [k for k, _, _ in WHO if k in m["whoGroups"] or k == "partner"]
+        # One rule for the adult groups, so they nest: Adults (anyone healing their own early story, the Adulthood ring)
+        # sit inside Fathers and partners, which sit inside Mothers.
+        g = set(m["whoGroups"])
+        if any(st["stage"] == "Adulthood" for st in m["stages"]):
+            g.add("adult")
+        if "adult" in g:
+            g.add("partner")
+        if "partner" in g:
+            g.add("mother")
+        m["whoGroups"] = [k for k, _, _ in WHO if k in g]
         if m["type"] not in TYPES:
             problems.append(f'{m["name"]}: type "{m["type"]}" is not one of {", ".join(TYPES)}')
         if not m["stages"]:
@@ -293,11 +306,31 @@ def main():
             problems.append(f'{m["name"]}: no "who it is for" group matched "{m["who"]}"')
         out.append(m)
 
+    # concerns: each modality gets the ids of the concerns that list it
+    concerns = []
+    if CONCERNS_CSV.exists():
+        names = {m["name"]: m for m in out}
+        for cr in read_csv(CONCERNS_CSV)[1:]:
+            cr = [x.strip() for x in cr] + ["", "", ""]
+            group, label, mods = cr[0], cr[1], cr[2]
+            if not label:
+                continue
+            cid = re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")
+            concerns.append({"id": cid, "label": label, "group": group})
+            for n in [x.strip() for x in mods.split("|") if x.strip()]:
+                if n in names:
+                    names[n].setdefault("concerns", []).append(cid)
+                else:
+                    problems.append(f'data/concerns.csv: "{label}" lists no modality named "{n}"')
+    for m in out:
+        m.setdefault("concerns", [])
+
     data = {
         "source": src.name,
         "stages": STAGES,
         "types": TYPES,
         "who": [{"id": k, "label": label} for k, label, _ in WHO],
+        "concerns": concerns,
         "typeInfo": type_info(src),
         "hasReachOut": "Reach out if" in head,
         "glossary": glossary(),

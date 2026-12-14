@@ -44,6 +44,78 @@ window.MODALITIES = {
    "label": "Adults"
   }
  ],
+ "concerns": [
+  {
+   "id": "preparing-to-conceive",
+   "label": "Preparing to conceive",
+   "group": "Before birth"
+  },
+  {
+   "id": "preparing-for-birth",
+   "label": "Preparing for birth",
+   "group": "Before birth"
+  },
+  {
+   "id": "fear-of-birth",
+   "label": "Fear of birth",
+   "group": "Before birth"
+  },
+  {
+   "id": "a-hard-or-traumatic-birth",
+   "label": "A hard or traumatic birth",
+   "group": "Birth and after"
+  },
+  {
+   "id": "a-cesarean-birth",
+   "label": "A cesarean birth",
+   "group": "Birth and after"
+  },
+  {
+   "id": "separation-at-birth-a-preterm-baby-or-a-nicu-stay",
+   "label": "Separation at birth, a preterm baby, or a NICU stay",
+   "group": "Birth and after"
+  },
+  {
+   "id": "feeling-overwhelmed-or-distressed-after-birth",
+   "label": "Feeling overwhelmed or distressed after birth",
+   "group": "Birth and after"
+  },
+  {
+   "id": "feeling-connected-to-my-baby",
+   "label": "Feeling connected to my baby",
+   "group": "My baby or child"
+  },
+  {
+   "id": "a-baby-who-is-tense-hard-to-settle-or-hard-to-feed",
+   "label": "A baby who is tense, hard to settle, or hard to feed",
+   "group": "My baby or child"
+  },
+  {
+   "id": "a-child-who-seems-to-carry-their-birth",
+   "label": "A child who seems to carry their birth",
+   "group": "My baby or child"
+  },
+  {
+   "id": "stress-or-overwhelm",
+   "label": "Stress or overwhelm",
+   "group": "Feelings and my own story"
+  },
+  {
+   "id": "anxiety-or-fear",
+   "label": "Anxiety or fear",
+   "group": "Feelings and my own story"
+  },
+  {
+   "id": "grief-or-loss",
+   "label": "Grief or loss",
+   "group": "Feelings and my own story"
+  },
+  {
+   "id": "old-patterns-from-my-own-beginnings",
+   "label": "Old patterns from my own beginnings",
+   "group": "Feelings and my own story"
+  }
+ ],
  "typeInfo": {
   "Somatic": "Healing through the body. Gentle touch, movement, and body awareness help release what the body has held since the womb, birth, and early life.",
   "Relational": "Healing through connection. Closeness between parent and baby, before and after birth, is where bonding grows and repair happens.",
@@ -328,7 +400,16 @@ window.MODALITIES = {
     "child",
     "adult"
    ],
-   "fathers": "Fathers and partners can take part with their baby and family, or use it on their own to heal their own birth story. Their healing helps the mother, the baby, and the whole family."
+   "fathers": "Fathers and partners can take part with their baby and family, or use it on their own to heal their own birth story. Their healing helps the mother, the baby, and the whole family.",
+   "concerns": [
+    "preparing-for-birth",
+    "a-hard-or-traumatic-birth",
+    "a-cesarean-birth",
+    "a-baby-who-is-tense-hard-to-settle-or-hard-to-feed",
+    "a-child-who-seems-to-carry-their-birth",
+    "stress-or-overwhelm",
+    "old-patterns-from-my-own-beginnings"
+   ]
   },
   {
    "id": "somatotropic-therapy-castellino",
@@ -383,10 +464,20 @@ window.MODALITIES = {
    ],
    "whoGroups": [
     "family",
+    "mother",
     "partner",
-    "baby"
+    "baby",
+    "adult"
    ],
-   "fathers": "Fathers and partners can take part with their baby and family."
+   "fathers": "Fathers and partners can take part with their baby and family.",
+   "concerns": [
+    "a-hard-or-traumatic-birth",
+    "feeling-connected-to-my-baby",
+    "a-baby-who-is-tense-hard-to-settle-or-hard-to-feed",
+    "a-child-who-seems-to-carry-their-birth",
+    "stress-or-overwhelm",
+    "old-patterns-from-my-own-beginnings"
+   ]
   },
   {
    "id": "emerson-birth-trauma-treatment",
@@ -438,12 +529,20 @@ window.MODALITIES = {
     }
    ],
    "whoGroups": [
+    "mother",
     "partner",
     "baby",
     "child",
     "adult"
    ],
-   "fathers": "Fathers and partners can take part with their baby and family, or use it on their own to heal their own birth story. Their healing helps the mother, the baby, and the whole family."
+   "fathers": "Fathers and partners can take part with their baby and family, or use it on their own to heal their own birth story. Their healing helps the mother, the baby, and the whole family.",
+   "concerns": [
+    "a-hard-or-traumatic-birth",
+    "a-cesarean-birth",
+    "a-baby-who-is-tense-hard-to-settle-or-hard-to-feed",
+    "a-child-who-seems-to-carry-their-birth",
+    "old-patterns-from-my-own-beginnings"
+   ]
   },
   {
    "id": "baby-therapy-and-developmental-movement",
@@ -484,10 +583,15 @@ window.MODALITIES = {
    ],
    "whoGroups": [
     "family",
+    "mother",
     "partner",
     "baby"
    ],
-   "fathers": "Fathers and partners can take part with their baby and family."
+   "fathers": "Fathers and partners can take part with their baby and family.",
+   "concerns": [
+    "a-baby-who-is-tense-hard-to-settle-or-hard-to-feed",
+    "a-child-who-seems-to-carry-their-birth"
+   ]
   },
   {
    "id": "kangaroo-care-skin-to-skin",
@@ -534,6 +638,12 @@ window.MODALITIES = {
     "mother",
     "partner",
     "baby"
+   ],
+   "concerns": [
+    "preparing-for-birth",
+    "separation-at-birth-a-preterm-baby-or-a-nicu-stay",
+    "feeling-connected-to-my-baby",
+    "a-baby-who-is-tense-hard-to-settle-or-hard-to-feed"
    ]
   },
   {
@@ -575,11 +685,18 @@ window.MODALITIES = {
     }
    ],
    "whoGroups": [
+    "mother",
     "partner",
     "child",
     "adult"
    ],
-   "fathers": "Fathers and partners can use it on their own to heal their own birth story. Their healing helps the mother, the baby, and the whole family."
+   "fathers": "Fathers and partners can use it on their own to heal their own birth story. Their healing helps the mother, the baby, and the whole family.",
+   "concerns": [
+    "fear-of-birth",
+    "anxiety-or-fear",
+    "grief-or-loss",
+    "old-patterns-from-my-own-beginnings"
+   ]
   },
   {
    "id": "ego-state-hypnotherapy-watkins",
@@ -627,7 +744,11 @@ window.MODALITIES = {
     "partner",
     "adult"
    ],
-   "fathers": "Fathers and partners can use it on their own to heal their own birth story. Their healing helps the mother, the baby, and the whole family."
+   "fathers": "Fathers and partners can use it on their own to heal their own birth story. Their healing helps the mother, the baby, and the whole family.",
+   "concerns": [
+    "grief-or-loss",
+    "old-patterns-from-my-own-beginnings"
+   ]
   },
   {
    "id": "hypnosis-and-inner-child-work-gerland",
@@ -667,10 +788,14 @@ window.MODALITIES = {
     }
    ],
    "whoGroups": [
+    "mother",
     "partner",
     "adult"
    ],
-   "fathers": "Fathers and partners can use it on their own to heal their own birth story. Their healing helps the mother, the baby, and the whole family."
+   "fathers": "Fathers and partners can use it on their own to heal their own birth story. Their healing helps the mother, the baby, and the whole family.",
+   "concerns": [
+    "old-patterns-from-my-own-beginnings"
+   ]
   },
   {
    "id": "emdr",
@@ -718,11 +843,17 @@ window.MODALITIES = {
     }
    ],
    "whoGroups": [
+    "mother",
     "partner",
     "child",
     "adult"
    ],
-   "fathers": "Fathers and partners can use it on their own to heal their own birth story. Their healing helps the mother, the baby, and the whole family."
+   "fathers": "Fathers and partners can use it on their own to heal their own birth story. Their healing helps the mother, the baby, and the whole family.",
+   "concerns": [
+    "a-hard-or-traumatic-birth",
+    "feeling-overwhelmed-or-distressed-after-birth",
+    "old-patterns-from-my-own-beginnings"
+   ]
   },
   {
    "id": "havening-techniques",
@@ -772,7 +903,12 @@ window.MODALITIES = {
     "child",
     "adult"
    ],
-   "fathers": "Fathers and partners can use it on their own to heal their own birth story. Their healing helps the mother, the baby, and the whole family."
+   "fathers": "Fathers and partners can use it on their own to heal their own birth story. Their healing helps the mother, the baby, and the whole family.",
+   "concerns": [
+    "feeling-overwhelmed-or-distressed-after-birth",
+    "stress-or-overwhelm",
+    "anxiety-or-fear"
+   ]
   },
   {
    "id": "emotional-freedom-technique-eft",
@@ -822,7 +958,13 @@ window.MODALITIES = {
     "child",
     "adult"
    ],
-   "fathers": "Fathers and partners can use it on their own to heal their own birth story. Their healing helps the mother, the baby, and the whole family."
+   "fathers": "Fathers and partners can use it on their own to heal their own birth story. Their healing helps the mother, the baby, and the whole family.",
+   "concerns": [
+    "fear-of-birth",
+    "feeling-overwhelmed-or-distressed-after-birth",
+    "stress-or-overwhelm",
+    "anxiety-or-fear"
+   ]
   },
   {
    "id": "matrix-birth-reimprinting",
@@ -873,7 +1015,13 @@ window.MODALITIES = {
     "child",
     "adult"
    ],
-   "fathers": "Fathers and partners can take part with their baby and family, or use it on their own to heal their own birth story. Their healing helps the mother, the baby, and the whole family."
+   "fathers": "Fathers and partners can take part with their baby and family, or use it on their own to heal their own birth story. Their healing helps the mother, the baby, and the whole family.",
+   "concerns": [
+    "fear-of-birth",
+    "a-hard-or-traumatic-birth",
+    "feeling-overwhelmed-or-distressed-after-birth",
+    "old-patterns-from-my-own-beginnings"
+   ]
   },
   {
    "id": "bodytalk",
@@ -928,7 +1076,12 @@ window.MODALITIES = {
     "child",
     "adult"
    ],
-   "fathers": "Fathers and partners can take part with their baby and family, or use it on their own to heal their own birth story. Their healing helps the mother, the baby, and the whole family."
+   "fathers": "Fathers and partners can take part with their baby and family, or use it on their own to heal their own birth story. Their healing helps the mother, the baby, and the whole family.",
+   "concerns": [
+    "feeling-overwhelmed-or-distressed-after-birth",
+    "stress-or-overwhelm",
+    "old-patterns-from-my-own-beginnings"
+   ]
   },
   {
    "id": "prenatal-bonding-ba",
@@ -972,6 +1125,11 @@ window.MODALITIES = {
     "mother",
     "partner",
     "baby"
+   ],
+   "concerns": [
+    "preparing-for-birth",
+    "feeling-connected-to-my-baby",
+    "grief-or-loss"
    ]
   },
   {
@@ -1017,7 +1175,12 @@ window.MODALITIES = {
    ],
    "whoGroups": [
     "mother",
-    "partner"
+    "partner",
+    "adult"
+   ],
+   "concerns": [
+    "preparing-to-conceive",
+    "grief-or-loss"
    ]
   },
   {
@@ -1069,6 +1232,11 @@ window.MODALITIES = {
     "mother",
     "baby",
     "child"
+   ],
+   "concerns": [
+    "separation-at-birth-a-preterm-baby-or-a-nicu-stay",
+    "feeling-connected-to-my-baby",
+    "stress-or-overwhelm"
    ]
   },
   {
@@ -1112,6 +1280,11 @@ window.MODALITIES = {
    "whoGroups": [
     "mother",
     "child"
+   ],
+   "concerns": [
+    "separation-at-birth-a-preterm-baby-or-a-nicu-stay",
+    "feeling-connected-to-my-baby",
+    "a-child-who-seems-to-carry-their-birth"
    ]
   },
   {
@@ -1154,11 +1327,17 @@ window.MODALITIES = {
    ],
    "whoGroups": [
     "family",
+    "mother",
     "partner",
     "child",
     "adult"
    ],
-   "fathers": "Fathers and partners can take part with their baby and family, or use it on their own to heal their own birth story. Their healing helps the mother, the baby, and the whole family."
+   "fathers": "Fathers and partners can take part with their baby and family, or use it on their own to heal their own birth story. Their healing helps the mother, the baby, and the whole family.",
+   "concerns": [
+    "a-hard-or-traumatic-birth",
+    "a-child-who-seems-to-carry-their-birth",
+    "old-patterns-from-my-own-beginnings"
+   ]
   },
   {
    "id": "integrative-ppn-family-approach-mccarty",
@@ -1211,10 +1390,19 @@ window.MODALITIES = {
    ],
    "whoGroups": [
     "family",
+    "mother",
     "partner",
-    "baby"
+    "baby",
+    "adult"
    ],
-   "fathers": "Fathers and partners can take part with their baby and family."
+   "fathers": "Fathers and partners can take part with their baby and family.",
+   "concerns": [
+    "preparing-to-conceive",
+    "a-hard-or-traumatic-birth",
+    "feeling-connected-to-my-baby",
+    "a-child-who-seems-to-carry-their-birth",
+    "old-patterns-from-my-own-beginnings"
+   ]
   },
   {
    "id": "womb-wisdom-practices-ketscher",
@@ -1263,9 +1451,15 @@ window.MODALITIES = {
     "family",
     "mother",
     "partner",
-    "baby"
+    "baby",
+    "adult"
    ],
-   "fathers": "Fathers and partners can take part with their baby and family."
+   "fathers": "Fathers and partners can take part with their baby and family.",
+   "concerns": [
+    "preparing-to-conceive",
+    "feeling-connected-to-my-baby",
+    "old-patterns-from-my-own-beginnings"
+   ]
   }
  ]
 };
