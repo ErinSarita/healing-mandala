@@ -66,7 +66,7 @@ WHO = [
     ("partner", "Fathers and partners", [r"\bpartners?\b", r"\bfathers?\b", r"\bcouples?\b"]),
     ("baby",    "Babies",               [r"\bfetus\b", r"\bprenates?\b", r"\bnewborns?\b", r"\bpreterm\b", r"\bbab(y|ies)\b", r"\binfants?\b"]),
     ("child",   "Children",             [r"\bchild(ren)?\b"]),
-    ("adult",   "Adults",               [r"\badults?\b"]),
+    ("adult",   "Non-parent adults",               [r"\badults?\b"]),
 ]
 
 FIELDS = {   # spreadsheet column -> key in the data

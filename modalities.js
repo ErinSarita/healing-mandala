@@ -41,7 +41,7 @@ window.MODALITIES = {
   },
   {
    "id": "adult",
-   "label": "Adults"
+   "label": "Non-parent adults"
   }
  ],
  "concerns": [

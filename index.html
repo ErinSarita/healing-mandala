@@ -301,7 +301,7 @@ try{ var t=localStorage.getItem("hm-theme"); if(t==="light"||t==="dark") documen
   </section>
 </div>
 
-<script src="modalities.js?v=27"></script>
+<script src="modalities.js?v=28"></script>
 <script src="modality-card.js?v=17"></script>
 <script>
 (function(){
@@ -592,7 +592,7 @@ function showIntro(user){
         <p>Each modality is placed by its main method, the way the healing happens. "Also draws on" shows other methods that are a core part of the practice. The outer band names the seven types, the main ways these modalities work, such as through the body, through relationship, or through sound. Tap a type on the band to list its modalities, along with the ones that also draw on it. Past the band, each modality has a small bloom of petals. The largest petal, at the back, is its main type, and any smaller petals layered in front are other types it draws on, ranked by how much. Hover over a petal to read which type it is and why it fits.</p>
         <div class="key"><span class="klabel">Key. Tap a type to show only the modalities that use it.</span>${keyChips("type")}</div></div></li>
       <li><b>Who it is for</b><div>
-        <p>Each card names who the modality is for, from the reference's own words. The groups follow the people this work serves: families, mothers, fathers and partners, babies, children, and adults healing their own early experiences. Adults means anyone healing their own early story, mothers and fathers included, and matches the Adulthood ring. Mothers, fathers, and partners are included wherever they can heal their own birth story or take part with the family.</p>
+        <p>Each card names who the modality is for, from the reference's own words. The groups follow the people this work serves: families, mothers, fathers and partners, babies, children, and non-parent adults healing their own early experiences. Non-parent adults is its own group, for adults who are not parents, or not yet, healing their own early story. It matches the Adulthood ring, and mothers, fathers, and partners can do this work too. Mothers, fathers, and partners are included wherever they can heal their own birth story or take part with the family.</p>
         <div class="key"><span class="klabel">Key. Tap a group to show only the modalities for them.</span>${keyChips("who")}</div></div></li>
     </ul>
     <p class="fstatus" id="fstatus" hidden><span id="fcount"></span><button type="button" class="btn" id="fclear">Clear</button></p>
@@ -639,8 +639,8 @@ function showNeeds(user){
     <div class="needgrid">${groups.map(g=>`<section class="needgroup"><h3>${esc(g)}</h3><div class="needopts" role="group" aria-label="${esc(g)}">${
       DATA.concerns.filter(c=>(c.group||"")===g).map(c=>`<button type="button" class="chip need-opt" aria-pressed="${on.need.has(c.id)}" data-f="need" data-v="${esc(c.id)}">${esc(c.label)}</button>`).join("")}</div></section>`).join("")}</div>
     <div class="narrow"><h3>Narrow it down</h3>
-      <div class="nrow"><span class="klabel">Who it is for</span><div>${keyChips("who")}<p class="klabel nnote">Adults means anyone healing their own story, a parent or not yet.</p></div></div>
-      <div class="nrow"><span class="klabel">Time in life</span><div>${keyChips("time")}<p class="klabel nnote">The time the healing focuses on. It can be now, a time before, or a time ahead, such as a mother healing her own childhood or a parent healing a baby's birth.</p></div></div></div>
+      <div class="nrow"><span class="klabel">Who it is for</span><div>${keyChips("who")}</div></div>
+      <div class="nrow"><span class="klabel">Time in life you want to heal</span><div>${keyChips("time")}</div></div></div>
     <p class="fstatus" id="fstatus" hidden><span id="fcount"></span><button type="button" class="btn" id="fclear">Clear</button></p>
     <div id="needlist"></div>
   </div>`;
