@@ -93,13 +93,21 @@
     const groups = ((data && data.who) || []).filter(g => (m.whoGroups || []).includes(g.id));
     return groups.length ? `<ul class="mc-who" aria-label="Groups">${groups.map(g => `<li>${esc(g.label)}</li>`).join("")}</ul>` : "";
   }
+  // the articles this card draws on, numbered as in the References list in About
+  function sources(m, data){
+    const refs = ((data && data.references) || []).map((r, i) => ({...r, n: i + 1})).filter(r => (r.citedIn || []).includes(m.name));
+    if (!refs.length) return "";
+    const cite = t => esc(t).replace(/\*([^*]+)\*/g, "<i>$1</i>");
+    return section("Sources", `<ol class="mc-src">${refs.map(r => `<li><a class="mc-srcn" href="#ref-${r.n}" data-ref="${r.n}" aria-label="Reference ${r.n} in the References list">${r.n}</a><span>${cite(r.cite)}${r.url ? ` <a href="${esc(r.url)}" target="_blank" rel="noopener">Open the article</a>` : ""}</span></li>`).join("")}</ol>`);
+  }
   function render(m, data){
     setGlossary(data && data.glossary); used = new Set();
     const k = typeKey(m.type);
     const stages = (data && data.stages) || m.stages.map(s => s.stage);
     const fits = new Map(m.stages.map(s => [s.stage, s.text]));
-    const strip = `<ol class="mc-strip" aria-hidden="true">${stages.map((s, j) =>
-      `<li class="${fits.has(s) ? "on" : ""}" style="${stColor(j)}"><span>${esc(s)}</span></li>`).join("")}</ol>`;
+    // only the stages where it may fit, in life order, side by side
+    const strip = `<ol class="mc-strip" aria-hidden="true">${stages.map((s, j) => fits.has(s) ?
+      `<li class="on" style="${stColor(j)}"><span>${esc(s)}</span></li>` : "").join("")}</ol>`;
     const when = strip + `<ul class="mc-when">${m.stages.map(s => `<li style="${stColor(stages.indexOf(s.stage))}"><b>${text(s.stage)}</b> ${text(s.text)}</li>`).join("")}</ul>`;
     const find = m.find ? `<ul class="mc-find">${m.find.split(/\s*\|\s*/).filter(Boolean).map(x => `<li>${linked(x)}</li>`).join("")}</ul>` : "";
 
@@ -130,6 +138,7 @@
   <div class="mc-roots">
     ${section("Founder or key figures", para(m.founder))}
     ${section("Origin", para(m.origin))}
+    ${sources(m, data)}
   </div>
 </article>`;
   }
@@ -157,10 +166,9 @@
 .mc-fathers{margin:8px 0 0;font-size:.94em;color:var(--mc-muted)}
 .mc-who li{font-size:12.5px;font-weight:600;color:var(--who-ink,#3A2E28);background:var(--who-bg,#FBE3D6);border:1px solid var(--who-line,#EDBFA5);border-radius:999px;padding:1px 10px;margin:0}
 @media (max-width:520px){.mc-two{grid-template-columns:1fr}}
-.mc-strip{list-style:none;margin:2px 0 4px;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
-.mc-strip li{font-size:11.5px;line-height:1.2;text-align:center;padding:6px 2px;border-radius:6px;border:1px dashed var(--mc-line);color:var(--mc-muted)}
+.mc-strip{list-style:none;margin:2px 0 4px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.mc-strip li{font-size:12px;line-height:1.2;text-align:center;padding:6px 14px;border-radius:8px;margin:0}
 .mc-strip li.on{background:var(--st,var(--mc-tint));border:2px solid var(--st,var(--mc-c));color:var(--st-ink,var(--mc-ink));font-weight:700}
-@media (max-width:420px){.mc-strip{grid-template-columns:repeat(3,1fr)}}
 .mc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .mc-when{margin:0;padding:0;list-style:none;display:grid;gap:5px}
 .mc-when li{position:relative;padding-left:22px}
@@ -191,6 +199,10 @@
 .mc-tip b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mc-muted);margin-bottom:2px}
 .mc-roots{display:grid;gap:12px;border-top:1px solid var(--mc-line);padding-top:14px;font-size:14.5px}
 .mc-roots p{color:var(--mc-ink)}
+.mc-src{margin:2px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:13.5px;line-height:1.5;color:var(--mc-ink)}
+.mc-src li{display:flex;gap:10px;align-items:baseline;margin:0}
+.mc-srcn{flex:none;display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:999px;background:var(--who-bg,#FBE3D6);border:1px solid var(--who-line,#EDBFA5);color:var(--who-ink,#3A2E28)!important;font-size:12px;font-weight:700;text-decoration:none}
+.mc-srcn:hover,.mc-srcn:focus-visible{outline:2px solid var(--mc-ink);outline-offset:1px}
 `;
   function injectCSS(){
     if (document.getElementById("mc-style")) return;
