@@ -197,7 +197,8 @@ svg[data-spot="petals"] [data-part="petals"],svg[data-spot="rings"] [data-part="
 .chip.need-opt[aria-pressed="true"]::before{border-color:var(--who-dot);background:var(--who-dot);box-shadow:inset 0 0 0 2.5px var(--who-bg)}
 .narrow{display:grid;gap:10px;margin-top:14px}
 .nrow{display:grid;grid-template-columns:8.5em 1fr;gap:4px 12px;align-items:start}
-.nrow .klabel{padding-top:5px}
+.nrow>.klabel{padding-top:5px}
+.nnote{margin:6px 0 0}
 @media (max-width:520px){.nrow{grid-template-columns:1fr}}
 .needhead{margin-top:8px}
 .rnext{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -300,7 +301,7 @@ try{ var t=localStorage.getItem("hm-theme"); if(t==="light"||t==="dark") documen
   </section>
 </div>
 
-<script src="modalities.js?v=26"></script>
+<script src="modalities.js?v=27"></script>
 <script src="modality-card.js?v=17"></script>
 <script>
 (function(){
@@ -397,12 +398,13 @@ document.getElementById("care-note").innerHTML=ModalityCard.CARE_ICON+ModalityCa
 /* ---------- Filters ---------- */
 const FILTERS=[
   {id:"need",  label:"What brings you here", options:(DATA.concerns||[]).map(c=>({v:c.id,label:c.label})), test:(m,v)=>(m.concerns||[]).includes(v)},
-  {id:"heal",  label:"Time you want to heal", options:(DATA.healTimes||[]).map(t=>({v:t,label:t,sw:`var(--when-${{"In the womb":1,"Birth and just after":2,"Early childhood":4}[t]??1})`})), test:(m,v)=>(m.healTimes||[]).includes(v)},
+  // the What brings you here tab: the time the healing focuses on, a stage on the rings or a time the card says it heals
+  {id:"time",  label:"Time in life", options:DATA.stages.map((s,j)=>({v:s,label:s,sw:`var(--when-${j})`})), test:(m,v)=>m.stages.some(s=>s.stage===v)||(m.healTimes||[]).includes(v)},
   {id:"who",   label:"Who it is for", options:DATA.who.map(w=>({v:w.id,label:w.label,sw:"var(--who-dot)"})), test:(m,v)=>m.whoGroups.includes(v)},
   {id:"type",  label:"Type",          options:DATA.types.map(t=>({v:t,label:t,sw:`var(--t-${typeKey(t)})`})), test:(m,v)=>m.type===v||(m.alsoTypes||[]).includes(v)},
   {id:"stage", label:"When it may fit",  options:DATA.stages.map((s,j)=>({v:s,label:s,sw:`var(--when-${j})`})), test:(m,v)=>m.stages.some(s=>s.stage===v)},
 ];
-const on={need:new Set(),heal:new Set(),who:new Set(),type:new Set(),stage:new Set()};
+const on={need:new Set(),time:new Set(),who:new Set(),type:new Set(),stage:new Set()};
 const matches=m=>FILTERS.every(F=>!on[F.id].size || [...on[F.id]].some(v=>F.test(m,v)));
 const filtering=()=>FILTERS.some(F=>on[F.id].size);
 // the keys in the How to read rows double as filters: tap a stage or a type to show only those modalities
@@ -637,10 +639,8 @@ function showNeeds(user){
     <div class="needgrid">${groups.map(g=>`<section class="needgroup"><h3>${esc(g)}</h3><div class="needopts" role="group" aria-label="${esc(g)}">${
       DATA.concerns.filter(c=>(c.group||"")===g).map(c=>`<button type="button" class="chip need-opt" aria-pressed="${on.need.has(c.id)}" data-f="need" data-v="${esc(c.id)}">${esc(c.label)}</button>`).join("")}</div></section>`).join("")}</div>
     <div class="narrow"><h3>Narrow it down</h3>
-      <p class="klabel">Stage of life now is where the person is today. Time you want to heal is the earlier time the healing reaches back to, such as an adult healing their early childhood.</p>
-      <div class="nrow"><span class="klabel">Stage of life now</span>${keyChips("stage")}</div>
-      <div class="nrow"><span class="klabel">Time you want to heal</span>${keyChips("heal")}</div>
-      <div class="nrow"><span class="klabel">Who it is for</span>${keyChips("who")}</div></div>
+      <div class="nrow"><span class="klabel">Who it is for</span><div>${keyChips("who")}<p class="klabel nnote">Adults means anyone healing their own story, a parent or not yet.</p></div></div>
+      <div class="nrow"><span class="klabel">Time in life</span><div>${keyChips("time")}<p class="klabel nnote">The time the healing focuses on. It can be now, a time before, or a time ahead, such as a mother healing her own childhood or a parent healing a baby's birth.</p></div></div></div>
     <p class="fstatus" id="fstatus" hidden><span id="fcount"></span><button type="button" class="btn" id="fclear">Clear</button></p>
     <div id="needlist"></div>
   </div>`;

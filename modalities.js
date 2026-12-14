@@ -116,11 +116,6 @@ window.MODALITIES = {
    "group": "Feelings and my own story"
   }
  ],
- "healTimes": [
-  "In the womb",
-  "Birth and just after",
-  "Early childhood"
- ],
  "typeInfo": {
   "Somatic": "Healing through the body. Gentle touch, movement, and body awareness help release what the body has held since the womb, birth, and early life.",
   "Relational": "Healing through connection. Closeness between parent and baby, before and after birth, is where bonding grows and repair happens.",
@@ -416,7 +411,7 @@ window.MODALITIES = {
     "old-patterns-from-my-own-beginnings"
    ],
    "healTimes": [
-    "Birth and just after"
+    "Birth"
    ]
   },
   {
@@ -487,8 +482,8 @@ window.MODALITIES = {
     "old-patterns-from-my-own-beginnings"
    ],
    "healTimes": [
-    "In the womb",
-    "Birth and just after"
+    "Pregnancy",
+    "Birth"
    ]
   },
   {
@@ -556,8 +551,8 @@ window.MODALITIES = {
     "old-patterns-from-my-own-beginnings"
    ],
    "healTimes": [
-    "In the womb",
-    "Birth and just after"
+    "Pregnancy",
+    "Birth"
    ]
   },
   {
@@ -609,7 +604,7 @@ window.MODALITIES = {
     "a-child-who-seems-to-carry-their-birth"
    ],
    "healTimes": [
-    "Birth and just after"
+    "Birth"
    ]
   },
   {
@@ -718,8 +713,8 @@ window.MODALITIES = {
     "old-patterns-from-my-own-beginnings"
    ],
    "healTimes": [
-    "In the womb",
-    "Birth and just after",
+    "Pregnancy",
+    "Birth",
     "Early childhood"
    ]
   },
@@ -775,7 +770,7 @@ window.MODALITIES = {
     "old-patterns-from-my-own-beginnings"
    ],
    "healTimes": [
-    "In the womb"
+    "Pregnancy"
    ]
   },
   {
@@ -886,8 +881,8 @@ window.MODALITIES = {
     "old-patterns-from-my-own-beginnings"
    ],
    "healTimes": [
-    "In the womb",
-    "Birth and just after"
+    "Pregnancy",
+    "Birth"
    ]
   },
   {
@@ -1060,8 +1055,9 @@ window.MODALITIES = {
     "old-patterns-from-my-own-beginnings"
    ],
    "healTimes": [
-    "In the womb",
-    "Birth and just after"
+    "Preconception",
+    "Pregnancy",
+    "Birth"
    ]
   },
   {
@@ -1332,7 +1328,8 @@ window.MODALITIES = {
     "a-child-who-seems-to-carry-their-birth"
    ],
    "healTimes": [
-    "Birth and just after"
+    "Birth",
+    "Fourth trimester"
    ]
   },
   {
@@ -1387,7 +1384,7 @@ window.MODALITIES = {
     "old-patterns-from-my-own-beginnings"
    ],
    "healTimes": [
-    "Birth and just after"
+    "Birth"
    ]
   },
   {
@@ -1455,8 +1452,8 @@ window.MODALITIES = {
     "old-patterns-from-my-own-beginnings"
    ],
    "healTimes": [
-    "In the womb",
-    "Birth and just after"
+    "Pregnancy",
+    "Birth"
    ]
   },
   {
